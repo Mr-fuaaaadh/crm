@@ -37,6 +37,34 @@
 @media(max-width:1199px){.crm-dashboard-shell .crm-dashboard-grid > [data-container^="bottom-"] {grid-column:span 6}}
 @media(max-width:991px){.crm-dashboard-shell .crm-dashboard-grid > [data-container] {grid-column:1/-1!important}.crm-dashboard-shell .crm-hero {flex-wrap:wrap}}
 @media(max-width:767px){.crm-dashboard-shell .crm-hero {padding:18px}.crm-dashboard-shell .crm-hero h1 {font-size:23px}.crm-dashboard-shell .widget .panel_s > .panel-body {padding:12px}}
+
+/* Compact ERP-inspired dashboard; no widget IDs or persistence changes. */
+#wrapper.crm-dashboard-shell {background:#f6f8fa}
+#wrapper.crm-dashboard-shell .content {padding-top:20px}
+.crm-dashboard-shell .crm-hero {background:transparent;color:#243140;border-radius:0;padding:8px 0;margin:0 0 18px}
+.crm-dashboard-shell .crm-hero h1 {color:#243140;font-size:24px;margin:0;font-weight:700}
+.crm-dashboard-shell .crm-hero-date {color:#52606d;background:#fff;border:1px solid #e3e7eb;border-radius:6px;padding:8px 12px}
+.crm-dashboard-shell .crm-dashboard-grid {gap:14px}
+.crm-dashboard-shell .widget .panel_s,.crm-dashboard-shell .widget .top_stats_wrapper {border:1px solid #e4e8ec;border-radius:7px;box-shadow:none;margin-bottom:14px}
+.crm-dashboard-shell .widget .panel_s > .panel-body {padding:16px;border-radius:7px}
+.crm-dashboard-shell .widget .panel_s > .panel-heading {border-radius:7px 7px 0 0;padding:14px 16px;color:#243140}
+.crm-dashboard-shell .widget h4 {font-weight:650;color:#243140}
+.crm-dashboard-shell .widget .top_stats_wrapper {position:relative;min-height:108px;padding:14px 16px;--kpi:#087f68;--kpi-bg:#e6f5ef}
+.crm-dashboard-shell .quick-stats-invoices .top_stats_wrapper {--kpi:#d65c13;--kpi-bg:#fff0e5}
+.crm-dashboard-shell .quick-stats-projects .top_stats_wrapper {--kpi:#1687b5;--kpi-bg:#e8f5fb}
+.crm-dashboard-shell .quick-stats-tasks .top_stats_wrapper {--kpi:#773ca3;--kpi-bg:#f3eafa}
+.crm-dashboard-shell .top_stats_wrapper > .tw-flex {gap:4px;padding-inline-end:44px;margin-top:0}
+.crm-dashboard-shell .top_stats_wrapper svg {position:absolute;inset-inline-end:14px;top:14px;width:36px;height:36px;padding:8px;border-radius:7px;background:var(--kpi-bg);color:var(--kpi);margin:0}
+.crm-dashboard-shell .top_stats_wrapper > .tw-flex > .tw-font-semibold {font-size:25px;color:#243140}
+.crm-dashboard-shell .top_stats_wrapper .progress {margin-top:12px;height:5px}
+.crm-dashboard-shell .finance-summary .home-summary > div > .row {background:#fff;border:1px solid #edf0f2;border-radius:6px}
+.crm-dashboard-shell .widget .table > thead > tr > th {background:#fff;color:#344250}
+.crm-dashboard-shell .widget .table > tbody > tr > td {padding-top:10px;padding-bottom:10px}
+.crm-dashboard-shell .widget .btn,.crm-dashboard-shell .widget .form-control {border-radius:5px}
+.crm-dashboard-shell .widget .panel-body:has(#projects_status_stats),.crm-dashboard-shell .widget .panel-body:has(#leads_status_stats) {min-width:0}
+.crm-dashboard-shell #projects_status_stats,.crm-dashboard-shell #leads_status_stats {max-height:260px}
+.crm-dashboard-shell #tickets-awaiting-reply-by-status,.crm-dashboard-shell #tickets-awaiting-reply-by-department {max-height:220px}
+.crm-dashboard-shell #payment-statistics {max-height:320px}
 </style>
 <div id="wrapper" class="crm-dashboard-shell">
     <div class="screen-options-area"></div>
@@ -51,7 +79,7 @@
         <?= _l('dashboard_options'); ?>
     </div>
     <div class="content">
-        <header class="crm-hero"><div><small>TRUEFOX CRM</small><h1><?= e(_l('dashboard_string')); ?></h1><p>Business overview &amp; activity</p></div><div class="crm-hero-date"><i class="fa fa-calendar" aria-hidden="true"></i> <?= e(_d(date('Y-m-d'))); ?></div></header>
+        <header class="crm-hero"><div><h1><?= e(_l('dashboard_string')); ?></h1></div><div class="crm-hero-date"><i class="fa fa-calendar" aria-hidden="true"></i> <?= e(_d(date('Y-m-d'))); ?></div></header>
         <div class="row crm-dashboard-grid">
             <?php $this->load->view('admin/includes/alerts'); ?>
 

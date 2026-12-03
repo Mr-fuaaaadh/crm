@@ -1,10 +1,22 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
 <?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-sales .crm-contract-full{width:100%;max-width:none;margin:0}
+.crm-sales .crm-contract-full>.panel_s>.panel-body{padding:24px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-fields{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-fields>.row{margin-inline:-8px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-fields>.row>div{padding-inline:8px}
+.crm-sales .crm-contract-full #contract-form textarea{min-height:150px;resize:vertical}
+.crm-sales .crm-contract-full #contract-form>.form-group:first-child{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:12px 16px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-save{padding:16px 0 0;margin-top:20px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-save .btn{min-width:120px}
+@media(max-width:767px){.crm-sales .crm-contract-full>.panel_s>.panel-body{padding:14px}.crm-sales .crm-contract-full #contract-form .crm-contract-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
 <?php $isSignedOrMarkedSigned = isset($contract) && ($contract->signed == 1 || $contract->marked_as_signed == 1); ?>
 <div id="wrapper" class="crm-sales">
     <div class="content">
-        <div class="tw-max-w-5xl tw-mx-auto crm-contract-detail">
+        <div class="crm-contract-detail crm-contract-full">
             <?php if (isset($contract) && $contract->signed == 1) { ?>
             <div class="alert alert-warning">
                 <?= _l('contract_signed_not_all_fields_editable'); ?>

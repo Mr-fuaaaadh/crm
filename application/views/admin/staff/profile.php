@@ -1,8 +1,28 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-profile .crm-profile-full{width:100%;max-width:none;margin:0}
+.crm-profile .crm-profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.crm-profile .crm-profile-photo{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:16px;margin-bottom:24px}
+.crm-profile .crm-profile-photo .form-group{margin-bottom:0}
+.crm-profile .crm-profile-photo img{width:76px;height:76px;object-fit:cover;border-radius:50%}
+.crm-profile .crm-profile-security{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.crm-profile .panel-footer{background:#f8fafb;padding:14px 18px}
+.crm-profile .panel-footer .tw-flex{flex-wrap:wrap;gap:10px;align-items:center}
+.crm-profile #staff_profile_table textarea{min-height:110px}
+.crm-profile #notifications{box-shadow:none;border-radius:6px}
+.crm-profile #notifications .notification-handler{padding:14px 16px;font-size:13px}
+.crm-profile .profile{overflow-wrap:anywhere}
+.crm-profile .table-staff-projects th{background:#f1f5f9;font-size:11px;padding:9px}
+.crm-profile .table-staff-projects td{font-size:12px;padding:7px 9px;vertical-align:middle}
+.crm-profile .crm-profile-heading img{width:48px;height:48px;object-fit:cover;border-radius:50%}
+@media(max-width:991px){.crm-profile .crm-profile-security{grid-template-columns:1fr}}
+@media(max-width:767px){.crm-profile .crm-profile-fields{grid-template-columns:1fr}}
+</style>
+<div id="wrapper" class="crm-sales crm-profile">
     <div class="content">
-        <div class="tw-max-w-4xl tw-mx-auto">
+        <div class="crm-profile-full">
             <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                 <?= e($title); ?>
             </h4>
@@ -10,6 +30,7 @@
 
             <div class="panel_s">
                 <div class="panel-body">
+                    <div class="crm-profile-photo">
                     <?php if ($current_user->profile_image == null) { ?>
                     <div class="form-group">
                         <label for="profile_image"
@@ -31,6 +52,8 @@
                         </div>
                     </div>
                     <?php } ?>
+                    </div>
+                    <div class="crm-profile-fields">
                     <div class="form-group">
                         <label for="firstname"
                             class="control-label"><?= _l('staff_add_edit_firstname'); ?></label>
@@ -117,6 +140,7 @@
                         <input type="text" class="form-control" name="skype"
                             value="<?= isset($member) ? e($member->skype) : ''; ?>">
                     </div>
+                    </div>
                     <i class="fa-regular fa-circle-question" data-toggle="tooltip"
                         data-title="<?= _l('staff_email_signature_help'); ?>"></i>
                     <?php $value = (isset($member) ? $member->email_signature : ''); ?>
@@ -146,6 +170,7 @@
             </div>
             <?= form_close(); ?>
 
+            <div class="crm-profile-security"><section>
             <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                 <?= _l('staff_edit_profile_change_your_password'); ?>
             </h4>
@@ -190,7 +215,8 @@
             <?= form_close(); ?>
 
 
-            <h4 class="tw-font-semibold tw-text-lg tw-text-neutral-700 mtop30">
+            </section><section>
+            <h4 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-neutral-700">
                 <?= _l('staff_two_factor_authentication'); ?>
             </h4>
 
@@ -243,6 +269,7 @@
                 </div>
             </div>
             <?= form_close(); ?>
+            </section></div>
         </div>
     </div>
     <?php init_tail(); ?>

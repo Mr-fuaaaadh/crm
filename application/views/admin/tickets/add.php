@@ -1,10 +1,11 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-support">
     <div class="content">
         <?= form_open_multipart($this->uri->uri_string(), ['id' => 'new_ticket_form']); ?>
         <div class="row">
-            <div class="col-md-10 col-md-offset-1">
+            <div class="col-md-12">
                 <div class="tw-flex tw-items-center tw-mb-2">
                     <h4 class="tw-my-0 tw-font-bold tw-text-lg tw-text-neutral-700 tw-mr-4">
                         <?= _l('clients_single_ticket_information_heading'); ?>

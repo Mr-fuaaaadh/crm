@@ -1,9 +1,10 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-utilities">
     <div class="content">
         <div class="row">
-            <div class="col-md-7">
+            <div class="<?= count($recent_announcements) > 0 ? 'col-md-8' : 'col-md-12'; ?> crm-announcement-reading">
                 <h4 class="tw-my-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                     <?= e($announcement->name); ?>
                     <?php if (is_admin()) { ?>
@@ -28,7 +29,7 @@
                 </div>
             </div>
             <?php if (count($recent_announcements) > 0) { ?>
-            <div class="col-md-5">
+            <div class="col-md-4">
                 <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                     <?= _l('announcements_recent'); ?>
                 </h4>

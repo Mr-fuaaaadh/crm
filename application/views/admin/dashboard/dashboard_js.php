@@ -121,56 +121,39 @@ $(function() {
         });
     });
 
-    var tickets_chart_departments = $('#tickets-awaiting-reply-by-department');
-    var tickets_chart_status = $('#tickets-awaiting-reply-by-status');
-    var leads_chart = $('#leads_status_stats');
-    var projects_chart = $('#projects_status_stats');
-
-    if (tickets_chart_departments.length > 0) {
-        // Tickets awaiting reply by department chart
-        var tickets_dep_chart = new Chart(tickets_chart_departments, {
-            type: 'doughnut',
-            data: <?php echo $tickets_awaiting_reply_by_department; ?>,
-        });
-    }
-    if (tickets_chart_status.length > 0) {
-        // Tickets awaiting reply by department chart
-        new Chart(tickets_chart_status, {
-            type: 'doughnut',
-            data: <?php echo $tickets_reply_by_status; ?>,
-            options: {
-                onClick: function(evt) {
-                    onChartClickRedirect(evt, this);
-                }
-            },
-        });
-    }
-    if (leads_chart.length > 0) {
-        // Leads overview status
-        new Chart(leads_chart, {
-            type: 'doughnut',
-            data: <?php echo $leads_status_stats; ?>,
-            options: {
-                maintainAspectRatio: false,
-                onClick: function(evt) {
-                    onChartClickRedirect(evt, this);
-                }
-            }
-        });
-    }
-    if (projects_chart.length > 0) {
-        // Projects statuses
-        new Chart(projects_chart, {
-            type: 'doughnut',
-            data: <?php echo $projects_status_stats; ?>,
-            options: {
-                maintainAspectRatio: false,
-                onClick: function(evt) {
-                    onChartClickRedirect(evt, this);
-                }
-            }
-        });
-    }
+    // Defer status chart construction until the associated widget is visible.
+    var dashboardCharts = [
+        {id: 'tickets-awaiting-reply-by-department', data: <?php echo $tickets_awaiting_reply_by_department; ?>, redirect: false, fixed: false},
+        {id: 'tickets-awaiting-reply-by-status', data: <?php echo $tickets_reply_by_status; ?>, redirect: true, fixed: false},
+        {id: 'leads_status_stats', data: <?php echo $leads_status_stats; ?>, redirect: true, fixed: true},
+        {id: 'projects_status_stats', data: <?php echo $projects_status_stats; ?>, redirect: true, fixed: true}
+    ];
+    dashboardCharts.forEach(function(config) {
+        var element = document.getElementById(config.id);
+        if (!element) return;
+        var chart = null, observer = null;
+        function renderChart() {
+            if (chart || !$(element).is(':visible')) return;
+            var options = {};
+            if (config.fixed) options.maintainAspectRatio = false;
+            if (config.redirect) options.onClick = function(evt) { onChartClickRedirect(evt, this); };
+            chart = new Chart($(element), {type: 'doughnut', data: config.data, options: options});
+            if (observer) observer.disconnect();
+        }
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) { if (entry.isIntersecting) renderChart(); });
+            }, {rootMargin: '120px'});
+        }
+        function schedule() {
+            if (!$(element).is(':visible')) return;
+            if (chart) { chart.resize(); return; }
+            if (observer) observer.observe(element);
+            else renderChart();
+        }
+        schedule();
+        $('#dashboard-options').on('change', 'input.widget-visibility', schedule);
+    });
 
     if ($(window).width() < 500) {
         // Fix for small devices weekly payment statistics
@@ -202,7 +185,20 @@ $(function() {
             }, {rootMargin: '120px'});
         }
         schedulePayments();
-        $('#dashboard-options').on('change', 'input.widget-visibility', schedulePayments);
+        $('#dashboard-options').on('change', 'input.widget-visibility', function() {
+            if (!$(canvas).is(':visible')) {
+                if (paymentRequest) {
+                    ++paymentRequestVersion;
+                    paymentRequest.abort();
+                    paymentRequest = null;
+                    paymentPendingKey = null;
+                    $(canvas).attr('aria-busy', 'false');
+                }
+                return;
+            }
+            if (paymentChart) paymentChart.resize();
+            schedulePayments();
+        });
         $('#payments select[name="currency"]').on('change', function() { loadPaymentChart(true); });
         $('#payment-chart-retry').on('click', function() { loadPaymentChart(true); });
     }
@@ -228,7 +224,8 @@ function loadPaymentChart(force) {
     var mode = $('#Payment-chart-name').data('active-chart') === 'monthly' ? 'monthly' : 'weekly';
     var currency = $('#payments select[name="currency"]').val() || 'undefined';
     var key = mode + ':' + currency;
-    if (!force && (key === paymentLoadedKey || key === paymentPendingKey)) return;
+    if (!force && key === paymentPendingKey) return;
+    if (!force && key === paymentLoadedKey && !paymentRequest) return;
     var version = ++paymentRequestVersion;
     if (paymentRequest) paymentRequest.abort();
     paymentPendingKey = key;

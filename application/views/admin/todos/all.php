@@ -1,10 +1,13 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<?php $this->load->view('admin/todos/crm_todo_style'); ?>
+<div id="wrapper" class="crm-sales crm-todo">
     <div class="content">
         <div class="row">
             <div class="col-md-12">
-                <div class="tw-mb-6">
+                <h4 class="tw-mt-0 tw-mb-3 tw-font-bold tw-text-xl"><?= e($title); ?></h4>
+                <div class="tw-mb-4">
                     <a href="#__todo" data-toggle="modal" class="btn btn-primary">
                         <?= _l('new_todo'); ?>
                     </a>
@@ -12,10 +15,10 @@
                 <div class="clearfix"></div>
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="events animated fadeIn tw-bg-white shadow-sm tw-rounded-lg">
+                        <div class="events crm-todo-list-card">
                             <div class="todo-body">
-                                <h4 class="tw-text-base tw-bg-warning-400 tw-text-white tw-p-3 tw-font-semibold tw-rounded-t-lg tw-space-x-2">
-                                    <i class="fa fa-warning"></i>
+                                <h4 class="crm-todo-section">
+                                    <i class="fa fa-list-ul"></i>
                                     <?= _l('unfinished_todos_title'); ?>
                                 </h4>
                                 <ul class="list-unstyled todo unfinished-todos todos-sortable">
@@ -33,9 +36,9 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="animated fadeIn tw-bg-white shadow-sm tw-rounded-lg">
+                        <div class="crm-todo-list-card">
                             <div class="todo-body">
-                                <h4 class="tw-text-base bg-info tw-text-white tw-p-3 tw-font-semibold tw-rounded-t-lg">
+                                <h4 class="crm-todo-section crm-todo-completed">
                                     <i class="fa fa-check"></i>
                                     <?= _l('finished_todos_title'); ?>
                                 </h4>

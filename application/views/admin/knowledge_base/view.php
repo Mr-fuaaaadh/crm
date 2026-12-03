@@ -1,9 +1,10 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-kb">
     <div class="content">
         <div class="row">
-            <div class="col-md-7">
+            <div class="<?= count($related_articles) > 0 ? 'col-md-9' : 'col-md-12'; ?> crm-kb-reading">
                 <h4 class="tw-mt-0 tw-text-lg tw-font-semibold tw-text-neutral-700">
                     <?php echo e($article->subject); ?>
                 </h4>
@@ -31,11 +32,8 @@
                 </div>
             </div>
             <?php if (count($related_articles) > 0) { ?>
-            <div class="col-md-5">
+            <div class="col-md-3">
                 <div class="panel_s">
-                <h4 class="tw-mt-0 tw-text-lg tw-font-semibold tw-text-neutral-700">
-                    <?php echo e($article->subject); ?>
-                </h4>
                     <div class="panel-body">
                         <ul class="mtop10 articles_list">
                             <?php foreach ($related_articles as $rel_article_article) { ?>

@@ -1,5 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<style>
+
+<div class="widget" id="widget-<?php echo create_widget_id(); ?>" data-name="<?php echo _l('user_widget'); ?>">
+    <style>
 .crm-workspace .workspace-heading{display:flex;align-items:center;gap:12px;padding:4px 0 18px}
 .crm-workspace .workspace-symbol{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#e6f5ef;color:#087f68;font-size:18px;flex:none}
 .crm-workspace .workspace-heading h3{margin:0;font-size:19px;font-weight:700;color:#243140}
@@ -26,7 +28,6 @@
 .crm-workspace a:focus-visible,.crm-workspace button:focus-visible{outline:2px solid #087f68;outline-offset:2px}
 @media(max-width:767px){.crm-workspace .workspace-heading h3{font-size:17px}.crm-workspace .nav-tabs.nav-tabs-horizontal>li>a{padding:8px 10px}}
 </style>
-<div class="widget" id="widget-<?php echo create_widget_id(); ?>" data-name="<?php echo _l('user_widget'); ?>">
     <div class="panel_s user-data crm-workspace">
         <div class="panel-body home-activity">
             <div class="widget-dragger"></div>

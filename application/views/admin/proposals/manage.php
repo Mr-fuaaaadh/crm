@@ -45,6 +45,8 @@
 .crm-proposals .table-proposals>tbody>tr>td:nth-child(2)>a{color:#334155;font-weight:500}
 .crm-proposals .table-proposals>tbody>tr:hover>td{background:#f6f8fa}
 @media(hover:none){.crm-proposals .table-proposals>tbody>tr>td:first-child .row-options{display:block}}
+.crm-proposals .table-proposals>thead>tr>th:first-child,.crm-proposals .table-proposals>tbody>tr>td:first-child{padding-inline-start:18px!important}
+.crm-proposals .table-proposals>thead>tr>th:last-child,.crm-proposals .table-proposals>tbody>tr>td:last-child{padding-inline-end:18px!important}
 </style>
 <div id="wrapper" class="crm-proposals">
     <div class="content">

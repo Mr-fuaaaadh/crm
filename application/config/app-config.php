@@ -42,7 +42,9 @@ define('APP_META_KEYWORDS', 'Truefox AI, AI engineering company, enterprise AI, 
 *
 * Auto added on install
 */
-define('APP_ENC_KEY', '2e885da88eab02caca7638449a2db224');
+$crmInstallKeyFile = __DIR__ . '/crm-install-key.php';
+define('APP_ENC_KEY', is_file($crmInstallKeyFile) ? require $crmInstallKeyFile : '2e885da88eab02caca7638449a2db224');
+unset($crmInstallKeyFile);
 
 /**
  * Database Credentials

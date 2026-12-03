@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<div class="widget relative" id="widget-<?php echo create_widget_id(); ?>" data-name="<?php echo _l('quick_stats'); ?>">
+<div class="widget relative crm-kpis" id="widget-<?php echo create_widget_id(); ?>" data-name="<?php echo _l('quick_stats'); ?>">
     <div class="widget-dragger"></div>
-    <div class="row">
+    <div class="row crm-kpi-grid">
         <?php
          $initial_column = 'col-lg-3';
          if (!is_staff_member() && ((staff_cant('view', 'invoices') && staff_cant('view_own', 'invoices') && (get_option('allow_staff_view_invoices_assigned') == 0
@@ -20,24 +20,23 @@
                   $percent_total_invoices_awaiting_payment = $total_invoices > 0 ? (($total_invoices_awaiting_payment * 100) / $total_invoices) : 0;
                   $percent_total_invoices_awaiting_payment = number_format($percent_total_invoices_awaiting_payment > 0 && $percent_total_invoices_awaiting_payment < 1 ? ceil($percent_total_invoices_awaiting_payment) : $percent_total_invoices_awaiting_payment, 2)
                   ?>
-                <div class="tw-text-neutral-800 mtop5 tw-flex tw-items-center tw-justify-between">
+                <div class="crm-kpi-content">
                     <div class="tw-font-medium tw-inline-flex text-neutral-600 tw-items-center tw-truncate">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="tw-w-6 tw-h-6 tw-mr-3 rtl:tw-ml-3 tw-text-neutral-600">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
                         </svg>
-                        <span class="tw-truncate">
+                        <span class="crm-kpi-label">
                             <?php echo _l('invoices_awaiting_payment'); ?>
                         </span>
                     </div>
-                    <span class="tw-font-semibold tw-text-neutral-600 tw-shrink-0">
-                        <?php echo e($total_invoices_awaiting_payment); ?> /
-                        <?php echo e($total_invoices); ?>
+                    <span class="crm-kpi-value">
+                        <?php echo e($total_invoices_awaiting_payment); ?> <small>/ <?php echo e($total_invoices); ?></small>
                     </span>
                 </div>
 
-                <div class="progress tw-mb-0 tw-mt-4 progress-bar-mini">
+                <div class="progress crm-kpi-track progress-bar-mini">
                     <div class="progress-bar progress-bar-danger no-percent-text not-dynamic" role="progressbar"
                         aria-valuenow="<?php echo e($percent_total_invoices_awaiting_payment); ?>" aria-valuemin="0"
                         aria-valuemax="100" style="width: 0%"
@@ -65,24 +64,23 @@
                   $total_leads_converted         = total_rows(db_prefix() . 'leads', $where);
                   $percent_total_leads_converted = ($total_leads > 0 ? number_format(($total_leads_converted * 100) / $total_leads, 2) : 0);
                   ?>
-                <div class="tw-text-neutral-800 mtop5 tw-flex tw-items-center tw-justify-between">
+                <div class="crm-kpi-content">
                     <div class="tw-font-medium tw-inline-flex text-neutral-600 tw-items-center tw-truncate">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="tw-w-6 tw-h-6 tw-mr-3 rtl:tw-ml-3 tw-text-neutral-600">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
                         </svg>
-                        <span class="tw-truncate">
+                        <span class="crm-kpi-label">
                             <?php echo _l('leads_converted_to_client'); ?>
                         </span>
                     </div>
-                    <span class="tw-font-semibold tw-text-neutral-600 tw-shrink-0">
-                        <?php echo e($total_leads_converted); ?> /
-                        <?php echo e($total_leads); ?>
+                    <span class="crm-kpi-value">
+                        <?php echo e($total_leads_converted); ?> <small>/ <?php echo e($total_leads); ?></small>
                     </span>
                 </div>
 
-                <div class="progress tw-mb-0 tw-mt-4 progress-bar-mini">
+                <div class="progress crm-kpi-track progress-bar-mini">
                     <div class="progress-bar progress-bar-success no-percent-text not-dynamic" role="progressbar"
                         aria-valuenow="<?php echo e($percent_total_leads_converted); ?>" aria-valuemin="0"
                         aria-valuemax="100" style="width: 0%"
@@ -105,24 +103,23 @@
                   $total_projects_in_progress   = total_rows(db_prefix() . 'projects', $where);
                   $percent_in_progress_projects = ($total_projects > 0 ? number_format(($total_projects_in_progress * 100) / $total_projects, 2) : 0);
                   ?>
-                <div class="tw-text-neutral-800 mtop5 tw-flex tw-items-center tw-justify-between">
+                <div class="crm-kpi-content">
                     <div class="tw-font-medium tw-inline-flex tw-items-center text-neutral-500 tw-truncate">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="tw-w-6 tw-h-6 tw-mr-3 rtl:tw-ml-3 tw-text-neutral-600">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
                         </svg>
-                        <span class="tw-truncate">
+                        <span class="crm-kpi-label">
                             <?php echo e(_l('projects') . ' ' . $project_status['name']); ?>
                         </span>
                     </div>
-                    <span class="tw-font-semibold tw-text-neutral-600 tw-shrink-0">
-                        <?php echo e($total_projects_in_progress); ?> /
-                        <?php echo e($total_projects); ?>
+                    <span class="crm-kpi-value">
+                        <?php echo e($total_projects_in_progress); ?> <small>/ <?php echo e($total_projects); ?></small>
                     </span>
                 </div>
 
-                <div class="progress tw-mb-0 tw-mt-5 progress-bar-mini">
+                <div class="progress crm-kpi-track progress-bar-mini">
                     <div class="progress-bar no-percent-text not-dynamic"
                         style="background:<?php echo e($project_status['color']); ?>" role="progressbar"
                         aria-valuenow="<?php echo e($percent_in_progress_projects); ?>" aria-valuemin="0"
@@ -144,22 +141,22 @@
                   $total_not_finished_tasks   = total_rows(db_prefix() . 'tasks', $where);
                   $percent_not_finished_tasks = ($total_tasks > 0 ? number_format(($total_not_finished_tasks * 100) / $total_tasks, 2) : 0);
                   ?>
-                <div class="tw-text-neutral-800 mtop5 tw-flex tw-items-center tw-justify-between">
+                <div class="crm-kpi-content">
                     <div class="tw-font-medium tw-inline-flex text-neutral-600 tw-items-center tw-truncate">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="tw-w-6 tw-h-6 tw-mr-3 rtl:tw-ml-3 tw-text-neutral-600">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 013.375 3.375M9 15l2.25 2.25L15 12" />
                         </svg>
-                        <span class="tw-truncate">
+                        <span class="crm-kpi-label">
                             <?php echo _l('tasks_not_finished'); ?>
                         </span>
                     </div>
-                    <span class="tw-font-semibold tw-text-neutral-600 tw-shrink-0">
-                        <?php echo e($total_not_finished_tasks); ?> / <?php echo e($total_tasks); ?>
+                    <span class="crm-kpi-value">
+                        <?php echo e($total_not_finished_tasks); ?> <small>/ <?php echo e($total_tasks); ?></small>
                     </span>
                 </div>
-                <div class="progress tw-mb-0 tw-mt-4 progress-bar-mini">
+                <div class="progress crm-kpi-track progress-bar-mini">
                     <div class="progress-bar progress-bar-default no-percent-text not-dynamic" role="progressbar"
                         aria-valuenow="<?php echo e($percent_not_finished_tasks); ?>" aria-valuemin="0" aria-valuemax="100"
                         style="width: 0%" data-percent="<?php echo e($percent_not_finished_tasks); ?>">

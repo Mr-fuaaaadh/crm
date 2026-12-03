@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-hrm-suite">
     <div class="content">
         <div class="row">
             <?php echo form_open_multipart($this->uri->uri_string(),array('class'=>'insurance-form','autocomplete'=>'off')); ?>
@@ -20,11 +21,7 @@
                     <div class="row">
                         <div class="col-md-12">
 						
-                         <div class="row">
-                             <div class="col-md-8">
-								<br><br>
-                             </div>
-                         </div>   
+                            
                          <div class="form" id="new_insurance">
                             <div class="row">
                                 <div class="col-md-12">

@@ -5,13 +5,15 @@
 .crm-clients .content{padding-top:24px}
 .crm-clients .panel_s{border:1px solid #e0e6ed;border-radius:10px;box-shadow:0 2px 6px rgba(30,41,59,.035);background:#fff}
 .crm-clients .panel_s>.panel-body{padding:22px}
-.crm-clients .crm-client-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:#fff;border:1px solid #e0e5eb;border-radius:7px;padding:5px 0}
-.crm-clients .crm-client-summary>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:12px 17px;min-height:78px;border:0;border-inline-end:1px solid #e8ecf0;border-radius:0;box-shadow:none;background:transparent;font-weight:400}
-.crm-clients .crm-client-summary>div:last-child{border-inline-end:0}
+.crm-clients .crm-client-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.crm-clients .crm-client-summary>div{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px 14px;min-height:105px;border:1px solid #e0e5eb;border-radius:6px;box-shadow:none;background:#fff;font-weight:400}
 .crm-clients .crm-client-summary>div>.tw-font-semibold{font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.6px;color:#253142;font-variant-numeric:tabular-nums;margin:0}
 .crm-clients .crm-client-summary>div>span:not(.tw-font-semibold){order:-1;font-size:11px;line-height:1.4;color:#64748b!important;white-space:normal;overflow:visible;font-weight:500}
-@media(max-width:1200px){.crm-clients .crm-client-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-clients .crm-client-summary>div:nth-child(3){border-inline-end:0}.crm-clients .crm-client-summary>div:nth-child(-n+3){border-bottom:1px solid #e8ecf0}}
-@media(max-width:600px){.crm-clients .crm-client-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-clients .crm-client-summary>div{border-inline-end:1px solid #e8ecf0;border-bottom:1px solid #e8ecf0;padding:11px 13px}.crm-clients .crm-client-summary>div:nth-child(3){border-inline-end:1px solid #e8ecf0}.crm-clients .crm-client-summary>div:nth-child(even){border-inline-end:0}.crm-clients .crm-client-summary>div:nth-last-child(-n+2){border-bottom:0}}
+.crm-clients .crm-client-mini-chart{width:100%;height:5px;background:#edf1f4;border-radius:2px;overflow:hidden;margin-top:7px}
+.crm-clients .crm-client-mini-chart>i{display:block;height:100%;background:#8296a7;border-radius:2px}
+.crm-clients .crm-client-summary>div:nth-child(2) .crm-client-mini-chart>i,.crm-clients .crm-client-summary>div:nth-child(4) .crm-client-mini-chart>i{background:#5b9b87}
+@media(max-width:1200px){.crm-clients .crm-client-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.crm-clients .crm-client-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .crm-clients .crm-client-toolbar{background:#fff;border:1px solid #e0e6ed;border-radius:9px;padding:12px;flex-wrap:wrap;row-gap:8px}
 .crm-clients .btn,#contact.crm-client-contact .btn{border-radius:6px;font-weight:600}
 .crm-clients .btn-primary,#contact.crm-client-contact .btn-primary{background:#087f68;border-color:#087f68;color:#fff}
@@ -299,6 +301,17 @@ $table_data = hooks()->apply_filters('customers_table_columns', $table_data);
 <?php init_tail(); ?>
 <script>
     $(function() {
+        var cards = $('.crm-client-summary').children('div');
+        var counts = cards.map(function() {
+            return Number($(this).children('.tw-font-semibold').text().trim().replace(/,/g, '')) || 0;
+        }).get();
+        var denominators = [counts[0], counts[0], counts[0], counts[3] + counts[4], counts[3] + counts[4], counts[3] + counts[4]];
+        cards.each(function(i) {
+            var ratio = denominators[i] > 0 ? Math.max(0, Math.min(100, counts[i] / denominators[i] * 100)) : 0;
+            var chart = $('<div class="crm-client-mini-chart" role="img"></div>').attr('aria-label', ratio.toFixed(1) + '%').attr('title', ratio.toFixed(1) + '%');
+            chart.append($('<i></i>').css('width', ratio + '%'));
+            $(this).append(chart);
+        });
         var tAPI = initDataTable('.table-clients', admin_url + 'clients/table', [0], [0], {},
             <?= hooks()->apply_filters('customers_table_default_order', json_encode([2, 'asc'])); ?>
         );

@@ -1,12 +1,13 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
 <?php if (isset($form)) {
     echo form_hidden('form_id', $form->id);
 } ?>
-<div id="wrapper">
+<div id="wrapper" class="crm-sales crm-estimate-request">
     <div class="content">
         <div
-            class="<?= ! isset($form) ? 'tw-max-w-4xl tw-mx-auto' : 'tw-w-full'; ?>">
+            class="crm-request-full">
             <?php if (! isset($form)) { ?>
             <div class="alert alert-info">
                 <?= _l('form_builder_create_form_first'); ?>
@@ -99,7 +100,7 @@
                             class="tab-pane<?= ! isset($form) ? ' active' : ''; ?>"
                             id="tab_form_information">
                             <div
-                                class="<?= isset($form) ? 'tw-mx-auto tw-max-w-3xl' : ''; ?>">
+                                class="crm-request-full">
                                 <div class="horizontal-scrollable-tabs">
                                     <div class="scroller arrow-left"><i class="fa fa-angle-left"></i></div>
                                     <div class="scroller arrow-right"><i class="fa fa-angle-right"></i></div>

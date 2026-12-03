@@ -193,4 +193,30 @@
 #kb_group_modal .form-control{border-radius:6px;border-color:#d6dfe7;min-height:38px}
 #kb_group_modal .btn-primary{background:#087f68;border-color:#087f68}
 @media(max-width:767px){.crm-kb #article-form .panel-body,.crm-kb .crm-kb-reading .panel-body{padding:14px}}
+.crm-utilities :is(.table-activity-log,.table-announcements)>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;padding:9px 10px;white-space:nowrap}
+.crm-utilities :is(.table-activity-log,.table-announcements)>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;vertical-align:middle;border-color:#e8ecf0;overflow-wrap:anywhere}
+.crm-utilities :is(.table-activity-log,.table-announcements)>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px}
+.crm-utilities :is(.table-activity-log,.table-announcements)>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px}
+.crm-utilities .crm-utility-full{width:100%;max-width:none;margin:0}
+.crm-utilities .crm-utility-toolbar{background:#fff;border:1px solid #e0e5eb;border-radius:6px;padding:14px 16px 0;margin:0 0 12px}
+.crm-utilities #calendar_filters{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:16px;margin-bottom:16px}
+.crm-utilities #calendar .fc-toolbar{margin-bottom:16px}
+.crm-utilities #calendar .fc-toolbar h2{font-size:20px;font-weight:600;color:#253142}
+.crm-utilities #calendar .fc-button{border-radius:5px;box-shadow:none;text-shadow:none}
+.crm-utilities #calendar .fc-event{border-radius:4px;padding:2px 4px;font-size:11px}
+.crm-utilities #calendar .fc-day-header{background:#f1f5f9;padding:8px;color:#475569}
+.crm-utilities #elfinder{border:1px solid #e0e5eb;border-radius:6px}
+.crm-utilities .crm-export-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.crm-utilities .crm-export-fields>.form-group:first-child{grid-column:1/-1}
+.crm-utilities .shifter:not(.hide){background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:14px}
+.crm-utilities .crm-announcement-reading .tc-content{font-size:15px;line-height:1.8;overflow-wrap:anywhere;padding:24px}
+.crm-utilities .crm-announcement-reading img{max-width:100%;height:auto}
+.crm-utilities .crm-utility-full .tox{border:1px solid #d6dfe7;border-radius:6px}
+.crm-utilities .crm-utility-full .panel-footer{background:#f8fafb;padding:16px 20px}
+.crm-utilities .crm-utility-full .panel-footer>.tw-flex{flex-wrap:wrap;gap:12px}
+body:has(#wrapper.crm-utilities) :is(#newEventModal,#viewEvent) .modal-content{border-radius:8px}
+body:has(#wrapper.crm-utilities) :is(#newEventModal,#viewEvent) :is(.modal-header,.modal-footer){background:#f8fafb;padding:16px 20px}
+body:has(#wrapper.crm-utilities) :is(#newEventModal,#viewEvent) .modal-body{padding:20px}
+body:has(#wrapper.crm-utilities) :is(#newEventModal,#viewEvent) .form-control{border-radius:6px;border-color:#d6dfe7;min-height:38px}
+@media(max-width:767px){.crm-utilities .crm-export-fields{grid-template-columns:1fr}.crm-utilities .crm-announcement-reading .tc-content{padding:14px}}
 </style>

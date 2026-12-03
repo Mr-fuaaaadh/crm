@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-project-workspace">
     <?= form_hidden('project_id', $project->id) ?>
     <div class="content">
         <div class="row">
@@ -37,7 +38,7 @@
                 </div>
             </div>
             <div class="col-md-12">
-                <div class="_buttons">
+                <div class="_buttons crm-project-header">
                     <div class="row">
                         <div class="col-md-7 project-heading">
                             <div class="tw-flex tw-flex-wrap tw-items-center">

@@ -1,8 +1,36 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<style>
+.crm-workspace .workspace-heading{display:flex;align-items:center;gap:12px;padding:4px 0 18px}
+.crm-workspace .workspace-symbol{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#e6f5ef;color:#087f68;font-size:18px;flex:none}
+.crm-workspace .workspace-heading h3{margin:0;font-size:19px;font-weight:700;color:#243140}
+.crm-workspace .horizontal-scrollable-tabs{margin:0;background:#f5f7fa;border:1px solid #e5eaf0;border-radius:8px;padding:5px}
+.crm-workspace .nav-tabs.nav-tabs-horizontal{border:0}
+.crm-workspace .nav-tabs.nav-tabs-horizontal>li>a{border:1px solid transparent!important;border-radius:6px!important;margin:0 3px 0 0;padding:10px 12px;color:#526174;font-size:12px;font-weight:600;white-space:nowrap}
+.crm-workspace .nav-tabs.nav-tabs-horizontal>li>a:hover{background:#e9eef4;color:#243140}
+.crm-workspace .nav-tabs.nav-tabs-horizontal>li.active>a{background:#fff!important;color:#087f68!important;border-color:#dbe6e2!important;box-shadow:0 1px 3px #142b4010}
+.crm-workspace .nav-tabs .menu-icon{margin-inline-end:5px}
+.crm-workspace .nav-tabs .badge{background:#e4f4ee;color:#087f68;font-size:10px}
+.crm-workspace .tab-content{padding-top:16px}
+.crm-workspace .tab-pane>a.full-width{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;float:inline-end;padding:7px 12px;border:1px solid #dfe6eb;border-radius:6px;color:#087f68;background:#fff;font-size:12px;font-weight:600;margin-bottom:14px}
+.crm-workspace .tab-pane>a.full-width:after{content:"›";font-size:17px;line-height:1}
+.crm-workspace .tab-pane>a.full-width:hover{background:#edf8f4}
+.crm-workspace .dataTables_wrapper{clear:both}
+.crm-workspace .dataTables_wrapper .form-control{border-color:#dfe6eb;border-radius:6px;min-height:34px}
+.crm-workspace .dataTables_wrapper .dt-buttons .btn{border-color:#dfe6eb;border-radius:6px;background:#fff}
+.crm-workspace .table>thead>tr>th{background:#f6f8fa!important;color:#475569;font-size:11px;font-weight:700;white-space:normal}
+.crm-workspace .table>tbody>tr>td{padding-top:12px;padding-bottom:12px;border-color:#edf0f3;vertical-align:middle}
+.crm-workspace .table>tbody>tr:hover>td{background:#f7faf9}
+.crm-workspace .table .label{border-radius:5px;font-weight:500}
+.crm-workspace .activity-feed .feed-item{padding-bottom:18px}
+.crm-workspace .activity-feed .feed-item .text{background:#f6f8fa;border:1px solid #e7edf1;border-radius:8px;padding:12px;overflow-wrap:anywhere}
+.crm-workspace a:focus-visible,.crm-workspace button:focus-visible{outline:2px solid #087f68;outline-offset:2px}
+@media(max-width:767px){.crm-workspace .workspace-heading h3{font-size:17px}.crm-workspace .nav-tabs.nav-tabs-horizontal>li>a{padding:8px 10px}}
+</style>
 <div class="widget" id="widget-<?php echo create_widget_id(); ?>" data-name="<?php echo _l('user_widget'); ?>">
-    <div class="panel_s user-data">
+    <div class="panel_s user-data crm-workspace">
         <div class="panel-body home-activity">
             <div class="widget-dragger"></div>
+            <div class="workspace-heading"><span class="workspace-symbol" aria-hidden="true"><i class="fa fa-th-large"></i></span><h3><?= e(_l('user_widget')); ?></h3></div>
             <div class="horizontal-scrollable-tabs panel-full-width-tabs">
                 <div class="scroller scroller-left arrow-left"><i class="fa fa-angle-left"></i></div>
                 <div class="scroller scroller-right arrow-right"><i class="fa fa-angle-right"></i></div>

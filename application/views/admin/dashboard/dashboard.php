@@ -1,18 +1,42 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
 <style>
-#wrapper.crm-dashboard-shell { background:#f4f7fb; min-height:100vh; }
-#wrapper.crm-dashboard-shell .content { padding-top:24px; }
-#wrapper.crm-dashboard-shell .widget .panel_s { border:1px solid #e2e8f0; border-radius:14px; box-shadow:0 3px 12px rgba(15,23,42,.045); margin-bottom:20px; }
-#wrapper.crm-dashboard-shell .widget .panel_s > .panel-body { padding:18px; border-radius:14px; }
-#wrapper.crm-dashboard-shell .widget .panel_s > .panel-heading { background:transparent; border-bottom:1px solid #edf2f7; border-radius:14px 14px 0 0; padding:15px 18px; }
-#wrapper.crm-dashboard-shell .widget .progress { height:7px; border-radius:8px; background:#edf2f7; box-shadow:none; }
-#wrapper.crm-dashboard-shell .widget .progress-bar { border-radius:8px; box-shadow:none; }
-#wrapper.crm-dashboard-shell .widget .table > thead > tr > th { background:#f8fafc; color:#475569; font-size:12px; font-weight:600; border-bottom:1px solid #e2e8f0; }
-#wrapper.crm-dashboard-shell .widget .table > tbody > tr > td { border-color:#edf2f7; vertical-align:middle; }
-#wrapper.crm-dashboard-shell .widget .btn, #wrapper.crm-dashboard-shell .widget .form-control { border-radius:7px; }
-#wrapper.crm-dashboard-shell .widget canvas { max-width:100%; }
-@media(max-width:767px){ #wrapper.crm-dashboard-shell .widget .panel_s > .panel-body { padding:12px; } }
+#wrapper.crm-dashboard-shell {background:#eef2f8;min-height:100vh}
+#wrapper.crm-dashboard-shell .content {padding-top:28px}
+.crm-dashboard-shell .crm-hero {margin:0 0 24px;padding:25px 28px;border-radius:18px;background:linear-gradient(115deg,#142849,#244c83);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.crm-dashboard-shell .crm-hero h1 {font-size:28px;font-weight:700;margin:5px 0;color:#fff}
+.crm-dashboard-shell .crm-hero p {margin:0;color:#dce7f7}
+.crm-dashboard-shell .crm-hero small {color:#b9cdec;letter-spacing:1.5px;font-weight:600}
+.crm-dashboard-shell .crm-hero-date {white-space:nowrap;color:#fff;font-size:14px}
+.crm-dashboard-shell .crm-dashboard-grid {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start;margin:0}
+.crm-dashboard-shell .crm-dashboard-grid:before,.crm-dashboard-shell .crm-dashboard-grid:after {display:none}
+.crm-dashboard-shell .crm-dashboard-grid > [data-container] {float:none;width:auto;min-width:0;padding:0;margin:0;grid-column:span 12}
+.crm-dashboard-shell .crm-dashboard-grid > [data-container="middle-left-6"],.crm-dashboard-shell .crm-dashboard-grid > [data-container="middle-right-6"] {grid-column:span 6}
+.crm-dashboard-shell .crm-dashboard-grid > [data-container="left-8"] {grid-column:span 8}
+.crm-dashboard-shell .crm-dashboard-grid > [data-container="right-4"],.crm-dashboard-shell .crm-dashboard-grid > [data-container^="bottom-"] {grid-column:span 4}
+.crm-dashboard-shell .crm-dashboard-grid > .clearfix {display:none}
+.crm-dashboard-shell .crm-dashboard-grid > :not([data-container]):not(.clearfix) {grid-column:1/-1;min-width:0}
+.crm-dashboard-shell .widget {min-width:0}
+.crm-dashboard-shell .widget .panel_s {background:#fff;border:1px solid #dfe7f1;border-radius:16px;box-shadow:0 4px 16px rgba(26,46,78,.06);margin-bottom:18px}
+.crm-dashboard-shell .widget .panel_s > .panel-body {padding:18px;border-radius:16px}
+.crm-dashboard-shell .widget .panel_s > .panel-heading {background:#fff;border-bottom:1px solid #e8eef6;border-radius:16px 16px 0 0;padding:15px 18px;font-weight:600}
+.crm-dashboard-shell .widget .top_stats_wrapper {background:#fff;border:1px solid #dfe7f1;border-radius:16px;padding:18px;min-height:132px;box-shadow:0 4px 16px rgba(26,46,78,.06);margin-bottom:12px}
+.crm-dashboard-shell .top_stats_wrapper > .tw-flex {display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.crm-dashboard-shell .top_stats_wrapper .tw-truncate {white-space:normal;overflow:visible;text-overflow:clip;font-size:13px;line-height:1.4}
+.crm-dashboard-shell .top_stats_wrapper > .tw-flex > .tw-font-semibold {font-size:25px;color:#18365c;font-weight:700}
+.crm-dashboard-shell .top_stats_wrapper svg {flex-shrink:0;color:#3269b5}
+.crm-dashboard-shell .widget .progress {height:7px;border-radius:8px;background:#e9eff7;box-shadow:none}
+.crm-dashboard-shell .widget .progress-bar {border-radius:8px;box-shadow:none}
+.crm-dashboard-shell .finance-summary .home-summary > div > .row {margin:0;padding:12px;background:#f7f9fc;border:1px solid #e6edf6;border-radius:12px}
+.crm-dashboard-shell .finance-summary .text-stats-wrapper a {margin-bottom:3px}
+.crm-dashboard-shell .finance-summary .progress-finance-status {margin-bottom:9px;font-size:11px}
+.crm-dashboard-shell .widget .table > thead > tr > th {background:#f2f6fb;color:#475569;font-size:12px;font-weight:600;border-bottom:1px solid #e2e8f0}
+.crm-dashboard-shell .widget .table > tbody > tr > td {border-color:#edf2f7;vertical-align:middle}
+.crm-dashboard-shell .widget .btn,.crm-dashboard-shell .widget .form-control {border-radius:8px}
+.crm-dashboard-shell .widget canvas {max-width:100%}
+@media(max-width:1199px){.crm-dashboard-shell .crm-dashboard-grid > [data-container^="bottom-"] {grid-column:span 6}}
+@media(max-width:991px){.crm-dashboard-shell .crm-dashboard-grid > [data-container] {grid-column:1/-1!important}.crm-dashboard-shell .crm-hero {flex-wrap:wrap}}
+@media(max-width:767px){.crm-dashboard-shell .crm-hero {padding:18px}.crm-dashboard-shell .crm-hero h1 {font-size:23px}.crm-dashboard-shell .widget .panel_s > .panel-body {padding:12px}}
 </style>
 <div id="wrapper" class="crm-dashboard-shell">
     <div class="screen-options-area"></div>
@@ -27,7 +51,8 @@
         <?= _l('dashboard_options'); ?>
     </div>
     <div class="content">
-        <div class="row">
+        <header class="crm-hero"><div><small>TRUEFOX CRM</small><h1><?= e(_l('dashboard_string')); ?></h1><p>Business overview &amp; activity</p></div><div class="crm-hero-date"><i class="fa fa-calendar" aria-hidden="true"></i> <?= e(_d(date('Y-m-d'))); ?></div></header>
+        <div class="row crm-dashboard-grid">
             <?php $this->load->view('admin/includes/alerts'); ?>
 
             <?php hooks()->do_action('before_start_render_dashboard_content'); ?>

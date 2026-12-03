@@ -1,4 +1,10 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<style>
+.task-single-header{background:#f8fafb;border-bottom:1px solid #e0e5eb;padding:18px 22px}
+.task-single-col-left,.task-single-col-right{padding:20px}
+.task-single-col-right{background:#f8fafb;border-radius:6px}
+.task-single-col-left .form-control,.task-single-col-right .form-control{border-radius:6px;border-color:#d6dfe7}
+</style>
 <div class="modal-header task-single-header"
     data-task-single-id="<?= e($task->id); ?>"
     data-status="<?= e($task->status); ?>">

@@ -1,9 +1,10 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
 <?php $isSignedOrMarkedSigned = isset($contract) && ($contract->signed == 1 || $contract->marked_as_signed == 1); ?>
-<div id="wrapper">
+<div id="wrapper" class="crm-sales">
     <div class="content">
-        <div class="tw-max-w-5xl tw-mx-auto">
+        <div class="tw-max-w-5xl tw-mx-auto crm-contract-detail">
             <?php if (isset($contract) && $contract->signed == 1) { ?>
             <div class="alert alert-warning">
                 <?= _l('contract_signed_not_all_fields_editable'); ?>
@@ -252,6 +253,7 @@
                                     </label>
                                 </div>
                             </div>
+                            <div class="crm-contract-fields">
                             <div class="form-group select-placeholder f_client_id">
                                 <label for="clientid" class="control-label"><span class="text-danger">*
                                     </span><?= _l('contract_client_string'); ?></label>
@@ -290,9 +292,11 @@
                             </div>
 
                             <?php $value = (isset($contract) ? $contract->subject : ''); ?>
+                            <div style="grid-column:1/-1">
                             <i class="fa-regular fa-circle-question pull-left tw-mt-0.5 tw-mr-1" data-toggle="tooltip"
                                 title="<?= _l('contract_subject_tooltip'); ?>"></i>
                             <?= render_input('subject', 'contract_subject', $value); ?>
+                            </div>
                             <div class="form-group">
                                 <label
                                     for="contract_value"><?= _l('contract_value'); ?></label>
@@ -336,10 +340,11 @@ if (is_admin() || get_option('staff_members_create_inline_contract_types') == '1
                             </div>
                             <?php $value = (isset($contract) ? $contract->description : ''); ?>
                             <?= render_textarea('description', 'contract_description', $value, ['rows' => 6]); ?>
+                            </div>
                             <?php $rel_id = (isset($contract) ? $contract->id : false); ?>
                             <?= render_custom_fields('contracts', $rel_id); ?>
 
-                            <div class="text-right">
+                            <div class="text-right crm-contract-save">
                                 <button type="submit" class="btn btn-primary">
                                     <?= _l('submit'); ?>
                                 </button>

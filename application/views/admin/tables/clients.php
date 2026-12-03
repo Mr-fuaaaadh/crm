@@ -21,6 +21,10 @@ return App_table::find('clients')
             db_prefix() . 'clients.active',
             '(SELECT GROUP_CONCAT(name SEPARATOR ",") FROM ' . db_prefix() . 'customer_groups JOIN ' . db_prefix() . 'customers_groups ON ' . db_prefix() . 'customer_groups.groupid = ' . db_prefix() . 'customers_groups.id WHERE customer_id = ' . db_prefix() . 'clients.userid ORDER by name ASC) as customerGroups',
             db_prefix() . 'clients.datecreated as datecreated',
+            db_prefix() . 'clients.city as city',
+            db_prefix() . 'clients.state as state',
+            db_prefix() . 'clients.zip as zip',
+            db_prefix() . 'clients.website as website',
         ];
 
         $sIndexColumn = 'userid';
@@ -58,7 +62,6 @@ return App_table::find('clients')
         $result = data_tables_init($aColumns, $sIndexColumn, $sTable, $join, $where, [
             db_prefix() . 'contacts.id as contact_id',
             'lastname',
-            db_prefix() . 'clients.zip as zip',
             'registration_confirmed',
             'vat',
         ]);
@@ -143,6 +146,11 @@ return App_table::find('clients')
             $row[] = $groupsRow;
 
             $row[] = e(_dt($aRow['datecreated']));
+
+            $row[] = e($aRow['city'] ?? '');
+            $row[] = e($aRow['state'] ?? '');
+            $row[] = e($aRow['zip'] ?? '');
+            $row[] = e($aRow['website'] ?? '');
 
             // Custom fields add values
             foreach ($customFieldsColumns as $customFieldColumn) {

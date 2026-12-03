@@ -1,13 +1,14 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
 <?php set_ticket_open($ticket->adminread, $ticket->ticketid); ?>
-<div id="wrapper">
+<div id="wrapper" class="crm-sales crm-support">
     <div class="tw-h-full">
         <div class="sm:tw-flex tw-h-full">
-            <div class="sm:tw-w-2/3">
+            <div class="sm:tw-w-2/3 crm-ticket-conversation">
                 <div class="tw-h-full">
                     <div
-                        class="tw-py-4 tw-px-6 tw-bg-gradient-to-r tw-from-neutral-50 tw-to-white tw-border-b tw-border-solid tw-border-neutral-300 tw-sticky tw-top-0 tw-z-20 sm:tw-h-[61px]">
+                        class="tw-py-4 tw-px-6 crm-ticket-header tw-border-b tw-border-solid tw-border-neutral-300 tw-sticky tw-top-0 tw-z-20 sm:tw-h-[61px]">
                         <div class="sm:tw-flex sm:tw-items-center sm:tw-justify-between sm:tw-space-x-4 rtl:tw-space-x-reverse"
                             id="ticketLeftInformation">
                             <div
@@ -208,7 +209,7 @@
                     </div>
                 </div>
             </div>
-            <div class="sm:tw-flex-1 sm:tw-w-1/3 tw-relative">
+            <div class="sm:tw-flex-1 sm:tw-w-1/3 tw-relative crm-ticket-sidebar">
                 <div class="tw-px-6 sm:tw-px-0">
                     <div class="ticket-right-column tw-h-full tw-bg-white tw-overflow-y-auto tw-border ltr:sm:tw-border-l sm:tw-border-r-0 sm:tw-border-y-0 tw-border-solid tw-border-neutral-300 sm:tw-fixed sm:tw-top-[58px] tw-rounded-md sm:tw-rounded-none rtl:sm:tw-border-r"
                         id="ticketDetails">

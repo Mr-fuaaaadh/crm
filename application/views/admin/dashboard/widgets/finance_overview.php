@@ -38,7 +38,7 @@ switch (count(array_filter([$canViewInvoices, $canViewEstimates, $canViewProposa
                     <div
                         class="col-md-6 col-lg-<?= e($totalColumnsLg); ?> col-sm-6">
                         <div class="row">
-                            <div class="col-md-12">
+                                                        <div class="col-md-12">
                                 <p
                                     class="text-neutral-700 tw-mb-8 tw-inline-flex tw-items-center tw-space-x-1.5 rtl:tw-space-x-reverse -tw-mt-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -54,124 +54,95 @@ switch (count(array_filter([$canViewInvoices, $canViewEstimates, $canViewProposa
                                 </p>
 
                             </div>
+                            <div aria-hidden="true" style="display:flex;justify-content:space-between;font-size:10px;color:#64748b;padding:0 8px;margin-bottom:8px;order:2;width:100%;clear:both"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
                             <?php $percent_data = get_invoices_percent_by_status(6); ?>
-                            <div class="col-md-12 text-stats-wrapper">
-                                <a href="<?= admin_url('invoices/list_invoices?status=6'); ?>"
-                                    class="text-muted mbot15 inline-block">
+                            <div class="col-md-12" style="padding:0 8px;margin-bottom:10px">
+                                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px">
+                                    <a style="margin:0;min-width:0;overflow-wrap:anywhere" href="<?= admin_url('invoices/list_invoices?status=6'); ?>"
+                                    class="text-muted  inline-block">
                                     <span
                                         class="_total bold"><?= e($percent_data['total_by_status']); ?></span>
                                     <?= format_invoice_status(6, '', false); ?>
                                 </a>
-                            </div>
-                            <div class="col-md-12 text-right progress-finance-status tw-text-neutral-400">
-                                <?= e($percent_data['percent']); ?>%
-                                <div class="progress no-margin progress-bar-mini">
-                                    <div class="progress-bar progress-bar-default no-percent-text not-dynamic"
-                                        role="progressbar"
-                                        aria-valuenow="<?= e($percent_data['percent']); ?>"
-                                        aria-valuemin="0" aria-valuemax="100" style="width: 0%"
-                                        data-percent="<?= e($percent_data['percent']); ?>">
-                                    </div>
+                                    <span style="font-size:11px;color:#64748b;white-space:nowrap"><?= e($percent_data['percent']); ?>%</span>
+                                </div>
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e($percent_data['percent']); ?>" aria-label="<?= e(strip_tags(format_invoice_status(6, '', false))); ?>" style="height:15px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(to right,#f1f5f9 0,#f1f5f9 calc(25% - 1px),#dbe3eb calc(25% - 1px),#dbe3eb 25%);overflow:hidden">
+                                    <div class="progress-bar progress-bar-default" style="height:100%;border-radius:3px;width:<?= e(max(0,min(100,(float) str_replace(',', '', $percent_data['percent'])))); ?>%;box-shadow:none"></div>
                                 </div>
                             </div>
                             <?php $percent_data = get_invoices_percent_by_status('not_sent'); ?>
-                            <div class="col-md-12 text-stats-wrapper">
-                                <a href="<?= admin_url('invoices/list_invoices?not_sent=1'); ?>"
-                                    class="text-muted inline-block mbot15">
+                            <div class="col-md-12" style="padding:0 8px;margin-bottom:10px">
+                                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px">
+                                    <a style="margin:0;min-width:0;overflow-wrap:anywhere" href="<?= admin_url('invoices/list_invoices?not_sent=1'); ?>"
+                                    class="text-muted inline-block ">
                                     <span
                                         class="_total bold"><?= e($percent_data['total_by_status']); ?></span>
                                     <?= _l('not_sent_indicator'); ?>
                                 </a>
-                            </div>
-                            <div class="col-md-12 text-right progress-finance-status tw-text-neutral-400">
-                                <?= e($percent_data['percent']); ?>%
-                                <div class="progress no-margin progress-bar-mini">
-                                    <div class="progress-bar progress-bar-default no-percent-text not-dynamic"
-                                        role="progressbar"
-                                        aria-valuenow="<?= e($percent_data['percent']); ?>"
-                                        aria-valuemin="0" aria-valuemax="100" style="width: 0%"
-                                        data-percent="<?= e($percent_data['percent']); ?>">
-                                    </div>
+                                    <span style="font-size:11px;color:#64748b;white-space:nowrap"><?= e($percent_data['percent']); ?>%</span>
+                                </div>
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e($percent_data['percent']); ?>" aria-label="<?= e(strip_tags(_l('not_sent_indicator'))); ?>" style="height:15px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(to right,#f1f5f9 0,#f1f5f9 calc(25% - 1px),#dbe3eb calc(25% - 1px),#dbe3eb 25%);overflow:hidden">
+                                    <div class="progress-bar progress-bar-default" style="height:100%;border-radius:3px;width:<?= e(max(0,min(100,(float) str_replace(',', '', $percent_data['percent'])))); ?>%;box-shadow:none"></div>
                                 </div>
                             </div>
                             <?php $percent_data = get_invoices_percent_by_status(1); ?>
-                            <div class="col-md-12 text-stats-wrapper">
-                                <a href="<?= admin_url('invoices/list_invoices?status=1'); ?>"
-                                    class="text-danger mbot15 inline-block">
+                            <div class="col-md-12" style="padding:0 8px;margin-bottom:10px">
+                                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px">
+                                    <a style="margin:0;min-width:0;overflow-wrap:anywhere" href="<?= admin_url('invoices/list_invoices?status=1'); ?>"
+                                    class="text-danger  inline-block">
                                     <span
                                         class="_total bold"><?= e($percent_data['total_by_status']); ?></span>
                                     <?= format_invoice_status(1, '', false); ?>
                                 </a>
-                            </div>
-                            <div class="col-md-12 text-right progress-finance-status tw-text-neutral-400">
-                                <?= e($percent_data['percent']); ?>%
-                                <div class="progress no-margin progress-bar-mini">
-                                    <div class="progress-bar progress-bar-danger no-percent-text not-dynamic"
-                                        role="progressbar"
-                                        aria-valuenow="<?= e($percent_data['percent']); ?>"
-                                        aria-valuemin="0" aria-valuemax="100" style="width: 0%"
-                                        data-percent="<?= e($percent_data['percent']); ?>">
-                                    </div>
+                                    <span style="font-size:11px;color:#64748b;white-space:nowrap"><?= e($percent_data['percent']); ?>%</span>
+                                </div>
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e($percent_data['percent']); ?>" aria-label="<?= e(strip_tags(format_invoice_status(1, '', false))); ?>" style="height:15px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(to right,#f1f5f9 0,#f1f5f9 calc(25% - 1px),#dbe3eb calc(25% - 1px),#dbe3eb 25%);overflow:hidden">
+                                    <div class="progress-bar progress-bar-danger" style="height:100%;border-radius:3px;width:<?= e(max(0,min(100,(float) str_replace(',', '', $percent_data['percent'])))); ?>%;box-shadow:none"></div>
                                 </div>
                             </div>
                             <?php $percent_data = get_invoices_percent_by_status(3); ?>
-                            <div class="col-md-12 text-stats-wrapper">
-                                <a href="<?= admin_url('invoices/list_invoices?status=3'); ?>"
-                                    class="text-warning mbot15 inline-block">
+                            <div class="col-md-12" style="padding:0 8px;margin-bottom:10px">
+                                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px">
+                                    <a style="margin:0;min-width:0;overflow-wrap:anywhere" href="<?= admin_url('invoices/list_invoices?status=3'); ?>"
+                                    class="text-warning  inline-block">
                                     <span
                                         class="_total bold"><?= e($percent_data['total_by_status']); ?></span>
                                     <?= format_invoice_status(3, '', false); ?>
                                 </a>
-                            </div>
-                            <div class="col-md-12 text-right progress-finance-status tw-text-neutral-400">
-                                <?= e($percent_data['percent']); ?>%
-                                <div class="progress no-margin progress-bar-mini">
-                                    <div class="progress-bar progress-bar-danger no-percent-text not-dynamic"
-                                        role="progressbar"
-                                        aria-valuenow="<?= e($percent_data['percent']); ?>"
-                                        aria-valuemin="0" aria-valuemax="100" style="width: 0%"
-                                        data-percent="<?= e($percent_data['percent']); ?>">
-                                    </div>
+                                    <span style="font-size:11px;color:#64748b;white-space:nowrap"><?= e($percent_data['percent']); ?>%</span>
+                                </div>
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e($percent_data['percent']); ?>" aria-label="<?= e(strip_tags(format_invoice_status(3, '', false))); ?>" style="height:15px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(to right,#f1f5f9 0,#f1f5f9 calc(25% - 1px),#dbe3eb calc(25% - 1px),#dbe3eb 25%);overflow:hidden">
+                                    <div class="progress-bar progress-bar-danger" style="height:100%;border-radius:3px;width:<?= e(max(0,min(100,(float) str_replace(',', '', $percent_data['percent'])))); ?>%;box-shadow:none"></div>
                                 </div>
                             </div>
                             <?php $percent_data = get_invoices_percent_by_status(4); ?>
-                            <div class="col-md-12 text-stats-wrapper">
-                                <a href="<?= admin_url('invoices/list_invoices?status=4'); ?>"
-                                    class="text-warning mbot15 inline-block">
+                            <div class="col-md-12" style="padding:0 8px;margin-bottom:10px">
+                                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px">
+                                    <a style="margin:0;min-width:0;overflow-wrap:anywhere" href="<?= admin_url('invoices/list_invoices?status=4'); ?>"
+                                    class="text-warning  inline-block">
                                     <span
                                         class="_total bold"><?= e($percent_data['total_by_status']); ?></span>
                                     <?= format_invoice_status(4, '', false); ?>
                                 </a>
-                            </div>
-                            <div class="col-md-12 text-right progress-finance-status tw-text-neutral-400">
-                                <?= e($percent_data['percent']); ?>%
-                                <div class="progress no-margin progress-bar-mini">
-                                    <div class="progress-bar progress-bar-warning no-percent-text not-dynamic"
-                                        role="progressbar"
-                                        aria-valuenow="<?= e($percent_data['percent']); ?>"
-                                        aria-valuemin="0" aria-valuemax="100" style="width: 0%"
-                                        data-percent="<?= e($percent_data['percent']); ?>">
-                                    </div>
+                                    <span style="font-size:11px;color:#64748b;white-space:nowrap"><?= e($percent_data['percent']); ?>%</span>
+                                </div>
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e($percent_data['percent']); ?>" aria-label="<?= e(strip_tags(format_invoice_status(4, '', false))); ?>" style="height:15px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(to right,#f1f5f9 0,#f1f5f9 calc(25% - 1px),#dbe3eb calc(25% - 1px),#dbe3eb 25%);overflow:hidden">
+                                    <div class="progress-bar progress-bar-warning" style="height:100%;border-radius:3px;width:<?= e(max(0,min(100,(float) str_replace(',', '', $percent_data['percent'])))); ?>%;box-shadow:none"></div>
                                 </div>
                             </div>
                             <?php $percent_data = get_invoices_percent_by_status(2); ?>
-                            <div class="col-md-12 text-stats-wrapper">
-                                <a href="<?= admin_url('invoices/list_invoices?status=2'); ?>"
-                                    class="text-success mbot15 inline-block">
+                            <div class="col-md-12" style="padding:0 8px;margin-bottom:10px">
+                                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px">
+                                    <a style="margin:0;min-width:0;overflow-wrap:anywhere" href="<?= admin_url('invoices/list_invoices?status=2'); ?>"
+                                    class="text-success  inline-block">
                                     <span
                                         class="_total bold"><?= e($percent_data['total_by_status']); ?></span>
                                     <?= format_invoice_status(2, '', false); ?>
                                 </a>
-                            </div>
-                            <div class="col-md-12 text-right progress-finance-status tw-text-neutral-400">
-                                <?= e($percent_data['percent']); ?>%
-                                <div class="progress no-margin progress-bar-mini">
-                                    <div class="progress-bar progress-bar-success no-percent-text not-dynamic"
-                                        role="progressbar"
-                                        aria-valuenow="<?= e($percent_data['percent']); ?>"
-                                        aria-valuemin="0" aria-valuemax="100" style="width: 0%"
-                                        data-percent="<?= e($percent_data['percent']); ?>">
-                                    </div>
+                                    <span style="font-size:11px;color:#64748b;white-space:nowrap"><?= e($percent_data['percent']); ?>%</span>
+                                </div>
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e($percent_data['percent']); ?>" aria-label="<?= e(strip_tags(format_invoice_status(2, '', false))); ?>" style="height:15px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(to right,#f1f5f9 0,#f1f5f9 calc(25% - 1px),#dbe3eb calc(25% - 1px),#dbe3eb 25%);overflow:hidden">
+                                    <div class="progress-bar progress-bar-success" style="height:100%;border-radius:3px;width:<?= e(max(0,min(100,(float) str_replace(',', '', $percent_data['percent'])))); ?>%;box-shadow:none"></div>
                                 </div>
                             </div>
                         </div>
@@ -181,7 +152,7 @@ switch (count(array_filter([$canViewInvoices, $canViewEstimates, $canViewProposa
                     <div
                         class="col-md-6 col-lg-<?= e($totalColumnsLg); ?> col-sm-6">
                         <div class="row">
-                            <div class="col-md-12 text-stats-wrapper">
+                                                        <div class="col-md-12 text-stats-wrapper">
                                 <p
                                     class="text-neutral-700 tw-mb-8 tw-inline-flex tw-items-center tw-space-x-1.5 rtl:tw-space-x-reverse -tw-mt-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -196,6 +167,7 @@ switch (count(array_filter([$canViewInvoices, $canViewEstimates, $canViewProposa
                                 </p>
 
                             </div>
+                            <div aria-hidden="true" style="display:flex;justify-content:space-between;font-size:10px;color:#64748b;padding:0 8px;margin-bottom:8px;order:2;width:100%;clear:both"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
                             <?php
                            // Add not sent
                         array_splice($estimate_statuses, 1, 0, 'not_sent');
@@ -207,23 +179,18 @@ switch (count(array_filter([$canViewInvoices, $canViewEstimates, $canViewProposa
                                 $url = admin_url('estimates/list_estimates?status=' . $status);
                             }
                             $percent_data = get_estimates_percent_by_status($status); ?>
-                            <div class="col-md-12 text-stats-wrapper">
-                                <a href="<?= e($url); ?>"
-                                    class="text-<?= estimate_status_color_class($status, true); ?> mbot15 inline-block estimate-status-dashboard-<?= estimate_status_color_class($status, true); ?>">
+                            <div class="col-md-12" style="padding:0 8px;margin-bottom:10px">
+                                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px">
+                                    <a style="margin:0;min-width:0;overflow-wrap:anywhere" href="<?= e($url); ?>"
+                                    class="text-<?= estimate_status_color_class($status, true); ?>  inline-block estimate-status-dashboard-<?= estimate_status_color_class($status, true); ?>">
                                     <span
                                         class="_total bold"><?= e($percent_data['total_by_status']); ?></span>
                                     <?= format_estimate_status($status, '', false); ?>
                                 </a>
-                            </div>
-                            <div class="col-md-12 text-right progress-finance-status tw-text-neutral-400">
-                                <?= e($percent_data['percent']); ?>%
-                                <div class="progress no-margin progress-bar-mini">
-                                    <div class="progress-bar progress-bar-<?= estimate_status_color_class($status); ?> no-percent-text not-dynamic"
-                                        role="progressbar"
-                                        aria-valuenow="<?= e($percent_data['percent']); ?>"
-                                        aria-valuemin="0" aria-valuemax="100" style="width: 0%"
-                                        data-percent="<?= e($percent_data['percent']); ?>">
-                                    </div>
+                                    <span style="font-size:11px;color:#64748b;white-space:nowrap"><?= e($percent_data['percent']); ?>%</span>
+                                </div>
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e($percent_data['percent']); ?>" aria-label="<?= e(strip_tags(format_estimate_status($status, '', false))); ?>" style="height:15px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(to right,#f1f5f9 0,#f1f5f9 calc(25% - 1px),#dbe3eb calc(25% - 1px),#dbe3eb 25%);overflow:hidden">
+                                    <div class="progress-bar progress-bar-<?= estimate_status_color_class($status); ?>" style="height:100%;border-radius:3px;width:<?= e(max(0,min(100,(float) str_replace(',', '', $percent_data['percent'])))); ?>%;box-shadow:none"></div>
                                 </div>
                             </div>
                             <?php
@@ -235,7 +202,7 @@ switch (count(array_filter([$canViewInvoices, $canViewEstimates, $canViewProposa
                     <div
                         class="col-md-12 col-sm-6 col-lg-<?= e($totalColumnsLg); ?>">
                         <div class="row">
-                            <div class="col-md-12 text-stats-wrapper">
+                                                        <div class="col-md-12 text-stats-wrapper">
                                 <p
                                     class="text-neutral-700 tw-mb-8 tw-inline-flex tw-items-center tw-space-x-1.5 rtl:tw-space-x-reverse -tw-mt-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -250,26 +217,22 @@ switch (count(array_filter([$canViewInvoices, $canViewEstimates, $canViewProposa
                                 </p>
 
                             </div>
+                            <div aria-hidden="true" style="display:flex;justify-content:space-between;font-size:10px;color:#64748b;padding:0 8px;margin-bottom:8px;order:2;width:100%;clear:both"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
                             <?php foreach ($proposal_statuses as $status) {
                                 $url          = admin_url('proposals/list_proposals?status=' . $status);
                                 $percent_data = get_proposals_percent_by_status($status); ?>
-                            <div class="col-md-12 text-stats-wrapper">
-                                <a href="<?= e($url); ?>"
-                                    class="text-<?= proposal_status_color_class($status, true); ?> mbot15 inline-block">
+                            <div class="col-md-12" style="padding:0 8px;margin-bottom:10px">
+                                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px">
+                                    <a style="margin:0;min-width:0;overflow-wrap:anywhere" href="<?= e($url); ?>"
+                                    class="text-<?= proposal_status_color_class($status, true); ?>  inline-block">
                                     <span
                                         class="_total bold"><?= e($percent_data['total_by_status']); ?></span>
                                     <?= format_proposal_status($status, '', false); ?>
                                 </a>
-                            </div>
-                            <div class="col-md-12 text-right progress-finance-status tw-text-neutral-400">
-                                <?= e($percent_data['percent']); ?>%
-                                <div class="progress no-margin progress-bar-mini">
-                                    <div class="progress-bar progress-bar-<?= proposal_status_color_class($status); ?> no-percent-text not-dynamic"
-                                        role="progressbar"
-                                        aria-valuenow="<?= e($percent_data['percent']); ?>"
-                                        aria-valuemin="0" aria-valuemax="100" style="width: 0%"
-                                        data-percent="<?= e($percent_data['percent']); ?>">
-                                    </div>
+                                    <span style="font-size:11px;color:#64748b;white-space:nowrap"><?= e($percent_data['percent']); ?>%</span>
+                                </div>
+                                <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= e($percent_data['percent']); ?>" aria-label="<?= e(strip_tags(format_proposal_status($status, '', false))); ?>" style="height:15px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(to right,#f1f5f9 0,#f1f5f9 calc(25% - 1px),#dbe3eb calc(25% - 1px),#dbe3eb 25%);overflow:hidden">
+                                    <div class="progress-bar progress-bar-<?= proposal_status_color_class($status); ?>" style="height:100%;border-radius:3px;width:<?= e(max(0,min(100,(float) str_replace(',', '', $percent_data['percent'])))); ?>%;box-shadow:none"></div>
                                 </div>
                             </div>
                             <?php } ?>

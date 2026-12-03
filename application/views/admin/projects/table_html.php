@@ -14,6 +14,10 @@ $table_data = [
    _l('project_deadline'),
    _l('project_members'),
    _l('project_status'),
+   _l('project_billing_type'),
+   _l('estimated_hours'),
+   _l('project_progress'),
+   _l('project_completed_date'),
 ];
 
 $custom_fields = get_custom_fields('projects', ['show_on_table' => 1]);

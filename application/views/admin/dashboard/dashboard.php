@@ -1,6 +1,20 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<style>
+#wrapper.crm-dashboard-shell { background:#f4f7fb; min-height:100vh; }
+#wrapper.crm-dashboard-shell .content { padding-top:24px; }
+#wrapper.crm-dashboard-shell .widget .panel_s { border:1px solid #e2e8f0; border-radius:14px; box-shadow:0 3px 12px rgba(15,23,42,.045); margin-bottom:20px; }
+#wrapper.crm-dashboard-shell .widget .panel_s > .panel-body { padding:18px; border-radius:14px; }
+#wrapper.crm-dashboard-shell .widget .panel_s > .panel-heading { background:transparent; border-bottom:1px solid #edf2f7; border-radius:14px 14px 0 0; padding:15px 18px; }
+#wrapper.crm-dashboard-shell .widget .progress { height:7px; border-radius:8px; background:#edf2f7; box-shadow:none; }
+#wrapper.crm-dashboard-shell .widget .progress-bar { border-radius:8px; box-shadow:none; }
+#wrapper.crm-dashboard-shell .widget .table > thead > tr > th { background:#f8fafc; color:#475569; font-size:12px; font-weight:600; border-bottom:1px solid #e2e8f0; }
+#wrapper.crm-dashboard-shell .widget .table > tbody > tr > td { border-color:#edf2f7; vertical-align:middle; }
+#wrapper.crm-dashboard-shell .widget .btn, #wrapper.crm-dashboard-shell .widget .form-control { border-radius:7px; }
+#wrapper.crm-dashboard-shell .widget canvas { max-width:100%; }
+@media(max-width:767px){ #wrapper.crm-dashboard-shell .widget .panel_s > .panel-body { padding:12px; } }
+</style>
+<div id="wrapper" class="crm-dashboard-shell">
     <div class="screen-options-area"></div>
     <div class="screen-options-btn">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"

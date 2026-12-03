@@ -1,5 +1,5 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<li data-task-id="<?= e($task['id']); ?>" class="task<?php if ($task['current_user_is_assigned']) {
+<li data-task-id="<?= e($task['id']); ?>" class="task crm-task-kanban-card<?php if ($task['current_user_is_assigned']) {
     echo ' current-user-task';
 } if ((! empty($task['duedate']) && $task['duedate'] < date('Y-m-d')) && $task['status'] != Tasks_model::STATUS_COMPLETE) {
     echo ' overdue-task';
@@ -7,9 +7,10 @@
     echo ' not-sortable';
 } ?>">
     <div class="panel-body"
-        style="border-top: 2px solid <?= e(task_priority_color($task['priority'])); ?>;">
+        >
         <div class="row">
             <div class="col-md-12 task-name">
+                <span class="pull-right" style="font-size:11px;color:<?= e(task_priority_color($task['priority'])); ?>"><?= e(task_priority($task['priority'])); ?></span>
                 <a href="<?= admin_url('tasks/view/' . $task['id']); ?>"
                     class="tw-font-medium"
                     onclick="init_task_modal(<?= e($task['id']); ?>);return false;">

@@ -1,4 +1,14 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<style>
+#convert_lead_to_client_modal .modal-dialog{width:calc(100% - 48px);max-width:1100px}
+#convert_lead_to_client_modal .modal-content{border-radius:8px}
+#convert_lead_to_client_modal .modal-header,#convert_lead_to_client_modal .modal-footer{background:#f8fafb;padding:16px 24px}
+#convert_lead_to_client_modal .modal-body{padding:24px}
+#convert_lead_to_client_modal .crm-convert-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#convert_lead_to_client_modal .crm-convert-fields>.form-group:has(textarea){grid-column:1/-1}
+#convert_lead_to_client_modal .form-control,#convert_lead_to_client_modal .bootstrap-select>.btn{border-radius:6px;border-color:#d6dfe7;min-height:38px}
+@media(max-width:767px){#convert_lead_to_client_modal .modal-dialog{width:auto;margin:10px}#convert_lead_to_client_modal .crm-convert-fields{grid-template-columns:1fr}}
+</style>
 <div class="modal fade" id="convert_lead_to_client_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
         <?php echo form_open('admin/leads/convert_to_customer', ['id' => 'lead_to_client_form']); ?>
@@ -26,6 +36,7 @@
 }
            ?>
                 <?php echo form_hidden('default_language', $lead->default_language); ?>
+                <div class="crm-convert-fields">
                 <?php echo render_input('firstname', 'lead_convert_to_client_firstname', $firstname); ?>
                 <?php echo render_input('lastname', 'lead_convert_to_client_lastname', $lastname); ?>
                 <?php echo render_input('title', 'contact_position', $lead->title); ?>
@@ -43,6 +54,7 @@
            echo render_select('country', $countries, [ 'country_id', [ 'short_name']], 'clients_country', $selected, ['data-none-selected-text' => _l('dropdown_non_selected_tex')]);
            ?>
                 <?php echo render_input('zip', 'clients_zip', $lead->zip); ?>
+                </div>
                 <?php
            $not_mergable_customer_fields = ['userid', 'datecreated', 'leadid', 'default_language', 'default_currency', 'active'];
            $not_mergable_contact_fields  = ['id', 'userid', 'datecreated', 'is_primary', 'password', 'new_pass_key', 'new_pass_key_requested', 'last_ip', 'last_login', 'last_password_change', 'active', 'profile_image', 'direction'];

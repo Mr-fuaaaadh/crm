@@ -1,21 +1,39 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-hrm .crm-hrm-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.crm-hrm .crm-hrm-toolbar .bootstrap-select{min-width:180px}
+.crm-hrm .table-table_staff>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:9px 10px;white-space:nowrap}
+.crm-hrm .table-table_staff>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;vertical-align:middle!important;border-color:#e8ecf0}
+.crm-hrm .table-table_staff>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px!important}
+.crm-hrm .table-table_staff>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px!important}
+.crm-hrm .table-table_staff .staff-profile-image-small{width:28px;height:28px;object-fit:cover;border-radius:50%;margin-inline-end:5px}
+.crm-hrm .table-table_staff .row-options{display:none;font-size:10px;line-height:1.3;margin-top:3px}
+.crm-hrm .table-table_staff tr:hover .row-options,.crm-hrm .table-table_staff tr:focus-within .row-options{display:block;visibility:visible;opacity:1}
+.crm-hrm .table-table_staff td:nth-child(3){min-width:155px}
+.crm-hrm .table-table_staff td:nth-child(4){overflow-wrap:anywhere}
+.crm-hrm .staff-form #small-table>.panel_s>.panel-body{padding:24px}
+.crm-hrm .staff-form .nav-tabs{margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px}
+.crm-hrm .staff-form #tab_staff_profile>.row{margin-bottom:8px}
+.crm-hrm .staff-form #tab_staff_profile label{font-size:12px;font-weight:600;color:#344256}
+.crm-hrm .staff-form .staff-profile-image-thumb{width:80px;height:80px;object-fit:cover;border-radius:50%}
+.crm-hrm .staff-form #tab_staff_profile input[type=file]{height:auto}
+@media(hover:none){.crm-hrm .table-table_staff .row-options{display:block}}
+@media(max-width:767px){.crm-hrm .staff-form #small-table>.panel_s>.panel-body{padding:14px}.crm-hrm .crm-hrm-toolbar .bootstrap-select{min-width:0}}
+</style>
+<div id="wrapper" class="crm-sales crm-hrm">
     <div class="content">
         <div class="row">
             <div class="col-md-12">
+                <h4 class="tw-mt-0 tw-mb-3 tw-font-bold tw-text-xl"><?= e($title); ?></h4>
                 <div class="panel_s">
                     <div class="panel-body">
                         <?php if (is_admin()) { ?>
-                        <div class="_buttons">
-                            <a href="<?php echo admin_url('hrm/member'); ?>" class="btn mright5 btn-info pull-left display-block hidden-xs"><?php echo _l('new_staff'); ?></a>
+                        <div class="crm-hrm-toolbar">
+                            <a href="<?php echo admin_url('hrm/member'); ?>" class="btn btn-primary"><?php echo _l('new_staff'); ?></a>
 
-                            </a>
-                        </div>
-                        <br><br>
-                        <hr class="hr-panel-heading">
-                        <div class="row">
-                            <div class="col-md-3 pull-left">
+                            <div class="crm-hrm-filter">
                                 <select name="staff_role[]" class="selectpicker" multiple="true" id="staff_role" data-width="100%" data-none-selected-text="<?php echo _l('filter_by_role'); ?>"> 
                                      <?php 
                                     foreach ($staff_role as $value) { ?>
@@ -32,8 +50,6 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="clearfix"></div>
-                        <br>
                         <?php } ?>
                         <div class="clearfix"></div>
                         <?php

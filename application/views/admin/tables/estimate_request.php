@@ -17,14 +17,13 @@ $aColumns = array_merge($aColumns, [
     'firstname as assigned_firstname',
     db_prefix() . 'estimate_request_status.name as status_name',
     'date_added',
-    db_prefix() . 'estimate_request_forms.name as crm_form_name',
+    '(SELECT erf.name FROM ' . db_prefix() . 'estimate_request_forms erf WHERE erf.id = ' . db_prefix() . 'estimate_requests.from_form_id LIMIT 1) as crm_form_name',
 ]);
 
 $sIndexColumn = 'id';
 $sTable       = db_prefix() . 'estimate_requests';
 
 $join = [
-    'LEFT JOIN ' . db_prefix() . 'estimate_request_forms ON ' . db_prefix() . 'estimate_request_forms.id = ' . db_prefix() . 'estimate_requests.from_form_id',
     'LEFT JOIN ' . db_prefix() . 'staff ON ' . db_prefix() . 'staff.staffid = ' . db_prefix() . 'estimate_requests.assigned',
     'LEFT JOIN ' . db_prefix() . 'estimate_request_status ON ' . db_prefix() . 'estimate_request_status.id = ' . db_prefix() . 'estimate_requests.status',
 ];

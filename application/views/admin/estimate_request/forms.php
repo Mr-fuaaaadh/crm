@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-estimate-request">
     <div class="content">
         <div class="row">
             <div class="col-md-12">

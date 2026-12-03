@@ -19,6 +19,10 @@ return App_table::find('projects')
             'deadline',
             '(SELECT GROUP_CONCAT(CONCAT(firstname, \' \', lastname) SEPARATOR ",") FROM ' . db_prefix() . 'project_members JOIN ' . db_prefix() . 'staff on ' . db_prefix() . 'staff.staffid = ' . db_prefix() . 'project_members.staff_id WHERE project_id=' . db_prefix() . 'projects.id ORDER BY staff_id) as members',
             'status',
+            db_prefix() . 'projects.billing_type as billing_type',
+            db_prefix() . 'projects.estimated_hours as estimated_hours',
+            '(CASE WHEN ' . db_prefix() . 'projects.status = 4 THEN 100 WHEN ' . db_prefix() . 'projects.progress_from_tasks = 1 THEN COALESCE((SELECT CASE WHEN COUNT(*) = 0 THEN 100 ELSE ROUND(100 * SUM(CASE WHEN pt.status = 5 THEN 1 ELSE 0 END) / COUNT(*), 2) END FROM ' . db_prefix() . 'tasks pt WHERE pt.rel_type = "project" AND pt.rel_id = ' . db_prefix() . 'projects.id), 0) ELSE ' . db_prefix() . 'projects.progress END) as crm_progress',
+            db_prefix() . 'projects.date_finished as date_finished',
         ];
 
 
@@ -130,6 +134,17 @@ return App_table::find('projects')
 
             $status = get_project_status_by_id($aRow['status']);
             $row[]  = '<span class="label project-status-' . $aRow['status'] . '" style="color:' . $status['color'] . ';border:1px solid ' . adjust_hex_brightness($status['color'], 0.4) . ';background: ' . adjust_hex_brightness($status['color'], 0.04) . ';">' . e($status['name']) . '</span>';
+
+            $billingLabels = [
+                1 => _l('project_billing_type_fixed_cost'),
+                2 => _l('project_billing_type_project_hours'),
+                3 => _l('project_billing_type_project_task_hours_hourly_rate'),
+            ];
+            $row[] = e($billingLabels[(int) $aRow['billing_type']] ?? '—');
+            $row[] = $aRow['estimated_hours'] !== null && $aRow['estimated_hours'] !== '' ? e($aRow['estimated_hours']) : '—';
+            $progress = max(0, min(100, (float) $aRow['crm_progress']));
+            $row[] = '<div class="crm-project-table-progress"><span>' . e($progress) . '%</span><div class="crm-sales-track" aria-hidden="true"><i style="width:' . e($progress) . '%"></i></div></div>';
+            $row[] = !empty($aRow['date_finished']) ? e(_dt($aRow['date_finished'])) : '—';
 
             // Custom fields add values
             foreach ($customFieldsColumns as $customFieldColumn) {

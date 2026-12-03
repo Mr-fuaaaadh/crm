@@ -36,6 +36,15 @@
 .crm-proposals .table-proposals>thead>tr>th:first-child,.crm-proposals .table-proposals>tbody>tr>td:first-child{min-width:125px;white-space:nowrap;word-break:normal;overflow:visible;text-overflow:clip;padding-inline:10px}
 .crm-proposals .table-proposals>tbody>tr>td:first-child>a{display:inline-block;white-space:nowrap;word-break:normal;overflow-wrap:normal;font-size:13px;font-weight:600;color:#087f68;line-height:1.5;font-variant-numeric:tabular-nums}
 .crm-proposals .table-proposals>tbody>tr>td:first-child .row-options{white-space:nowrap;word-break:normal;line-height:1.4}
+.crm-proposals .table-proposals>tbody>tr>td{height:40px;padding:7px 10px;vertical-align:middle!important;line-height:1.4;border-bottom:1px solid #e8ecf0}
+.crm-proposals .table-proposals>thead>tr>th{padding:9px 10px;border-bottom:1px solid #dce3ea}
+.crm-proposals .table-proposals>tbody>tr>td:first-child{position:relative;min-width:110px;padding-block:7px;vertical-align:middle!important}
+.crm-proposals .table-proposals>tbody>tr>td:first-child>a{display:inline;vertical-align:middle;font-size:12px;font-weight:600;color:#344b5b;line-height:1.4}
+.crm-proposals .table-proposals>tbody>tr>td:first-child .row-options{display:none;position:static;margin:3px 0 0;padding:0;height:auto;min-height:0;line-height:1.3;font-size:10px;visibility:visible;opacity:1}
+.crm-proposals .table-proposals>tbody>tr:hover>td:first-child .row-options,.crm-proposals .table-proposals>tbody>tr:focus-within>td:first-child .row-options{display:block}
+.crm-proposals .table-proposals>tbody>tr>td:nth-child(2)>a{color:#334155;font-weight:500}
+.crm-proposals .table-proposals>tbody>tr:hover>td{background:#f6f8fa}
+@media(hover:none){.crm-proposals .table-proposals>tbody>tr>td:first-child .row-options{display:block}}
 </style>
 <div id="wrapper" class="crm-proposals">
     <div class="content">

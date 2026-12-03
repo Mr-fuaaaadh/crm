@@ -1,8 +1,9 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-support">
     <div class="content">
-        <div class="tw-max-w-4xl tw-mx-auto">
+        <div class="crm-ticket-full">
             <div class="tw-flex tw-justify-between tw-items-center tw-mb-4">
                 <h4 class="tw-my-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                     <?= e($title); ?>

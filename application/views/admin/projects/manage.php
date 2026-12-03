@@ -1,11 +1,13 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales">
     <div class="content">
         <div id="vueApp">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="tw-block md:tw-hidden">
+                    <h4 class="tw-mt-0 tw-mb-3 tw-font-bold tw-text-xl"><?= _l('projects'); ?></h4>
+                    <div>
                         <?php $this->load->view('admin/projects/stats'); ?>
                     </div>
                     <div class="_buttons">
@@ -23,9 +25,7 @@
                                 class="btn btn-default btn-with-tooltip sm:!tw-px-3">
                                 <i class="fa fa-align-left" aria-hidden="true"></i>
                             </a>
-                            <div class="tw-hidden md:tw-block md:tw-ml-6 rtl:md:tw-mr-6">
-                                <?php $this->load->view('admin/projects/stats'); ?>
-                            </div>
+                            
                             <div class="ltr:tw-ml-auto rtl:tw-mr-auto">
                                 <app-filters
                                     id="<?= $table->id(); ?>"

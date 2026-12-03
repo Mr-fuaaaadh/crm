@@ -133,7 +133,7 @@ $(function() {
         var tickets_dep_chart = new Chart(tickets_chart_departments, {
             type: 'doughnut',
             data: <?php echo $tickets_awaiting_reply_by_department; ?>,
-            options: { cutoutPercentage: 72, legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, padding: 12 } } }
+            options: { cutoutPercentage: 72, legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 9, padding: 10, fontSize: 11 } } }
         });
     }
     if (tickets_chart_status.length > 0) {
@@ -143,7 +143,7 @@ $(function() {
             data: <?php echo $tickets_reply_by_status; ?>,
             options: {
                 cutoutPercentage: 72,
-                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, padding: 12 } },
+                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 9, padding: 10, fontSize: 11 } },
                 onClick: function(evt) {
                     onChartClickRedirect(evt, this);
                 }
@@ -158,7 +158,7 @@ $(function() {
             options: {
                 maintainAspectRatio: false,
                 cutoutPercentage: 72,
-                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, padding: 12 } },
+                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 9, padding: 10, fontSize: 11 } },
                 onClick: function(evt) {
                     onChartClickRedirect(evt, this);
                 }
@@ -173,7 +173,7 @@ $(function() {
             options: {
                 maintainAspectRatio: false,
                 cutoutPercentage: 72,
-                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, padding: 12 } },
+                legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 9, padding: 10, fontSize: 11 } },
                 onClick: function(evt) {
                     onChartClickRedirect(evt, this);
                 }
@@ -238,7 +238,9 @@ function init_weekly_payment_statistics(data) {
                         responsive: true,
                         legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, padding: 14 } },
                         scales: {
+                            xAxes: [{ gridLines: { display: false }, barPercentage: 0.65, categoryPercentage: 0.75 }],
                             yAxes: [{
+                                gridLines: { color: '#edf0f2', borderDash: [4, 4], drawBorder: false },
                                 ticks: {
                                     beginAtZero: true,
                                 }
@@ -255,7 +257,9 @@ function init_weekly_payment_statistics(data) {
                     responsive: true,
                     legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, padding: 14 } },
                     scales: {
+                        xAxes: [{ gridLines: { display: false }, barPercentage: 0.65, categoryPercentage: 0.75 }],
                         yAxes: [{
+                            gridLines: { color: '#edf0f2', borderDash: [4, 4], drawBorder: false },
                             ticks: {
                                 beginAtZero: true,
                             }
@@ -284,7 +288,9 @@ function init_monthly_payment_statistics() {
                     responsive: true,
                     legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, padding: 14 } },
                     scales: {
+                        xAxes: [{ gridLines: { display: false }, barPercentage: 0.65, categoryPercentage: 0.75 }],
                         yAxes: [{
+                            gridLines: { color: '#edf0f2', borderDash: [4, 4], drawBorder: false },
                             ticks: {
                                 beginAtZero: true,
                             }

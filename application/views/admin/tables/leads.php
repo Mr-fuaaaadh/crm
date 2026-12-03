@@ -101,6 +101,9 @@ return App_table::find('leads')
             db_prefix() . 'leads_sources.name as source_name',
             'lastcontact',
             'dateadded',
+            db_prefix() . 'leads.city as crm_city',
+            db_prefix() . 'leads.state as crm_state',
+            db_prefix() . 'leads.zip as crm_zip',
         ]);
 
         $sIndexColumn = 'id';
@@ -259,6 +262,10 @@ return App_table::find('leads')
             $row[] = ($aRow['lastcontact'] == '0000-00-00 00:00:00' || ! is_date($aRow['lastcontact']) ? '' : '<span data-toggle="tooltip" data-title="' . e(_dt($aRow['lastcontact'])) . '" class="text-has-action is-date">' . e(time_ago($aRow['lastcontact'])) . '</span>');
 
             $row[] = '<span data-toggle="tooltip" data-title="' . e(_dt($aRow['dateadded'])) . '" class="text-has-action is-date">' . e(time_ago($aRow['dateadded'])) . '</span>';
+
+            $row[] = e($aRow['crm_city'] ?? '');
+            $row[] = e($aRow['crm_state'] ?? '');
+            $row[] = e($aRow['crm_zip'] ?? '');
 
             // Custom fields add values
             foreach ($customFieldsColumns as $customFieldColumn) {

@@ -219,4 +219,26 @@ body:has(#wrapper.crm-utilities) :is(#newEventModal,#viewEvent) :is(.modal-heade
 body:has(#wrapper.crm-utilities) :is(#newEventModal,#viewEvent) .modal-body{padding:20px}
 body:has(#wrapper.crm-utilities) :is(#newEventModal,#viewEvent) .form-control{border-radius:6px;border-color:#d6dfe7;min-height:38px}
 @media(max-width:767px){.crm-utilities .crm-export-fields{grid-template-columns:1fr}.crm-utilities .crm-announcement-reading .tc-content{padding:14px}}
+
+.crm-hrm-suite .crm-suite-title{font-size:23px;font-weight:600;color:#253142;margin:0 0 18px}
+.crm-hrm-suite .nav-stacked{background:#fff;border:1px solid #e0e5eb;border-radius:6px;padding:6px;margin-bottom:16px}
+.crm-hrm-suite .nav-stacked>li>a{padding:11px 12px;border:0;border-radius:4px;color:#475569;font-size:13px}
+.crm-hrm-suite .nav-stacked>li.active>a{background:#eaf3ef;color:#087f68;font-weight:600}
+.crm-hrm-suite .table:not(.htCore)>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:9px 10px;white-space:nowrap}
+.crm-hrm-suite .table:not(.htCore)>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;vertical-align:middle!important;border-color:#e8ecf0}
+.crm-hrm-suite .table:not(.htCore)>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px}
+.crm-hrm-suite .table:not(.htCore)>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px}
+.crm-hrm-suite .filter_by{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:12px 4px;margin:0 0 16px}
+.crm-hrm-suite #small-table>.panel_s{border:0;box-shadow:none}
+.crm-hrm-suite #small-table>.panel_s>.panel-body{padding:0}
+.crm-hrm-suite :is(.insurance-form,.payroll-type-form) .panel-body{padding:24px}
+.crm-hrm-suite :is(.insurance-form,.payroll-type-form) label{font-size:12px;font-weight:600;color:#344256}
+.crm-hrm-suite :is(.insurance-form,.payroll-type-form) .modal-footer{background:#f8fafb;border-top:1px solid #e0e5eb}
+.crm-hrm-suite .handsontable{font-size:12px}
+.crm-hrm-suite .handsontable th{background:#f1f5f9;color:#475569}
+.crm-hrm-suite .handsontable td{font-variant-numeric:tabular-nums}
+body:has(#wrapper.crm-hrm-suite) .modal-content{border-radius:6px}
+body:has(#wrapper.crm-hrm-suite) .modal-header,body:has(#wrapper.crm-hrm-suite) .modal-footer{background:#f8fafb}
+body:has(#wrapper.crm-hrm-suite) .modal .form-control{border-radius:6px;border-color:#d6dfe7}
+@media(max-width:767px){.crm-hrm-suite :is(.insurance-form,.payroll-type-form) .panel-body{padding:14px}.crm-hrm-suite .nav-stacked{display:flex;flex-wrap:wrap;gap:4px}}
 </style>

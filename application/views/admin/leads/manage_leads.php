@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-leads">
     <div class="content" id="vueApp">
         <div class="row">
             <div class="col-md-12">
@@ -9,26 +10,21 @@
                     <h4 class="tw-my-0 tw-font-bold tw-text-xl tw-mb-2">
                         <?= _l('leads'); ?>
                     </h4>
-                    <div class="tw-grid tw-gap-2 sm:tw-grid-flow-col sm:tw-auto-cols-max tw-overflow-x-auto">
+                    <div class="crm-lead-summary">
                         <?php foreach ($summary as $status) { ?>
                         <?php if (isset($status['junk']) || isset($status['lost'])) { ?>
-                        <span class="label label-danger" data-toggle="tooltip">
-                            <?= $status['total']; ?>
-                            <?= e($status['name']); ?>
-                            -
-                            <?= $status['percent']; ?>%
+                        <span class="crm-lead-stat">
+                            <span class="crm-lead-stat-label"><?= e($status['name']); ?></span>
+                            <span class="crm-lead-stat-count"><?= e($status['total']); ?></span>
+                            <div class="crm-sales-track" aria-hidden="true"><i style="width:<?= e(max(0,min(100,(float)$status['percent']))); ?>%"></i></div>
                         </span>
                         <?php } else { ?>
                         <button type="button"
                             @click="extra.leadsRules = <?= app\services\utilities\Js::from($table->findRule('status')->setValue([$status['id']])); ?>"
-                            class="tw-bg-transparent tw-border tw-border-solid tw-border-neutral-300 tw-shadow-sm tw-py-1 tw-px-2 tw-rounded-lg tw-text-sm hover:tw-bg-neutral-200/60 tw-text-neutral-700 hover:tw-text-neutral-600 focus:tw-text-neutral-600 text-left">
-                            <span class="tw-font-semibold tw-mr-1 rtl:tw-ml-1">
-                                <?= e($status['total']); ?>
-                            </span>
-                            <span
-                                style="color:<?= e($status['color']); ?>">
-                                <?= e($status['name']); ?>
-                            </span>
+                            class="crm-lead-stat">
+                            <span class="crm-lead-stat-label"><?= e($status['name']); ?></span>
+                            <span class="crm-lead-stat-count"><?= e($status['total']); ?></span>
+                            <div class="crm-sales-track" aria-hidden="true"><i style="width:<?= e(max(0,min(100,(float)$status['percent']))); ?>%"></i></div>
                         </button>
                         <?php } ?>
                         <?php } ?>
@@ -261,6 +257,9 @@
                                     'th_attrs' => ['class' => 'date-created toggleable', 'id' => 'th-date-created'],
                                 ];
 
+                                foreach (['city' => 'lead_city', 'state' => 'lead_state', 'zip' => 'lead_zip'] as $crmField => $crmLabel) {
+                                    $_table_data[] = ['name' => _l($crmLabel), 'th_attrs' => ['class' => 'toggleable', 'id' => 'th-crm-' . $crmField]];
+                                }
                                 foreach ($_table_data as $_t) {
                                     array_push($table_data, $_t);
                                 }

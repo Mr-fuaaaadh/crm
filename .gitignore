@@ -1,0 +1,8 @@
+.env
+*.log
+php-server*.log
+temp/*
+application/cache/*
+application/logs/*
+docker/mysql/init/*.sql
+!docker/mysql/init/.gitkeep

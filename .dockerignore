@@ -1,0 +1,13 @@
+.git
+.idea
+.vscode
+node_modules
+__MACOSX
+backups
+temp
+application/cache/*
+application/logs/*
+*.log
+php-server*.log
+.env
+docker/mysql/init/*.sql

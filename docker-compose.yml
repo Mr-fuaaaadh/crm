@@ -1,0 +1,54 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: truefox-crm-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      APP_BASE_URL: "${APP_BASE_URL:-http://localhost:8080/}"
+      APP_DB_HOSTNAME: db
+      APP_DB_USERNAME: "${DB_USER:-truefox_crm}"
+      APP_DB_PASSWORD: "${DB_PASSWORD:-truefox_crm_dev}"
+      APP_DB_NAME: "${DB_NAME:-crm1corusinfo_corus}"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  db:
+    image: mariadb:10.11
+    container_name: truefox-crm-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-truefox_root_dev}"
+      MARIADB_DATABASE: "${DB_NAME:-crm1corusinfo_corus}"
+      MARIADB_USER: "${DB_USER:-truefox_crm}"
+      MARIADB_PASSWORD: "${DB_PASSWORD:-truefox_crm_dev}"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max-allowed-packet=256M
+    ports:
+      - "${DB_PORT:-3307}:3306"
+    volumes:
+      - crm_db_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+volumes:
+  crm_db_data:

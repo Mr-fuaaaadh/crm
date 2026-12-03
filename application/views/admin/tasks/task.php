@@ -1,12 +1,23 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
+<style>
+#_task_modal .modal-dialog{width:calc(100% - 48px);max-width:1200px}
+#_task_modal .crm-task-editor{border-radius:8px;border:1px solid #e0e5eb}
+#_task_modal .modal-header,#_task_modal .modal-footer{background:#f8fafb;padding:16px 24px}
+#_task_modal .modal-body{padding:24px}
+#_task_modal .form-group{margin-bottom:16px}
+#_task_modal .form-group label{font-size:12px;font-weight:600;color:#344256}
+#_task_modal .form-control,#_task_modal .bootstrap-select>.btn{border-radius:6px;border-color:#d6dfe7;min-height:38px;box-shadow:none}
+#_task_modal .btn-primary{background:#087f68;border-color:#087f68}
+@media(max-width:767px){#_task_modal .modal-dialog{width:auto;margin:10px}#_task_modal .modal-body{padding:14px}}
+</style>
 <?php echo form_open_multipart(admin_url('tasks/task' . ($id ? '/' . $id : '')), ['id' => 'task-form']); ?>
 <div class="modal fade<?php if (isset($task)) {
     echo ' edit';
 } ?>" id="_task_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" <?php if ($this->input->get('opened_from_lead_id')) {
     echo 'data-lead-id=' . $this->input->get('opened_from_lead_id');
 } ?>>
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content crm-task-editor">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                         aria-hidden="true">&times;</span></button>

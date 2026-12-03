@@ -1,7 +1,5 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <script>
-var weekly_payments_statistics;
-var monthly_payments_statistics;
 var user_dashboard_visibility = <?php echo $user_dashboard_visibility; ?>  || [];
 $(function() {
     $("[data-container]").sortable({
@@ -184,27 +182,31 @@ $(function() {
         $('.horizontal-scrollable-tabs ul.nav-tabs-horizontal').removeAttr('style');
         fix_user_data_widget_tabs();
     });
-    // Payments statistics
-    init_weekly_payment_statistics(<?php echo $weekly_payment_stats; ?>);
-
-    $('select[name="currency"]').on('change', function() {
-        let $activeChart = $('#Payment-chart-name').data('active-chart');
-
-        if (typeof(weekly_payments_statistics) !== 'undefined') {
-            weekly_payments_statistics.destroy();
+    // Request payment records only when the widget is visible.
+    var canvas = document.getElementById('payment-statistics');
+    if (canvas) {
+        var observer = null;
+        function schedulePayments() {
+            if (!$(canvas).is(':visible')) return;
+            if (observer) observer.observe(canvas);
+            else loadPaymentChart(false);
         }
-
-        if (typeof(monthly_payments_statistics) !== 'undefined') {
-            monthly_payments_statistics.destroy();
+        if ('IntersectionObserver' in window) {
+            observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting && $(canvas).is(':visible')) {
+                        observer.unobserve(canvas);
+                        loadPaymentChart(false);
+                    }
+                });
+            }, {rootMargin: '120px'});
         }
+        schedulePayments();
+        $('#dashboard-options').on('change', 'input.widget-visibility', schedulePayments);
+        $('#payments select[name="currency"]').on('change', function() { loadPaymentChart(true); });
+        $('#payment-chart-retry').on('click', function() { loadPaymentChart(true); });
+    }
 
-        if ($activeChart == 'weekly') {
-            init_weekly_payment_statistics();
-        } else if ($activeChart == 'monthly') {
-            init_monthly_payment_statistics();
-        }
-
-    });
 });
 
 function fix_user_data_widget_tabs() {
@@ -215,99 +217,65 @@ function fix_user_data_widget_tabs() {
     }
 }
 
-function init_weekly_payment_statistics(data) {
-    if ($('#payment-statistics').length > 0) {
-
-        if (typeof(weekly_payments_statistics) !== 'undefined') {
-            weekly_payments_statistics.destroy();
-        }
-        if (typeof(data) == 'undefined') {
-            var currency = $('select[name="currency"]').val();
-            $.get(admin_url + 'dashboard/weekly_payments_statistics/' + currency, function(response) {
-                weekly_payments_statistics = new Chart($('#payment-statistics'), {
-                    type: 'bar',
-                    data: response,
-                    options: {
-                        responsive: true,
-                        scales: {
-                            yAxes: [{
-                                ticks: {
-                                    beginAtZero: true,
-                                }
-                            }]
-                        },
-                    },
-                });
-            }, 'json');
-        } else {
-            weekly_payments_statistics = new Chart($('#payment-statistics'), {
-                type: 'bar',
-                data: data,
-                options: {
-                    responsive: true,
-                    scales: {
-                        yAxes: [{
-                            ticks: {
-                                beginAtZero: true,
-                            }
-                        }]
-                    },
-                },
+var paymentChart = null;
+var paymentRequest = null;
+var paymentLoadedKey = null;
+var paymentPendingKey = null;
+var paymentRequestVersion = 0;
+function loadPaymentChart(force) {
+    var canvas = $('#payment-statistics');
+    if (!canvas.length || !canvas.is(':visible')) return;
+    var mode = $('#Payment-chart-name').data('active-chart') === 'monthly' ? 'monthly' : 'weekly';
+    var currency = $('#payments select[name="currency"]').val() || 'undefined';
+    var key = mode + ':' + currency;
+    if (!force && (key === paymentLoadedKey || key === paymentPendingKey)) return;
+    var version = ++paymentRequestVersion;
+    if (paymentRequest) paymentRequest.abort();
+    paymentPendingKey = key;
+    $('#payment-chart-status').removeClass('hide').text('Loading payment records…');
+    $('#payment-chart-retry').addClass('hide');
+    canvas.attr('aria-busy', 'true');
+    paymentRequest = $.getJSON(admin_url + 'dashboard/' + mode + '_payments_statistics/' + encodeURIComponent(currency))
+        .done(function(data) {
+            if (version !== paymentRequestVersion) return;
+            if (!data || !Array.isArray(data.labels) || !Array.isArray(data.datasets)) {
+                $('#payment-chart-status').text('Unable to load payment records.');
+                $('#payment-chart-retry').removeClass('hide');
+                return;
+            }
+            if (paymentChart) paymentChart.destroy();
+            paymentChart = new Chart(canvas, {
+                type: 'bar', data: data,
+                options: {responsive: true, scales: {yAxes: [{ticks: {beginAtZero: true}}]}}
             });
-        }
-
-    }
+            paymentLoadedKey = key;
+            $('#payment-chart-status').addClass('hide');
+        })
+        .fail(function(xhr, status) {
+            if (version !== paymentRequestVersion || status === 'abort') return;
+            $('#payment-chart-status').text('Unable to load payment records.');
+            $('#payment-chart-retry').removeClass('hide');
+        })
+        .always(function() {
+            if (version !== paymentRequestVersion) return;
+            paymentPendingKey = null;
+            paymentRequest = null;
+            canvas.attr('aria-busy', 'false');
+        });
 }
-
+function init_weekly_payment_statistics() {
+    $('#Payment-chart-name').data('active-chart', 'weekly');
+    loadPaymentChart(true);
+}
 function init_monthly_payment_statistics() {
-    if ($('#payment-statistics').length > 0) {
-
-        if (typeof(monthly_payments_statistics) !== 'undefined') {
-            monthly_payments_statistics.destroy();
-        }
-
-        var currency = $('select[name="currency"]').val();
-        $.get(admin_url + 'dashboard/monthly_payments_statistics/' + currency, function(response) {
-            monthly_payments_statistics = new Chart($('#payment-statistics'), {
-                type: 'bar',
-                data: response,
-                options: {
-                    responsive: true,
-                    scales: {
-                        yAxes: [{
-                            ticks: {
-                                beginAtZero: true,
-                            }
-                        }]
-                    },
-                },
-            });
-        }, 'json');
-    }
+    $('#Payment-chart-name').data('active-chart', 'monthly');
+    loadPaymentChart(true);
 }
-
 function update_payment_statistics(el) {
-    let type = $(el).data('type');
-    let $chartNameWrapper = $('#Payment-chart-name');
-    $chartNameWrapper.data('active-chart', type);
-    $chartNameWrapper.text($(el).text());
-
-    if (typeof(weekly_payments_statistics) !== 'undefined') {
-        weekly_payments_statistics.destroy();
-    }
-
-    if (typeof(monthly_payments_statistics) !== 'undefined') {
-        monthly_payments_statistics.destroy();
-    }
-
-    console.log(type);
-
-    if (type == 'weekly') {
-        init_weekly_payment_statistics();
-    } else if (type == 'monthly') {
-        init_monthly_payment_statistics();
-    }
-
+    var type = $(el).data('type');
+    if (type !== 'weekly' && type !== 'monthly') return;
+    $('#Payment-chart-name').data('active-chart', type).text($(el).text());
+    loadPaymentChart(false);
 }
 
 function update_tickets_report_table(el) {

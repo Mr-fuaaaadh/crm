@@ -1,8 +1,9 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-utilities">
     <div class="content">
-        <div class="tw-max-w-4xl tw-mx-auto">
+        <div class="crm-utility-full">
             <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                 <?= e($title); ?>
             </h4>
@@ -10,6 +11,7 @@
             <div class="panel_s">
                 <div class="panel-body">
 
+                    <div class="crm-export-fields">
                     <div class="form-group select-placeholder">
                         <label
                             for="export_type"><?= _l('bulk_pdf_export_select_type'); ?></label>
@@ -28,6 +30,7 @@
                     <?= render_date_input('date-from', 'zip_from_date'); ?>
                     <?= render_date_input('date-to', 'zip_to_date'); ?>
                     <?= render_input('tag', 'bulk_export_include_tag', '', 'text', ['data-toggle' => 'tooltip', 'title' => 'bulk_export_include_tag_help']); ?>
+                    </div>
                     <div class="form-group hide shifter estimates_shifter">
                         <label
                             for="estimate_zip_status"><?= _l('bulk_export_status'); ?></label>

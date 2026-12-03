@@ -1,5 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
 
 <?php $hideTaxFields   = ! isset($expense) || ($expense->tax == 0 && $expense->tax2 == 0); ?>
 <?php $hidePaymentMode = ! isset($expense) || empty($expense->paymentmode); ?>
@@ -8,7 +9,7 @@
 <?php $hideReference   = ! isset($expense) || empty($expense->reference_no); ?>
 <?php $hideRecurring   = ! isset($expense) || $expense->recurring == 0; ?>
 
-<div id="wrapper">
+<div id="wrapper" class="crm-sales">
     <div class="content">
         <div class="tw-max-w-4xl tw-mx-auto">
             <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700">
@@ -136,7 +137,7 @@
                     <?= render_date_input('date', 'expense_add_edit_date', $value, $date_attrs); ?>
 
                     <div
-                        class="tw-bg-neutral-50/30 tw-shadow-sm tw-px-5 tw-py-4 tw-rounded-lg tw-border tw-border-solid tw-border-neutral-200 tw-mt-4 tw-mb-6">
+                        class="crm-expense-amount tw-bg-neutral-50/30 tw-shadow-sm tw-px-5 tw-py-4 tw-rounded-lg tw-border tw-border-solid tw-border-neutral-200 tw-mt-4 tw-mb-6">
                         <div class="tw-flex tw-gap-x-1.5">
                             <div class="tw-grow">
                                 <?php $value = (isset($expense) ? $expense->amount : ''); ?>

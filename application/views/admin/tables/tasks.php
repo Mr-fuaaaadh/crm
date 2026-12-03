@@ -20,6 +20,8 @@ return App_table::find('tasks')
             get_sql_select_task_asignees_full_names() . ' as assignees',
             '(SELECT GROUP_CONCAT(name SEPARATOR ",") FROM ' . db_prefix() . 'taggables JOIN ' . db_prefix() . 'tags ON ' . db_prefix() . 'taggables.tag_id = ' . db_prefix() . 'tags.id WHERE rel_id = ' . db_prefix() . 'tasks.id and rel_type="task" ORDER by tag_order ASC) as tags',
             'priority',
+            'billable',
+            'recurring',
         ];
 
         $sIndexColumn = 'id';
@@ -67,7 +69,6 @@ return App_table::find('tasks')
             [
                 'rel_type',
                 'rel_id',
-                'recurring',
                 tasks_rel_name_select_query() . ' as rel_name',
                 'billed',
                 '(SELECT staffid FROM ' . db_prefix() . 'task_assigned WHERE taskid=' . db_prefix() . 'tasks.id AND staffid=' . get_staff_user_id() . ') as is_assigned',
@@ -207,6 +208,9 @@ return App_table::find('tasks')
             }
 
             $row[] = $outputPriority;
+
+            $row[] = staff_can('create', 'invoices') ? e(_l($aRow['billable'] ? 'yes' : 'no')) : '—';
+            $row[] = e(_l($aRow['recurring'] ? 'yes' : 'no'));
 
             // Custom fields add values
             foreach ($customFieldsColumns as $customFieldColumn) {

@@ -1,11 +1,12 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-leads">
     <div class="content">
         <div class="row">
             <div class="col-md-12">
                 <div class="panel_s">
-                    <div class="panel-body tw-bg-gradient-to-l tw-from-transparent tw-to-neutral-50">
+                    <div class="panel-body">
                         <?= $this->import->importGuidelinesInfoHtml(); ?>
                     </div>
                 </div>

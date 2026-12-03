@@ -1,9 +1,27 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales">
     <div class="content">
         <div class="row">
             <div class="col-md-12">
+                <h4 class="tw-my-0 tw-font-bold tw-text-xl tw-mb-3"><?= _l('subscriptions'); ?></h4>
+                <?php
+                $crmSubscriptionStats = subscriptions_summary();
+                $crmSubscriptionTotal = array_sum(array_column($crmSubscriptionStats, 'total'));
+                ?>
+                <div class="crm-subscription-summary">
+                    <?php foreach ($crmSubscriptionStats as $summary) {
+                        $ratio = $crmSubscriptionTotal > 0 ? round(100 * (int) $summary['total'] / $crmSubscriptionTotal, 1) : 0;
+                        ?>
+                        <div class="crm-subscription-stat" data-status="<?= e($summary['id']); ?>">
+                            <div class="crm-subscription-stat-label"><?= _l('subscription_' . $summary['id']); ?></div>
+                            <div class="crm-subscription-stat-count"><?= e($summary['total']); ?></div>
+                            <small><?= e($ratio); ?>%</small>
+                            <div class="crm-sales-track" aria-hidden="true"><i style="width:<?= e(max(0, min(100, $ratio))); ?>%"></i></div>
+                        </div>
+                    <?php } ?>
+                </div>
                 <div class="_buttons">
                     <?php if (staff_can('create', 'subscriptions')) { ?>
                     <a href="<?= admin_url('subscriptions/create'); ?>"
@@ -25,27 +43,6 @@
 
                 <div class="panel_s tw-mt-2 sm:tw-mt-4">
                     <div class="panel-body">
-                        <h4 class="tw-mt-0 tw-font-bold tw-text-lg">
-                            <i class="fa-brands fa-stripe" aria-hidden="true"></i>
-                            <?= _l('subscriptions_summary'); ?>
-                        </h4>
-
-                        <div
-                            class="tw-grid tw-grid-cols-2 md:tw-grid-cols-3 lg:tw-grid-cols-8 tw-gap-2 tw-mt-2 sm:tw-mt-4">
-                            <?php foreach (subscriptions_summary() as $summary) { ?>
-                            <div
-                                class="md:tw-border-r md:tw-border-solid md:tw-border-neutral-300 tw-flex-1 tw-flex tw-items-center lg:last:tw-border-r-0">
-                                <span class="tw-font-semibold ltr:tw-mr-3 rtl:tw-ml-3 tw-text-lg">
-                                    <?= e($summary['total']); ?>
-                                </span>
-                                <span
-                                    style="color:<?= e($summary['color']); ?>">
-                                    <?= _l('subscription_' . $summary['id']); ?>
-                                </span>
-                            </div>
-                            <?php } ?>
-                        </div>
-                        <hr class="hr-panel-separator" />
                         <div class="panel-table-full">
                             <?php hooks()->do_action('before_subscriptions_table'); ?>
                             <?php

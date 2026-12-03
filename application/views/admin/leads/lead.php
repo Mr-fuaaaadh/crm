@@ -1,5 +1,19 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<div class="modal-header">
+<style>
+.modal-dialog:has(.crm-lead-modal-header){width:calc(100% - 48px);max-width:1280px}
+.modal-content:has(.crm-lead-modal-header){border-radius:8px;border:1px solid #e0e5eb}
+.crm-lead-modal-header{background:#f8fafb;padding:18px 24px;border-bottom:1px solid #e0e5eb}
+.crm-lead-modal-body{padding:24px}
+.crm-lead-modal-body .form-group{margin-bottom:16px}
+.crm-lead-modal-body .form-group label{font-size:12px;font-weight:600;color:#344256}
+.crm-lead-modal-body .form-control,.crm-lead-modal-body .bootstrap-select>.btn{border-radius:6px;border-color:#d6dfe7;min-height:38px;box-shadow:none}
+.crm-lead-modal-body .btn-primary{background:#087f68;border-color:#087f68}
+.crm-lead-modal-body .lead-info-heading h4{font-size:14px;font-weight:600;color:#344256}
+.crm-lead-modal-body .lead-information-col dt{font-size:11px;color:#64748b}
+.crm-lead-modal-body .lead-information-col dd{font-size:13px;margin-bottom:14px;overflow-wrap:anywhere}
+@media(max-width:767px){.modal-dialog:has(.crm-lead-modal-header){width:auto;margin:10px}.crm-lead-modal-body{padding:14px}}
+</style>
+<div class="modal-header crm-lead-modal-header">
     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
         <span aria-hidden="true">&times;</span>
     </button>
@@ -37,7 +51,7 @@
     </div>
 
 </div>
-<div class="modal-body">
+<div class="modal-body crm-lead-modal-body">
     <div class="row">
         <div class="col-md-12">
             <?php if (isset($lead)) {

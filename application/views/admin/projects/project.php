@@ -1,10 +1,11 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales">
     <div class="content">
         <?= form_open($this->uri->uri_string(), ['id' => 'project_form']); ?>
 
-        <div class="tw-max-w-4xl tw-mx-auto">
+        <div class="crm-project-full">
             <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                 <?= e($title); ?>
             </h4>
@@ -42,6 +43,7 @@ if (isset($project)) {
     }
 }
 ?>
+                            <div class="crm-project-form-pair">
                             <?php $value = (isset($project) ? $project->name : ''); ?>
                             <?= render_input('name', 'project_name', $value); ?>
                             <div class="form-group select-placeholder">
@@ -61,6 +63,8 @@ if ($selected != '') {
 } ?>
                                 </select>
                             </div>
+                            </div>
+                            <div class="crm-project-progress-settings">
                             <div class="form-group">
                                 <div class="checkbox">
                                     <input type="checkbox" <?php if ((isset($project) && $project->progress_from_tasks == 1) || ! isset($project)) {
@@ -85,6 +89,7 @@ if ($selected != '') {
                                     class="label_progress"><?= e($value); ?>%</span></label>
                             <?= form_hidden('progress', $value); ?>
                             <div class="project_progress_slider project_progress_slider_horizontal mbot15"></div>
+                            </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group select-placeholder">

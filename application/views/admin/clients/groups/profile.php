@@ -83,7 +83,7 @@ if (total_rows(db_prefix() . 'customfields', ['fieldto' => 'customers', 'active'
                         </div>
                     </div>
                     <div
-                        class="col-md-<?= ! isset($client) ? 12 : 8; ?>">
+                        class="col-md-12 crm-profile-fields">
                         <?php hooks()->do_action('before_customer_profile_company_field', $client ?? null); ?>
                         <?php $value = (isset($client) ? $client->company : ''); ?>
                         <?php $attrs = (isset($client) ? [] : ['autofocus' => true]); ?>

@@ -1,7 +1,29 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-timesheets .staff_logged_time dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.crm-timesheets .staff_logged_time dl>div{background:#fff;border:1px solid #e0e5eb;border-radius:6px;box-shadow:none;padding:14px;min-height:88px;grid-column:auto}
+.crm-timesheets .staff_logged_time dl>div>div:first-child{font-size:12px;color:#64748b;white-space:normal}
+.crm-timesheets .staff_logged_time dl>div>div:nth-child(2){font-size:23px;color:#253142;font-variant-numeric:tabular-nums;margin-top:8px}
+.crm-timesheets .crm-timesheet-chart{position:relative;height:240px;margin:16px 0 20px}
+.crm-timesheets .crm-timesheet-filters{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:14px 4px;margin:0 0 16px}
+.crm-timesheets .crm-timesheet-filters .row.mtop15{margin-top:0}
+.crm-timesheets .crm-timesheet-filters .period:not(.hide){margin-top:12px}
+.crm-timesheets .table-timesheets-report thead th{background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:9px 10px;white-space:nowrap}
+.crm-timesheets .table-timesheets-report tbody td{height:40px;padding:7px 10px;font-size:12px;vertical-align:middle!important;border-color:#e8ecf0}
+.crm-timesheets .table-timesheets-report :is(thead,tbody,tfoot) tr>:first-child{padding-inline-start:18px!important}
+.crm-timesheets .table-timesheets-report :is(thead,tbody,tfoot) tr>:last-child{padding-inline-end:18px!important}
+.crm-timesheets .table-timesheets-report tr>:nth-last-child(-n+2){text-align:right;font-variant-numeric:tabular-nums}
+.crm-timesheets .table-timesheets-report tfoot td{background:#f1f5f9;padding:12px 10px;font-size:12px}
+.crm-timesheets .table-timesheets-report .label{font-size:10px;display:inline-block;margin-top:3px}
+.crm-timesheets .table-timesheets-report td a{font-weight:500}
+@media(max-width:991px){.crm-timesheets .staff_logged_time dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.crm-timesheets .staff_logged_time dl{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-timesheets .crm-timesheet-chart{height:200px}}
+</style>
+<div id="wrapper" class="crm-sales crm-timesheets">
     <div class="content">
+        <h4 class="tw-mt-0 tw-mb-3 tw-font-bold tw-text-xl"><?= _l('timesheets'); ?></h4>
         <?php if (! isset($view_all)) { ?>
         <?php $this->load->view('admin/staff/stats'); ?>
         <?php } ?>
@@ -17,10 +39,10 @@
                         </a>
                         <hr />
                         <?php } ?>
-                        <canvas id="timesheetsChart" style="max-height:400px;" width="350" height="350"></canvas>
+                        <div class="crm-timesheet-chart"><canvas id="timesheetsChart"></canvas></div>
                         <hr />
                         <div class="clearfix"></div>
-                        <div class="row">
+                        <div class="row crm-timesheet-filters">
                             <div class="col-md-5ths">
                                 <div class="select-placeholder">
                                     <select name="range" id="range" class="selectpicker" data-width="100%">
@@ -182,12 +204,13 @@
                     data: [],
                     backgroundColor: [],
                     borderColor: [],
-                    borderWidth: 1
+                    borderWidth: 0
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                legend: { display: false },
                 tooltips: {
                     enabled: true,
                     mode: 'single',
@@ -313,8 +336,8 @@
                     chartOptions.data.datasets[0].backgroundColor.push('rgba(167, 167, 167, 0.6)');
                     chartOptions.data.datasets[0].borderColor.push('rgba(167, 167, 167, 1)');
                 } else {
-                    chartOptions.data.datasets[0].backgroundColor.push('rgba(132, 197, 41, 0.6)');
-                    chartOptions.data.datasets[0].borderColor.push('rgba(132, 197, 41, 1)');
+                    chartOptions.data.datasets[0].backgroundColor.push('rgba(8, 127, 104, 0.65)');
+                    chartOptions.data.datasets[0].borderColor.push('rgba(8, 127, 104, 1)');
                 }
             }
 

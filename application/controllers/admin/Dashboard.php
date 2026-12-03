@@ -32,10 +32,12 @@ class Dashboard extends AdminController
         $this->load->model('currencies_model');
         $data['currencies']    = $this->currencies_model->get();
         $data['base_currency'] = $this->currencies_model->get_base_currency();
-        $data['activity_log']  = $this->misc_model->get_activity_log();
+        $data['activity_log']  = is_admin() ? $this->misc_model->get_activity_log() : [];
         // Tickets charts
-        $tickets_awaiting_reply_by_status     = $this->dashboard_model->tickets_awaiting_reply_by_status();
-        $tickets_awaiting_reply_by_department = $this->dashboard_model->tickets_awaiting_reply_by_department();
+        $emptyChart = ['labels' => [], 'datasets' => [['data' => []]]];
+        $canViewTickets = is_staff_member() || get_option('access_tickets_to_none_staff_members') == 1;
+        $tickets_awaiting_reply_by_status     = $canViewTickets ? $this->dashboard_model->tickets_awaiting_reply_by_status() : $emptyChart;
+        $tickets_awaiting_reply_by_department = $canViewTickets ? $this->dashboard_model->tickets_awaiting_reply_by_department() : $emptyChart;
 
         $data['tickets_reply_by_status']              = json_encode($tickets_awaiting_reply_by_status);
         $data['tickets_awaiting_reply_by_department'] = json_encode($tickets_awaiting_reply_by_department);
@@ -44,7 +46,7 @@ class Dashboard extends AdminController
         $data['tickets_awaiting_reply_by_department_no_json'] = $tickets_awaiting_reply_by_department;
 
         $data['projects_status_stats'] = json_encode($this->dashboard_model->projects_status_stats());
-        $data['leads_status_stats']    = json_encode($this->dashboard_model->leads_status_stats());
+        $data['leads_status_stats']    = json_encode(is_staff_member() ? $this->dashboard_model->leads_status_stats() : $emptyChart);
         $data['google_ids_calendars']  = $this->misc_model->get_google_calendar_ids();
         $data['bodyclass']             = 'dashboard invoices-total-manual';
         $this->load->model('announcements_model');
@@ -61,11 +63,8 @@ class Dashboard extends AdminController
         $this->load->model('proposals_model');
         $data['proposal_statuses'] = $this->proposals_model->get_statuses();
 
-        $wps_currency = 'undefined';
-        if (is_using_multiple_currencies()) {
-            $wps_currency = $data['base_currency']->id;
-        }
-        $data['weekly_payment_stats'] = json_encode($this->dashboard_model->get_weekly_payments_statistics($wps_currency));
+        // Payment statistics are requested when the chart enters the viewport.
+        $data['weekly_payment_stats'] = 'null';
 
         $data['dashboard'] = true;
 
@@ -91,6 +90,14 @@ class Dashboard extends AdminController
     public function weekly_payments_statistics($currency)
     {
         if ($this->input->is_ajax_request()) {
+            if (!staff_can('view', 'payments') && !staff_can('view_own', 'invoices')) {
+                ajax_access_denied();
+                return;
+            }
+            if ($currency !== 'undefined' && (!ctype_digit((string) $currency) || (int) $currency < 1)) {
+                show_error('Invalid currency', 400);
+                return;
+            }
             echo json_encode($this->dashboard_model->get_weekly_payments_statistics($currency));
 
             exit();
@@ -101,6 +108,14 @@ class Dashboard extends AdminController
     public function monthly_payments_statistics($currency)
     {
         if ($this->input->is_ajax_request()) {
+            if (!staff_can('view', 'payments') && !staff_can('view_own', 'invoices')) {
+                ajax_access_denied();
+                return;
+            }
+            if ($currency !== 'undefined' && (!ctype_digit((string) $currency) || (int) $currency < 1)) {
+                show_error('Invalid currency', 400);
+                return;
+            }
             echo json_encode($this->dashboard_model->get_monthly_payments_statistics($currency));
 
             exit();
@@ -109,6 +124,14 @@ class Dashboard extends AdminController
 
     public function ticket_widget($type)
     {
+        if (!is_admin()) {
+            access_denied('reports');
+            return;
+        }
+        if (!in_array($type, ['this_week', 'last_week', 'this_month', 'last_month', 'this_year', 'last_year'], true)) {
+            show_error('Invalid report period', 400);
+            return;
+        }
         $data['tickets_report'] = (new app\services\TicketsReportByStaff())->filterBy($type);
         $this->load->view('admin/dashboard/widgets/tickets_report_table', $data);
     }

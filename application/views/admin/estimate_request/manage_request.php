@@ -1,9 +1,25 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-estimate-request">
     <div class="content">
         <div class="row">
             <div class="col-md-12">
+                <h4 class="tw-mt-0 tw-mb-3 tw-font-bold tw-text-xl"><?= e($title); ?></h4>
+                <?php
+                $this->db->select('status, COUNT(*) AS total', false)->from(db_prefix() . 'estimate_requests');
+                if (staff_cant('view', 'estimate_request')) {
+                    $this->db->where('assigned', get_staff_user_id());
+                }
+                $crmRequestCounts = array_column($this->db->group_by('status')->get()->result_array(), 'total', 'status');
+                $crmRequestTotal = array_sum($crmRequestCounts);
+                ?>
+                <div class="crm-request-summary">
+                    <div class="crm-request-stat"><span><?= _l('total'); ?></span><strong><?= e($crmRequestTotal); ?></strong><div class="crm-sales-track"><i style="width:<?= $crmRequestTotal ? 100 : 0; ?>%"></i></div></div>
+                    <?php foreach ($this->estimate_request_model->get_status() as $crmStatus) { $crmCount = (int) ($crmRequestCounts[$crmStatus['id']] ?? 0); ?>
+                    <div class="crm-request-stat"><span><?= e($crmStatus['name']); ?></span><strong><?= e($crmCount); ?></strong><div class="crm-sales-track" aria-hidden="true"><i style="width:<?= e($crmRequestTotal ? 100 * $crmCount / $crmRequestTotal : 0); ?>%"></i></div></div>
+                    <?php } ?>
+                </div>
                 <?php if (staff_can('create', 'estimate_request')) { ?>
                 <div class="tw-mb-2">
                     <a href="<?= admin_url('estimate_request/form'); ?>"
@@ -45,6 +61,7 @@ $_table_data[] = [
     'th_attrs' => ['class' => 'date-created toggleable', 'id' => 'th-date-created'],
 ];
 
+$_table_data[] = ['name' => _l('form_name'), 'th_attrs' => ['class' => 'toggleable', 'id' => 'th-form-name']];
 foreach ($_table_data as $_t) {
     array_push($table_data, $_t);
 }

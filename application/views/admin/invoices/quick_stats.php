@@ -58,6 +58,7 @@ $total_invoices = total_rows(db_prefix() . 'invoices', $where_all);
                     </span>
                 </div>
             </div>
+            <div class="crm-sales-track" aria-hidden="true"><i style="width:<?= e(max(0, min(100, (float) $percent))); ?>%"></i></div>
         </button>
         <?php } ?>
     </div>

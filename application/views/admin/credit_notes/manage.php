@@ -1,9 +1,11 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales">
     <div class="content">
         <div class="row">
             <div class="col-md-12">
+                <h4 class="tw-my-0 tw-font-bold tw-text-xl tw-mb-3"><?= _l('credit_notes'); ?></h4>
                 <div class="tw-mb-2">
                     <div class="_buttons sm:tw-space-x-1 rtl:sm:tw-space-x-reverse">
                         <?php if (staff_can('create', 'credit_notes')) { ?>

@@ -1,9 +1,10 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-kb">
     <div class="content">
         <?= form_open($this->uri->uri_string(), ['id' => 'article-form']); ?>
-        <div class="tw-max-w-4xl tw-mx-auto">
+        <div class="crm-kb-full">
             <div class="tw-flex tw-justify-between tw-mb-2">
                 <div>
                     <h4 class="tw-my-0 tw-text-lg tw-font-bold tw-text-neutral-700">
@@ -59,6 +60,7 @@
                         echo render_select('articlegroup', get_kb_groups(), ['groupid', 'name'], 'kb_article_add_edit_group', $value);
                     }
 ?>
+                    <div class="crm-kb-options">
                     <div class="checkbox checkbox-primary">
                         <input type="checkbox" id="staff_article" name="staff_article" <?php if (isset($article) && $article->staff_article == 1) {
                             echo 'checked';
@@ -72,6 +74,7 @@
                         } ?>>
                         <label
                             for="disabled"><?= _l('kb_article_disabled'); ?></label>
+                    </div>
                     </div>
                     <p class="bold">
                         <?= _l('kb_article_description'); ?>
@@ -108,6 +111,7 @@ if (isset($article)) {
                 }
             },
             toolbar_sticky: true,
+            min_height: 480,
         });
 
         appValidateForm($('#article-form'), {

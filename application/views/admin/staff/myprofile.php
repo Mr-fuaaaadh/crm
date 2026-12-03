@@ -1,6 +1,26 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-profile .crm-profile-full{width:100%;max-width:none;margin:0}
+.crm-profile .crm-profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.crm-profile .crm-profile-photo{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:16px;margin-bottom:24px}
+.crm-profile .crm-profile-photo .form-group{margin-bottom:0}
+.crm-profile .crm-profile-photo img{width:76px;height:76px;object-fit:cover;border-radius:50%}
+.crm-profile .crm-profile-security{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.crm-profile .panel-footer{background:#f8fafb;padding:14px 18px}
+.crm-profile .panel-footer .tw-flex{flex-wrap:wrap;gap:10px;align-items:center}
+.crm-profile #staff_profile_table textarea{min-height:110px}
+.crm-profile #notifications{box-shadow:none;border-radius:6px}
+.crm-profile #notifications .notification-handler{padding:14px 16px;font-size:13px}
+.crm-profile .profile{overflow-wrap:anywhere}
+.crm-profile .table-staff-projects th{background:#f1f5f9;font-size:11px;padding:9px}
+.crm-profile .table-staff-projects td{font-size:12px;padding:7px 9px;vertical-align:middle}
+.crm-profile .crm-profile-heading img{width:48px;height:48px;object-fit:cover;border-radius:50%}
+@media(max-width:991px){.crm-profile .crm-profile-security{grid-template-columns:1fr}}
+@media(max-width:767px){.crm-profile .crm-profile-fields{grid-template-columns:1fr}}
+</style>
+<div id="wrapper" class="crm-sales crm-profile">
     <div class="content">
         <?php if (($staff_p->staffid == get_staff_user_id() || is_admin()) && ! $this->input->get('notifications')) { ?>
         <?php $this->load->view('admin/staff/stats'); ?>
@@ -10,7 +30,7 @@
             <?php hooks()->do_action('before_staff_myprofile'); ?>
             <div
                 class="col-md-5<?= $this->input->get('notifications') ? ' hide' : ''; ?>">
-                <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700 tw-inline-flex tw-items-center">
+                <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700 tw-inline-flex tw-items-center crm-profile-heading">
                     <?= staff_profile_image($staff_p->staffid, ['staff-profile-image-small tw-mr-2'], 'small'); ?>
                     <?= e($staff_p->firstname . ' ' . $staff_p->lastname); ?>
                 </h4>
@@ -140,7 +160,7 @@
                     </a>
                 </h4>
                 <div id="notifications"
-                    class="tw-my-3 tw-rounded-md tw-shadow-sm tw-overflow-hidden tw-divide-y tw-divide-solid tw-divide-neutral-200 tw-border tw-border-solid tw-border-neutral-200 [&_img]:tw-mr-3">
+                    class="tw-my-3 tw-rounded-md tw-overflow-hidden tw-divide-y tw-divide-solid tw-divide-neutral-200 tw-border tw-border-solid tw-border-neutral-200 [&_img]:tw-mr-3">
                 </div>
                 <div class="tw-text-right">
                     <a href="#" class="btn btn-primary loader">

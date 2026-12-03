@@ -1,7 +1,9 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-hrm-suite">
  <div class="content">
+    <h4 class="crm-suite-title"><?= e($title); ?></h4>
     <div class="row">
      <?php if($this->session->flashdata('debug')){ ?>
        <div class="col-lg-12">
@@ -14,9 +16,10 @@
     <ul class="nav navbar-pills navbar-pills-flat nav-tabs nav-stacked">
       <?php
       $i = 0;
+      $crmActiveGroup = basename($tabs['view']);
       foreach($tab as $group){
         ?>
-        <li<?php if($i == 0){echo " class='active'"; } ?>>
+        <li<?php if($group === $crmActiveGroup){echo " class='active'"; } ?>>
         <a href="<?php echo admin_url('hrm/timekeeping?group='.$group); ?>" data-group="<?php echo htmlspecialchars($group); ?>">
           <?php
           if ($group == 'manage_dayoff') {

@@ -1,5 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
+<div class="crm-project-overview-progress">
 <p class="project-info tw-mb-0 tw-font-medium tw-text-base tw-tracking-tight">
     <?= _l('project_progress_text'); ?>
     <span
@@ -11,6 +12,7 @@
         aria-valuemax="100" style="width: 0%"
         data-percent="<?= e($percent); ?>">
     </div>
+</div>
 </div>
 <?php hooks()->do_action('admin_area_after_project_progress') ?>
 

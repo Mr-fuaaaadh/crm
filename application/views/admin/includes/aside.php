@@ -1,5 +1,33 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<aside id="menu" class="sidebar">
+<style>
+#menu.crm-sidebar{padding-inline:10px;background:#fff;border-inline-end:1px solid #e0e5eb}
+#menu.crm-sidebar .sidebar-user-profile{margin-inline:0;margin-bottom:14px}
+#menu.crm-sidebar .sidebar-user-profile>a.profile{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 8px;border:1px solid #e0e5eb;border-radius:6px;background:#f8fafb;box-shadow:none;color:#253142}
+#menu.crm-sidebar .profile>span{display:flex;align-items:center;gap:9px;min-width:0}
+#menu.crm-sidebar .profile>span>span{min-width:0}
+#menu.crm-sidebar .profile>span>span>span{width:auto;max-width:130px;font-size:12px}
+#menu.crm-sidebar .profile>span>span>span+span{font-size:11px;color:#64748b}
+#menu.crm-sidebar .profile img{width:32px;height:32px;flex-shrink:0;object-fit:cover}
+#menu.crm-sidebar #side-menu{margin-top:0}
+#menu.crm-sidebar #side-menu>li{border:0;margin:2px 0}
+#menu.crm-sidebar #side-menu>li>a{display:flex;align-items:center;gap:10px;min-height:35px;padding:7px 9px;margin:0;border:1px solid transparent;border-radius:5px;box-shadow:none;background:transparent;color:#475569;font-size:13px;font-weight:500;line-height:1.4}
+#menu.crm-sidebar #side-menu>li>a .menu-icon{float:none;flex:0 0 18px;width:18px;margin:0;font-size:15px;color:#64748b}
+#menu.crm-sidebar #side-menu>li>a .menu-text{flex:1;min-width:0}
+#menu.crm-sidebar #side-menu>li>a .arrow{float:none;margin:0;padding:0;color:inherit}
+#menu.crm-sidebar #side-menu>li>a:hover,#menu.crm-sidebar #side-menu>li>a:focus-visible{background:#f1f5f9;color:#253142}
+#menu.crm-sidebar #side-menu>li.active>a{background:#eaf3ef;color:#087f68;font-weight:600}
+#menu.crm-sidebar #side-menu>li.active>a .menu-icon{color:#087f68}
+#menu.crm-sidebar #side-menu .nav-second-level{margin:4px 0 6px 17px;margin-inline-start:17px;margin-inline-end:0;border-inline-start:1px solid #e0e5eb;padding-inline-start:8px}
+#menu.crm-sidebar #side-menu .nav-second-level>li>a{display:block;padding:7px 9px;margin:2px 0;border-radius:4px;font-size:12px;line-height:1.4;color:#64748b}
+#menu.crm-sidebar #side-menu .nav-second-level>li.active>a{background:#eaf3ef!important;color:#087f68;font-weight:600}
+#menu.crm-sidebar #side-menu .nav-second-level>li>a:hover{background:#f1f5f9!important;color:#253142}
+#menu.crm-sidebar #side-menu .nav-second-level>li:has(>.badge)>a{padding-inline-end:38px}
+#menu.crm-sidebar #side-menu .badge{font-size:10px;box-shadow:none}
+#menu.crm-sidebar #side-menu .pinned_project>a{display:block;overflow-wrap:anywhere}
+#menu.crm-sidebar #side-menu .pinned_project .progress{height:4px;margin-bottom:8px}
+#menu.crm-sidebar a:focus-visible{outline:2px solid #087f68;outline-offset:1px}
+</style>
+<aside id="menu" class="sidebar crm-sidebar">
     <?php $isSidebarDark = function_exists('is_admin_sidebar_background_light') ?
             is_admin_sidebar_background_light() :
             false; ?>
@@ -18,6 +46,7 @@
                     </span>
                 </span>
             </span>
+            <i class="fa fa-angle-down" aria-hidden="true"></i>
         </a>
         <ul class="dropdown-menu tw-w-full">
             <li class="header-my-profile"><a

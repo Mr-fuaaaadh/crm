@@ -1,6 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-hrm-suite">
     <div class="content">
         <div class="row">
             <?php echo form_open_multipart($this->uri->uri_string(),array('class'=>'payroll-type-form','autocomplete'=>'off')); ?>
@@ -19,7 +20,7 @@
 				<br>
                     <div class="row">
 					
-                        <div class="col-md-12"><br><br>
+                        <div class="col-md-12">
                          <div id="additional_contract_type"></div> 
                          <div class="form" id="new_insurance">
                             <div class="row">

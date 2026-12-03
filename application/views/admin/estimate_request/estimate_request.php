@@ -1,8 +1,9 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-estimate-request">
     <div class="content">
-        <div class="tw-max-w-4xl tw-mx-auto">
+        <div class="crm-request-full">
             <div class="tw-flex tw-justify-between tw-text-neutral-700">
                 <h4 class="tw-mt-0 tw-font-bold">
                     <span class="tw-text-lg"><?= e($title); ?></span>
@@ -87,7 +88,7 @@
                     );
                         ?>
                     <?php } ?>
-                    <div class="tw-space-y-3">
+                    <div class="crm-request-fields">
                         <div>
                             <p class="tw-text-neutral-800 tw-font-medium tw-mb-0">
                                 <?= _l('estimate_request_date_added') ?>

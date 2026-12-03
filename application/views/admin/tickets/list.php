@@ -1,11 +1,13 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-support">
     <div class="content">
         <div id="vueApp">
             <div class="row">
                 <div class="col-md-12">
-                    <div class="tw-block md:tw-hidden">
+                    <h4 class="tw-mt-0 tw-mb-3 tw-font-bold tw-text-xl"><?= e($title); ?></h4>
+                    <div>
                         <?php $this->load->view('admin/tickets/summary', [
                             'hrefAttrs' => function ($status) use ($table) {
                                 return '@click.prevent="extra.ticketsRules = ' . app\services\utilities\Js::from($table->findRule('status')->setValue([(int) $status['ticketstatusid']])) . '"';
@@ -28,13 +30,7 @@
                                 <i class="fa fa-bar-chart"></i>
                             </a>
 
-                            <div class="tw-grow md:tw-ml-6 rtl:md:tw-mr-6 tw-hidden md:tw-block">
-                                <?php $this->load->view('admin/tickets/summary', [
-                                    'hrefAttrs' => function ($status) use ($table) {
-                                        return '@click.prevent="extra.ticketsRules = ' . app\services\utilities\Js::from($table->findRule('status')->setValue([(int) $status['ticketstatusid']])) . '"';
-                                    },
-                                ]); ?>
-                            </div>
+                            
                             <div class="ltr:tw-ml-auto rtl:tw-mr-auto">
                                 <app-filters
                                     id="<?= $table->id(); ?>"
@@ -60,8 +56,8 @@
 
                                     <?= _l('home_weekend_ticket_opening_statistics'); ?>
                                 </h4>
-                                <div class="relative" style="max-height:350px;">
-                                    <canvas class="chart" id="weekly-ticket-openings-chart" height="350"></canvas>
+                                <div class="relative" style="max-height:240px;">
+                                    <canvas class="chart" id="weekly-ticket-openings-chart" height="240"></canvas>
                                 </div>
                             </div>
 

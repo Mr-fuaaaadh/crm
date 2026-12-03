@@ -17,6 +17,7 @@ $aColumns = array_merge($aColumns, [
     'firstname as assigned_firstname',
     db_prefix() . 'estimate_request_status.name as status_name',
     'date_added',
+    '(SELECT erf.name FROM ' . db_prefix() . 'estimate_request_forms erf WHERE erf.id = ' . db_prefix() . 'estimate_requests.from_form_id LIMIT 1) as crm_form_name',
 ]);
 
 $sIndexColumn = 'id';
@@ -122,6 +123,8 @@ foreach ($rResult as $aRow) {
     $row[] = $outputStatus;
 
     $row[] = '<span data-toggle="tooltip" data-title="' . e(_dt($aRow['date_added'])) . '" class="text-has-action is-date">' . e(time_ago($aRow['date_added'])) . '</span>';
+
+    $row[] = e($aRow['crm_form_name'] ?? '');
 
     $row['DT_RowId'] = 'lead_' . $aRow['id'];
 

@@ -1,6 +1,28 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-hrm .crm-hrm-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.crm-hrm .crm-hrm-toolbar .bootstrap-select{min-width:180px}
+.crm-hrm .table-table_staff>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:9px 10px;white-space:nowrap}
+.crm-hrm .table-table_staff>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;vertical-align:middle!important;border-color:#e8ecf0}
+.crm-hrm .table-table_staff>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px!important}
+.crm-hrm .table-table_staff>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px!important}
+.crm-hrm .table-table_staff .staff-profile-image-small{width:28px;height:28px;object-fit:cover;border-radius:50%;margin-inline-end:5px}
+.crm-hrm .table-table_staff .row-options{display:none;font-size:10px;line-height:1.3;margin-top:3px}
+.crm-hrm .table-table_staff tr:hover .row-options,.crm-hrm .table-table_staff tr:focus-within .row-options{display:block;visibility:visible;opacity:1}
+.crm-hrm .table-table_staff td:nth-child(3){min-width:155px}
+.crm-hrm .table-table_staff td:nth-child(4){overflow-wrap:anywhere}
+.crm-hrm .staff-form #small-table>.panel_s>.panel-body{padding:24px}
+.crm-hrm .staff-form .nav-tabs{margin-bottom:24px;display:flex;flex-wrap:wrap;gap:4px}
+.crm-hrm .staff-form #tab_staff_profile>.row{margin-bottom:8px}
+.crm-hrm .staff-form #tab_staff_profile label{font-size:12px;font-weight:600;color:#344256}
+.crm-hrm .staff-form .staff-profile-image-thumb{width:80px;height:80px;object-fit:cover;border-radius:50%}
+.crm-hrm .staff-form #tab_staff_profile input[type=file]{height:auto}
+@media(hover:none){.crm-hrm .table-table_staff .row-options{display:block}}
+@media(max-width:767px){.crm-hrm .staff-form #small-table>.panel_s>.panel-body{padding:14px}.crm-hrm .crm-hrm-toolbar .bootstrap-select{min-width:0}}
+</style>
+<div id="wrapper" class="crm-sales crm-hrm">
 <div class="content">
    <div class="row">
       <?php if(isset($member)){ ?>
@@ -41,7 +63,8 @@
       </div>
       <?php } ?>
       <?php echo form_open_multipart($this->uri->uri_string(),array('class'=>'staff-form','autocomplete'=>'off')); ?>
-      <div class="col-md-<?php if(!isset($member)){echo '8 col-md-offset-2';} else {echo '12';} ?>" id="small-table">
+      <div class="col-md-12" id="small-table">
+         <?php if (!isset($member)) { ?><h4 class="tw-mt-0 tw-mb-3 tw-font-bold tw-text-xl"><?= _l('new_staff'); ?></h4><?php } ?>
          <div class="panel_s">
             <div class="panel-body">
                <ul class="nav nav-tabs" role="tablist">

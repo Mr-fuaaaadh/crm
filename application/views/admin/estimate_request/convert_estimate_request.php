@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <div class="modal fade" id="convert_estimate_request_form" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
         <?php echo form_open('admin/estimate_request/convert/' . $estimate_request->id, ['id' => 'request_to_client_form']); ?>
         <div class="modal-content">
             <div class="modal-header">

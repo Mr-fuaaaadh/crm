@@ -1,12 +1,13 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
 <?php if (isset($form)) {
     echo form_hidden('form_id', $form->id);
 } ?>
-<div id="wrapper">
+<div id="wrapper" class="crm-sales crm-leads">
     <div class="content">
         <div
-            class="<?= ! isset($form) ? 'tw-max-w-4xl tw-mx-auto' : 'tw-w-full'; ?>">
+            class="crm-lead-full">
             <?php if (! isset($form)) { ?>
             <div class="alert alert-info">
                 <?= _l('form_builder_create_form_first'); ?>

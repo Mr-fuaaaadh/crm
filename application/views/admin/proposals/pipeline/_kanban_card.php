@@ -1,7 +1,7 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php if ($proposal['status'] == $status) { ?>
 <li data-proposal-id="<?= e($proposal['id']); ?>"
-    class="<?= $proposal['invoice_id'] != null || $proposal['estimate_id'] != null ? 'not-sortable' : ''; ?>">
+    class="crm-proposal-kanban-card <?= $proposal['invoice_id'] != null || $proposal['estimate_id'] != null ? 'not-sortable' : ''; ?>">
     <div class="panel-body">
         <div class="row">
             <div class="col-md-12">

@@ -1,15 +1,17 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-hrm-suite">
     <div class="content">
         <div class="row">
             <div class="col-md-12">
+                <h4 class="crm-suite-title"><?= e($title); ?></h4>
                 <div class="panel_s">
                     <div class="panel-body">
                         <?php if(has_permission('hrm','','create')){ ?>
                         <div class="_buttons">
                             
-                            <a href="<?php echo admin_url('hrm/insurance'); ?>" class="btn btn-info mright5 pull-left display-block"><?php echo _l('add_insurrance'); ?></a>
+                            <a href="<?php echo admin_url('hrm/insurance'); ?>" class="btn btn-primary mright5 pull-left display-block"><?php echo _l('add_insurrance'); ?></a>
 
                         </div>
 

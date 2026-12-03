@@ -53,7 +53,8 @@ class Dashboard_model extends App_Model
     {
         $all_payments                 = [];
         $has_permission_payments_view = staff_can('view',  'payments');
-        $this->db->select(db_prefix() . 'invoicepaymentrecords.id, amount,' . db_prefix() . 'invoicepaymentrecords.date');
+        $this->db->select('SUM(' . db_prefix() . 'invoicepaymentrecords.amount) as amount, ' . db_prefix() . 'invoicepaymentrecords.date');
+        $this->db->group_by(db_prefix() . 'invoicepaymentrecords.date');
         $this->db->from(db_prefix() . 'invoicepaymentrecords');
         $this->db->join(db_prefix() . 'invoices', '' . db_prefix() . 'invoices.id = ' . db_prefix() . 'invoicepaymentrecords.invoiceid');
         $this->db->where('YEARWEEK(' . db_prefix() . 'invoicepaymentrecords.date) = YEARWEEK(CURRENT_DATE)');
@@ -68,7 +69,8 @@ class Dashboard_model extends App_Model
 
         // Current week
         $all_payments[] = $this->db->get()->result_array();
-        $this->db->select(db_prefix() . 'invoicepaymentrecords.id, amount,' . db_prefix() . 'invoicepaymentrecords.date');
+        $this->db->select('SUM(' . db_prefix() . 'invoicepaymentrecords.amount) as amount, ' . db_prefix() . 'invoicepaymentrecords.date');
+        $this->db->group_by(db_prefix() . 'invoicepaymentrecords.date');
         $this->db->from(db_prefix() . 'invoicepaymentrecords');
         $this->db->join(db_prefix() . 'invoices', '' . db_prefix() . 'invoices.id = ' . db_prefix() . 'invoicepaymentrecords.invoiceid');
         $this->db->where('YEARWEEK(' . db_prefix() . 'invoicepaymentrecords.date) = YEARWEEK(CURRENT_DATE - INTERVAL 7 DAY) ');
@@ -90,8 +92,8 @@ class Dashboard_model extends App_Model
             'datasets' => [
                 [
                     'label'           => _l('this_week_payments'),
-                    'backgroundColor' => 'rgba(37,155,35,0.2)',
-                    'borderColor'     => '#84c529',
+                    'backgroundColor' => 'rgba(8,127,104,0.75)',
+                    'borderColor'     => '#087f68',
                     'borderWidth'     => 1,
                     'tension'         => false,
                     'data'            => [
@@ -106,8 +108,8 @@ class Dashboard_model extends App_Model
                 ],
                 [
                     'label'           => _l('last_week_payments'),
-                    'backgroundColor' => 'rgba(197, 61, 169, 0.5)',
-                    'borderColor'     => '#c53da9',
+                    'backgroundColor' => 'rgba(148,163,184,0.65)',
+                    'borderColor'     => '#94a3b8',
                     'borderWidth'     => 1,
                     'tension'         => false,
                     'data'            => [
@@ -168,24 +170,23 @@ class Dashboard_model extends App_Model
 
         $all_payments = $this->db->get()->result_array();
 
+        $totalsByMonth = array_column($all_payments, 'total', 'month');
+        $all_payments = [];
         for ($i = 1; $i <= 12; $i++) {
-            if (!isset($all_payments[$i])) {
-                $all_payments[$i]['total'] = 0;
-                $all_payments[$i]['month'] = $i;
-            }
-            $all_payments[$i]['label'] = _l(date("F", mktime(0, 0, 0, $i, 1)));
+            $all_payments[] = [
+                'month' => $i,
+                'total' => $totalsByMonth[$i] ?? 0,
+                'label' => _l(date('F', mktime(0, 0, 0, $i, 1))),
+            ];
         }
-        usort($all_payments, function($a, $b) {
-            return (int) $a['month'] <=> (int) $b['month'];
-        });
 
         $chart = [
             'labels'   => array_column($all_payments, 'label'),
             'datasets' => [
                 [
                     'label'           => _l('report_sales_type_income'),
-                    'backgroundColor' => 'rgba(37,155,35,0.2)',
-                    'borderColor'     => '#84c529',
+                    'backgroundColor' => 'rgba(8,127,104,0.75)',
+                    'borderColor'     => '#087f68',
                     'borderWidth'     => 1,
                     'tension'         => false,
                     'data'            => array_column($all_payments, 'total'),
@@ -213,32 +214,20 @@ class Dashboard_model extends App_Model
         $_data['statusLink']           = [];
 
 
-        $has_permission = staff_can('view',  'projects');
-        $sql            = '';
-        foreach ($statuses as $status) {
-            $sql .= ' SELECT COUNT(*) as total';
-            $sql .= ' FROM ' . db_prefix() . 'projects';
-            $sql .= ' WHERE status=' . $status['id'];
-            if (!$has_permission) {
-                $sql .= ' AND id IN (SELECT project_id FROM ' . db_prefix() . 'project_members WHERE staff_id=' . get_staff_user_id() . ')';
-            }
-            $sql .= ' UNION ALL ';
-            $sql = trim($sql);
+        $this->db->select('status, COUNT(*) as total');
+        $this->db->from(db_prefix() . 'projects');
+        if (staff_cant('view', 'projects')) {
+            $this->db->where('id IN (SELECT project_id FROM ' . db_prefix() . 'project_members WHERE staff_id=' . (int) get_staff_user_id() . ')');
         }
-
-        $result = [];
-        if ($sql != '') {
-            // Remove the last UNION ALL
-            $sql    = substr($sql, 0, -10);
-            $result = $this->db->query($sql)->result();
-        }
+        $this->db->group_by('status');
+        $result = array_column($this->db->get()->result_array(), 'total', 'status');
 
         foreach ($statuses as $key => $status) {
             array_push($_data['statusLink'], admin_url('projects?status=' . $status['id']));
             array_push($chart['labels'], $status['name']);
             array_push($_data['backgroundColor'], $status['color']);
             array_push($_data['hoverBackgroundColor'], adjust_color_brightness($status['color'], -20));
-            array_push($_data['data'], $result[$key]->total);
+            array_push($_data['data'], (int) ($result[$status['id']] ?? 0));
         }
 
         $chart['datasets'][]           = $_data;

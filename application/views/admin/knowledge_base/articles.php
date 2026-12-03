@@ -3,7 +3,8 @@
 $has_permission_edit   = staff_can('edit', 'knowledge_base');
 $has_permission_create = staff_can('create', 'knowledge_base');
 ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<div id="wrapper" class="crm-sales crm-kb">
     <div class="content">
         <div class="row">
             <div class="col-md-12 tw-mb-3">

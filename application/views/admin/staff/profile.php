@@ -1,8 +1,40 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-profile .crm-profile-full{width:100%;max-width:none;margin:0}
+.crm-profile .crm-profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.crm-profile .crm-profile-photo{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:16px;margin-bottom:24px}
+.crm-profile .crm-profile-photo .form-group{margin-bottom:0}
+.crm-profile .crm-profile-photo img{width:76px;height:76px;object-fit:cover;border-radius:50%}
+.crm-profile .crm-profile-security{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.crm-profile .panel-footer{background:#f8fafb;padding:14px 18px}
+.crm-profile .panel-footer .tw-flex{flex-wrap:wrap;gap:10px;align-items:center}
+.crm-profile #staff_profile_table textarea{min-height:110px}
+.crm-profile #notifications{box-shadow:none;border-radius:6px}
+.crm-profile #notifications .notification-handler{padding:14px 16px;font-size:13px}
+.crm-profile .profile{overflow-wrap:anywhere}
+.crm-profile .table-staff-projects th{background:#f1f5f9;font-size:11px;padding:9px}
+.crm-profile .table-staff-projects td{font-size:12px;padding:7px 9px;vertical-align:middle}
+.crm-profile .crm-profile-heading img{width:48px;height:48px;object-fit:cover;border-radius:50%}
+@media(max-width:991px){.crm-profile .crm-profile-security{grid-template-columns:1fr}}
+@media(max-width:767px){.crm-profile .crm-profile-fields{grid-template-columns:1fr}}
+.crm-profile #staff_profile_table>.panel_s>.panel-body{padding:24px}
+.crm-profile .crm-profile-section-title{font-size:14px;font-weight:600;color:#253142;margin:0 0 16px}
+.crm-profile .crm-profile-fields+.crm-profile-section-title{border-top:1px solid #e0e5eb;padding-top:20px;margin-top:8px}
+.crm-profile .crm-profile-photo{display:flex;align-items:center;gap:18px;background:#fff;padding:16px;margin-bottom:24px}
+.crm-profile .crm-profile-photo>.form-group{flex:1;min-width:0}
+.crm-profile .crm-profile-photo .row{display:flex;align-items:center}
+.crm-profile .crm-profile-security>section{min-width:0}
+.crm-profile .crm-profile-security .radio{padding-block:8px;margin:0 0 8px}
+.crm-profile #qr_image img{max-width:100%;height:auto}
+.crm-profile #staff_profile_table .label-primary{background:#edf1f4;color:#344256;font-weight:500}
+.crm-profile .crm-profile-full>h4{font-size:23px;letter-spacing:-.4px;margin-bottom:18px}
+@media(max-width:767px){.crm-profile #staff_profile_table>.panel_s>.panel-body{padding:14px}.crm-profile .crm-profile-photo{flex-wrap:wrap}}
+</style>
+<div id="wrapper" class="crm-sales crm-profile">
     <div class="content">
-        <div class="tw-max-w-4xl tw-mx-auto">
+        <div class="crm-profile-full">
             <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                 <?= e($title); ?>
             </h4>
@@ -10,6 +42,8 @@
 
             <div class="panel_s">
                 <div class="panel-body">
+                    <div class="crm-profile-photo">
+                    <div><?= staff_profile_image($current_user->staffid, ['staff-profile-image-thumb'], 'thumb'); ?></div>
                     <?php if ($current_user->profile_image == null) { ?>
                     <div class="form-group">
                         <label for="profile_image"
@@ -21,7 +55,7 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-md-9">
-                                <?= staff_profile_image($current_user->staffid, ['img', 'img-responsive', 'staff-profile-image-thumb'], 'thumb'); ?>
+                                <span class="text-muted"><?= e($member->firstname . ' ' . $member->lastname); ?></span>
                             </div>
                             <div class="col-md-3 text-right">
                                 <a
@@ -31,16 +65,19 @@
                         </div>
                     </div>
                     <?php } ?>
+                    </div>
+                    <h5 class="crm-profile-section-title"><?= _l('staff_profile_string'); ?></h5>
+                    <div class="crm-profile-fields">
                     <div class="form-group">
                         <label for="firstname"
                             class="control-label"><?= _l('staff_add_edit_firstname'); ?></label>
-                        <input type="text" class="form-control" name="firstname"
+                        <input type="text" class="form-control" id="firstname" name="firstname"
                             value="<?= isset($member) ? e($member->firstname) : ''; ?>">
                     </div>
                     <div class="form-group">
                         <label for="lastname"
                             class="control-label"><?= _l('staff_add_edit_lastname'); ?></label>
-                        <input type="text" class="form-control" name="lastname"
+                        <input type="text" class="form-control" id="lastname" name="lastname"
                             value="<?= isset($member) ? e($member->lastname) : ''; ?>">
                     </div>
                     <div class="form-group">
@@ -99,23 +136,27 @@
                             </option>
                         </select>
                     </div>
+                    </div>
+                    <h5 class="crm-profile-section-title">Facebook / LinkedIn / Skype</h5>
+                    <div class="crm-profile-fields">
                     <div class="form-group">
                         <label for="facebook" class="control-label"><i class="fa-brands fa-facebook-f"></i>
                             <?= _l('staff_add_edit_facebook'); ?></label>
-                        <input type="text" class="form-control" name="facebook"
+                        <input type="text" class="form-control" id="facebook" name="facebook"
                             value="<?= isset($member) ? e($member->facebook) : ''; ?>">
                     </div>
                     <div class="form-group">
                         <label for="linkedin" class="control-label"><i class="fa-brands fa-linkedin-in"></i>
                             <?= _l('staff_add_edit_linkedin'); ?></label>
-                        <input type="text" class="form-control" name="linkedin"
+                        <input type="text" class="form-control" id="linkedin" name="linkedin"
                             value="<?= isset($member) ? e($member->linkedin) : ''; ?>">
                     </div>
                     <div class="form-group">
                         <label for="skype" class="control-label"><i class="fa-brands fa-skype"></i>
                             <?= _l('staff_add_edit_skype'); ?></label>
-                        <input type="text" class="form-control" name="skype"
+                        <input type="text" class="form-control" id="skype" name="skype"
                             value="<?= isset($member) ? e($member->skype) : ''; ?>">
+                    </div>
                     </div>
                     <i class="fa-regular fa-circle-question" data-toggle="tooltip"
                         data-title="<?= _l('staff_email_signature_help'); ?>"></i>
@@ -146,6 +187,7 @@
             </div>
             <?= form_close(); ?>
 
+            <div class="crm-profile-security"><section>
             <h4 class="tw-mt-0 tw-font-bold tw-text-lg tw-text-neutral-700">
                 <?= _l('staff_edit_profile_change_your_password'); ?>
             </h4>
@@ -190,7 +232,8 @@
             <?= form_close(); ?>
 
 
-            <h4 class="tw-font-semibold tw-text-lg tw-text-neutral-700 mtop30">
+            </section><section>
+            <h4 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-neutral-700">
                 <?= _l('staff_two_factor_authentication'); ?>
             </h4>
 
@@ -243,6 +286,7 @@
                 </div>
             </div>
             <?= form_close(); ?>
+            </section></div>
         </div>
     </div>
     <?php init_tail(); ?>

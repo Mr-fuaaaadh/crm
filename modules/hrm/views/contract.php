@@ -1,13 +1,34 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
-<div id="wrapper">
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-hrm-contract .crm-contract-title{font-size:23px;font-weight:600;color:#253142;margin:0 0 16px}
+.crm-hrm-contract .table-table_contract>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:9px 10px;white-space:nowrap}
+.crm-hrm-contract .table-table_contract>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;vertical-align:middle!important;border-color:#e8ecf0}
+.crm-hrm-contract .table-table_contract>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px!important}
+.crm-hrm-contract .table-table_contract>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px!important}
+.crm-hrm-contract .table-table_contract td:nth-child(2){white-space:nowrap;font-weight:600}
+.crm-hrm-contract .table-table_contract .row-options{display:none;font-size:10px;margin-top:3px}
+.crm-hrm-contract .table-table_contract tr:hover .row-options,.crm-hrm-contract .table-table_contract tr:focus-within .row-options{display:block;visibility:visible;opacity:1}
+.crm-hrm-contract .crm-contract-filters{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:12px 4px;margin:0 0 16px}
+.crm-hrm-contract .crm-contract-filters .form-group{margin-bottom:0}
+.crm-hrm-contract #small-table>.panel_s{border:0;margin-bottom:0}
+.crm-hrm-contract #small-table>.panel_s>.panel-body{padding:0}
+.crm-hrm-contract .staff-form .nav-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:24px}
+.crm-hrm-contract .staff-form .tab-pane>.col-md-12{padding:0}
+.crm-hrm-contract .staff-form .tab-pane>.col-md-12>h4{font-size:15px;font-weight:600;color:#344256}
+.crm-hrm-contract .staff-form .tab-pane label{font-size:12px;font-weight:600;color:#344256}
+.crm-hrm-contract .staff-form .tab-pane .row{margin-bottom:8px}
+.crm-hrm-contract .staff-form .hrm-bgblue{background:#f8fafb!important;border:1px solid #e0e5eb;border-radius:6px;padding:16px;margin-bottom:16px}
+.crm-hrm-contract .staff-form .hrm-radius20{border-radius:6px!important}
+.crm-hrm-contract .staff-form .panel-body{padding:24px}
+@media(hover:none){.crm-hrm-contract .table-table_contract .row-options{display:block}}
+@media(max-width:767px){.crm-hrm-contract .staff-form .panel-body{padding:14px}.crm-hrm-contract .crm-contract-filters .leads-filter-column{float:none!important;margin-bottom:8px}}
+</style>
+<div id="wrapper" class="crm-sales crm-hrm-contract">
 <div class="content">
    <div class="row">
       <?php if(isset($contracts)){ ?>
-      <div class="col-md-12">
-         <div class="panel_s">
-         </div>
-      </div>
       <div class="member">
          <?php echo form_hidden('isedit'); ?>
          <?php echo form_hidden('contractid',$contracts[0]['id_contract']); ?>
@@ -20,14 +41,13 @@
          <div class="panel_s">
            <div class="panel-body">
                <?php if(isset($contracts)){ ?>
-                  <h4 class="no-margin"><?php echo _l('edit_contract') ?> 
+                  <h4 class="crm-contract-title"><?php echo _l('edit_contract') ?> 
                   </h4>
                <?php }else{?>
-                 <h4 class="no-margin"><?php echo _l('new_contract') ?> 
+                 <h4 class="crm-contract-title"><?php echo _l('new_contract') ?> 
                  </h4>
                <?php } ?>
             </div>
-            <br>
             <div class="panel-body">
               <!-- start tab -->
                <ul class="nav nav-tabs" role="tablist">

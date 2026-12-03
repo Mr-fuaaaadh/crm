@@ -14,6 +14,8 @@ $table_data = [
     _l('task_assigned'),
     _l('tags'),
     _l('tasks_list_priority'),
+    _l('task_billable'),
+    _l('recurring_task'),
 ];
 
 array_unshift($table_data, [

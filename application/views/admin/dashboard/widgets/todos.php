@@ -1,9 +1,9 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<div class="widget" id="widget-<?php echo create_widget_id(); ?>" data-name="<?php echo _l('home_my_todo_items'); ?>">
+<div class="widget crm-todo" id="widget-<?php echo create_widget_id(); ?>" data-name="<?php echo _l('home_my_todo_items'); ?>">
     <div class="panel_s todo-panel">
         <div class="panel-body padding-10">
             <div class="widget-dragger"></div>
-            <div class="tw-flex tw-justify-between tw-items-center tw-p-1.5">
+            <div class="crm-todo-header">
                 <p class="tw-font-semibold tw-flex tw-items-center tw-mb-0 tw-space-x-1.5 rtl:tw-space-x-reverse">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                         stroke="currentColor" class="tw-w-6 tw-h-6 tw-text-neutral-500">
@@ -15,21 +15,20 @@
                         <?php echo _l('home_my_todo_items'); ?>
                     </span>
                 </p>
-                <div class="tw-divide-x tw-divide-solid tw-divide-neutral-300 tw-space-x-2">
+                <div class="crm-todo-actions">
                     <a href="<?php echo admin_url('todo'); ?>" class="tw-text-sm tw-mb-0">
                         <?php echo _l('home_widget_view_all'); ?>
                     </a>
-                    <a href="#__todo" data-toggle="modal" class="tw-text-sm tw-mb-0 tw-pl-2">
-                        <?php echo _l('new_todo'); ?>
+                    <a href="#__todo" data-toggle="modal" class="btn btn-primary btn-sm">
+                        <i class="fa fa-plus" aria-hidden="true"></i> <?php echo _l('new_todo'); ?>
                     </a>
                 </div>
             </div>
 
-            <hr class="-tw-mx-3 tw-mt-2 tw-mb-6">
 
             <?php $total_todos = count($todos); ?>
-            <h4 class="todo-title text-warning tw-text-lg -tw-mt-2">
-                <i class="fa fa-warning"></i>
+            <h4 class="todo-title">
+                <i class="fa fa-list-ul"></i>
                 <?php echo _l('home_latest_todos'); ?>
             </h4>
             <ul class="list-unstyled todo unfinished-todos todos-sortable sortable">
@@ -70,7 +69,7 @@
 } ?>"><?php echo _l('home_no_latest_todos'); ?></li>
             </ul>
             <?php $total_finished_todos = count($todos_finished); ?>
-            <h4 class="todo-title text-success tw-mt-4 tw-text-lg tw-mb-2">
+            <h4 class="todo-title crm-todo-completed">
                 <i class="fa fa-check"></i>
                 <?php echo _l('home_latest_finished_todos'); ?>
             </h4>

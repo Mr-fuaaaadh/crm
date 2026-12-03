@@ -1,9 +1,22 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
+<?php $this->load->view('admin/includes/crm_sales_style'); ?>
+<style>
+.crm-sales .crm-contract-full{width:100%;max-width:none;margin:0}
+.crm-sales .crm-contract-full>.panel_s>.panel-body{padding:24px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-fields{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-fields>.row{margin-inline:-8px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-fields>.row>div{padding-inline:8px}
+.crm-sales .crm-contract-full #contract-form textarea{min-height:150px;resize:vertical}
+.crm-sales .crm-contract-full #contract-form>.form-group:first-child{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:12px 16px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-save{padding:16px 0 0;margin-top:20px}
+.crm-sales .crm-contract-full #contract-form .crm-contract-save .btn{min-width:120px}
+@media(max-width:767px){.crm-sales .crm-contract-full>.panel_s>.panel-body{padding:14px}.crm-sales .crm-contract-full #contract-form .crm-contract-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
 <?php $isSignedOrMarkedSigned = isset($contract) && ($contract->signed == 1 || $contract->marked_as_signed == 1); ?>
-<div id="wrapper">
+<div id="wrapper" class="crm-sales">
     <div class="content">
-        <div class="tw-max-w-5xl tw-mx-auto">
+        <div class="crm-contract-detail crm-contract-full">
             <?php if (isset($contract) && $contract->signed == 1) { ?>
             <div class="alert alert-warning">
                 <?= _l('contract_signed_not_all_fields_editable'); ?>
@@ -252,6 +265,7 @@
                                     </label>
                                 </div>
                             </div>
+                            <div class="crm-contract-fields">
                             <div class="form-group select-placeholder f_client_id">
                                 <label for="clientid" class="control-label"><span class="text-danger">*
                                     </span><?= _l('contract_client_string'); ?></label>
@@ -290,9 +304,11 @@
                             </div>
 
                             <?php $value = (isset($contract) ? $contract->subject : ''); ?>
+                            <div style="grid-column:1/-1">
                             <i class="fa-regular fa-circle-question pull-left tw-mt-0.5 tw-mr-1" data-toggle="tooltip"
                                 title="<?= _l('contract_subject_tooltip'); ?>"></i>
                             <?= render_input('subject', 'contract_subject', $value); ?>
+                            </div>
                             <div class="form-group">
                                 <label
                                     for="contract_value"><?= _l('contract_value'); ?></label>
@@ -336,10 +352,11 @@ if (is_admin() || get_option('staff_members_create_inline_contract_types') == '1
                             </div>
                             <?php $value = (isset($contract) ? $contract->description : ''); ?>
                             <?= render_textarea('description', 'contract_description', $value, ['rows' => 6]); ?>
+                            </div>
                             <?php $rel_id = (isset($contract) ? $contract->id : false); ?>
                             <?= render_custom_fields('contracts', $rel_id); ?>
 
-                            <div class="text-right">
+                            <div class="text-right crm-contract-save">
                                 <button type="submit" class="btn btn-primary">
                                     <?= _l('submit'); ?>
                                 </button>

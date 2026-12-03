@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <div class="modal fade" id="kb_group_modal" tabindex="-1" role="dialog">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <?php echo form_open(admin_url('knowledge_base/group'), ['id' => 'kb_group_form']); ?>
         <div class="modal-content">
             <div class="modal-header">

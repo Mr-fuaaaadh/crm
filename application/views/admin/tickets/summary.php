@@ -20,7 +20,7 @@
   } ?>
     </div>
     <div
-        class="tw-mb-3 tw-flex  tw-flex-col tw-flex-wrap tw-gap-y-2 tw-order-1 sm:tw-flex-row sm:tw-gap-x-2 sm:-tw-order-none sm:tw-mr-2 md:tw-mb-0">
+        class="crm-ticket-summary tw-mb-3 tw-flex tw-flex-wrap tw-gap-2">
         <?php
   $where = '';
 if (! is_admin()) {
@@ -54,15 +54,10 @@ foreach ($statuses as $status) {
     $_where = $_where . ' AND merged_ticket_id IS NULL'; ?>
         <a href="#"
             data-cview="ticket_status_<?= e($status['ticketstatusid']); ?>"
-            class="tw-bg-transparent tw-border tw-border-solid tw-border-neutral-300 tw-shadow-sm tw-py-1 tw-px-2 tw-rounded-lg tw-text-sm hover:tw-bg-neutral-200/60 tw-text-neutral-600 hover:tw-text-neutral-600 focus:tw-text-neutral-600"
+            class="crm-ticket-stat tw-border tw-border-solid tw-border-neutral-300 tw-rounded-md tw-p-2"
             <?= ($hrefAttrs ?? null instanceof Closure) ? $hrefAttrs($status) : ''; ?>>
-            <span class="tw-font-semibold tw-mr-1 rtl:tw-ml-1">
-                <?= total_rows(db_prefix() . 'tickets', $_where); ?>
-            </span>
-            <span
-                style="color:<?= e($status['statuscolor']); ?>">
-                <?= e(ticket_status_translate($status['ticketstatusid'])); ?>
-            </span>
+            <span class="crm-ticket-stat-label"><?= e(ticket_status_translate($status['ticketstatusid'])); ?></span>
+            <span class="crm-ticket-stat-count"><?= total_rows(db_prefix() . 'tickets', $_where); ?></span>
         </a>
         <?php
 } ?>

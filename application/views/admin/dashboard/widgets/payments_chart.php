@@ -70,7 +70,9 @@
 
                     <hr class="-tw-mx-3 tw-mt-2 tw-mb-4">
 
-                    <canvas height="130" class="payments-chart-dashboard" id="payment-statistics"></canvas>
+                    <p id="payment-chart-status" class="text-muted" role="status">Payment records load when visible.</p>
+                    <button type="button" id="payment-chart-retry" class="btn btn-default btn-sm hide">Retry</button>
+                    <canvas height="130" class="payments-chart-dashboard" id="payment-statistics" aria-label="<?= e(_l('home_payment_records')); ?>" role="img"></canvas>
                 </div>
             </div>
         </div>

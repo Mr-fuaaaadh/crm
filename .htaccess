@@ -1,6 +1,9 @@
 AddDefaultCharset utf-8
 <IfModule mod_rewrite.c>
 RewriteEngine on
+# Never expose installation or repository internals.
+RewriteRule ^(?:\.git|bin|database|__MACOSX)(?:/|$) - [F,L,NC]
+RewriteRule (?:^|/)(?:\.env(?:\..*)?|error_log|[^/]+\.sql(?:\.gz)?)$ - [F,L,NC]
 RewriteCond $1 !^(index\.php|resources|robots\.txt)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

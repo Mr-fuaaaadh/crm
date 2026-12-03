@@ -26,6 +26,7 @@
                     </span>
                 </div>
             </div>
+            <div class="crm-sales-track" aria-hidden="true"><i style="width:<?= e(max(0, min(100, (float) $percent_data['percent']))); ?>%"></i></div>
         </button>
         <?php } ?>
     </div>

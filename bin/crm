@@ -1,0 +1,76 @@
+<?php
+// CLI preflight only. No database writes are performed.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+function crm_fail($message) {
+    fwrite(STDERR, "[ERROR] " . $message . PHP_EOL);
+    exit(1);
+}
+function crm_ok($message) {
+    fwrite(STDOUT, "[OK] " . $message . PHP_EOL);
+}
+$command = $argv[1] ?? 'doctor';
+if (!in_array($command, ['doctor', 'install'], true)) {
+    crm_fail('Supported commands: doctor, install (blocked pending clean schema).');
+}
+if (PHP_VERSION_ID < 80200) {
+    crm_fail('PHP 8.2 or later is required for this preflight.');
+}
+crm_ok('PHP version ' . PHP_VERSION);
+foreach (['mysqli', 'mbstring', 'openssl', 'curl'] as $extension) {
+    if (!extension_loaded($extension)) {
+        crm_fail('Missing PHP extension: ' . $extension);
+    }
+}
+crm_ok('Required CLI extensions available');
+$root = dirname(__DIR__);
+$config = $root . '/application/config/app-config.php';
+if (!is_readable($config)) {
+    crm_fail('Missing application/config/app-config.php');
+}
+define('BASEPATH', $root . '/system/');
+define('APPPATH', $root . '/application/');
+require $config;
+foreach (['APP_BASE_URL', 'APP_DB_HOSTNAME', 'APP_DB_USERNAME', 'APP_DB_PASSWORD', 'APP_DB_NAME'] as $key) {
+    if (!defined($key) || ($key !== 'APP_DB_PASSWORD' && trim((string) constant($key)) === '')) {
+        crm_fail('Missing configuration constant: ' . $key);
+    }
+}
+crm_ok('Application configuration loaded');
+if (!filter_var(APP_BASE_URL, FILTER_VALIDATE_URL) || !in_array(parse_url(APP_BASE_URL, PHP_URL_SCHEME), ['http', 'https'], true)) {
+    crm_fail('APP_BASE_URL must be a valid HTTP or HTTPS URL.');
+}
+if (parse_url(APP_BASE_URL, PHP_URL_SCHEME) !== 'https') {
+    fwrite(STDOUT, "[WARN] Configure HTTPS for production hosting." . PHP_EOL);
+}
+if (APP_DB_USERNAME === 'root' || APP_DB_PASSWORD === '') {
+    fwrite(STDOUT, "[WARN] Use a dedicated database user and a strong password in production." . PHP_EOL);
+}
+try {
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    $db = new mysqli(APP_DB_HOSTNAME, APP_DB_USERNAME, APP_DB_PASSWORD, APP_DB_NAME);
+    $db->set_charset(defined('APP_DB_CHARSET') ? APP_DB_CHARSET : 'utf8mb4');
+    crm_ok('MySQL connection established');
+    $result = $db->query('SHOW FULL TABLES');
+    $objects = $result->num_rows;
+    $result->free();
+    $db->close();
+} catch (Throwable $error) {
+    // Never print connection exceptions containing credentials or host details.
+    crm_fail('MySQL connection or database inspection failed. Verify database details and privileges.');
+}
+crm_ok('Database objects found: ' . $objects);
+foreach (['application/cache', 'application/logs', 'temp', 'uploads'] as $path) {
+    if (!is_dir($root . '/' . $path) || !is_writable($root . '/' . $path)) {
+        fwrite(STDOUT, "[WARN] CLI cannot write to " . $path . PHP_EOL);
+    }
+}
+if ($command === 'install') {
+    if ($objects > 0) {
+        crm_fail('Database is not empty. Installation cancelled; no data changed.');
+    }
+    crm_fail('Installation is not available yet: a reviewed clean baseline schema and seed data are required. No data changed.');
+}
+crm_ok('Read-only preflight complete. Web-server permissions and HTTPS must be checked separately.');

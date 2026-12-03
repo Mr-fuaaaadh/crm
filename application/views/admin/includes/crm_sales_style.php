@@ -147,4 +147,26 @@
 .crm-sales .kanban-leads-sort{background:#fff;border:1px solid #e0e5eb;border-radius:6px;padding:12px;margin-bottom:12px}
 .crm-sales .crm-lead-full{width:100%;max-width:none;margin:0}
 @media(max-width:767px){.crm-sales .crm-lead-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.crm-estimate-request .crm-request-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.crm-estimate-request .crm-request-stat{background:#fff;border:1px solid #e0e5eb;border-radius:6px;padding:14px;min-height:100px}
+.crm-estimate-request .crm-request-stat strong{display:block;font-size:24px;color:#253142;font-weight:600;margin:5px 0}
+.crm-estimate-request .crm-request-stat span{font-size:11px;color:#64748b}
+.crm-estimate-request .table>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;padding:9px 10px;white-space:nowrap}
+.crm-estimate-request .table>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;vertical-align:middle;border-color:#e8ecf0}
+.crm-estimate-request .table>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px}
+.crm-estimate-request .table>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px}
+.crm-estimate-request #table-estimate-request .row-options{font-size:10px;line-height:1.3}
+.crm-estimate-request .crm-request-full{width:100%;max-width:none;margin:0}
+.crm-estimate-request .crm-request-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.crm-estimate-request .crm-request-fields>div{margin:0;padding:14px 0;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere}
+.crm-estimate-request .crm-request-fields>div>p:first-child{font-size:12px;color:#64748b}
+.crm-estimate-request .crm-request-fields>div>p:last-child{font-size:14px;color:#253142}
+#convert_estimate_request_form .modal-dialog{width:calc(100% - 48px);max-width:1100px}
+#convert_estimate_request_form .modal-content{border-radius:8px}
+#convert_estimate_request_form .modal-header,#convert_estimate_request_form .modal-footer{background:#f8fafb;padding:16px 24px}
+#convert_estimate_request_form .modal-body{padding:24px}
+#convert_estimate_request_form #create_customer_fields:not(.hide){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#convert_estimate_request_form #create_customer_fields>.form-group:has(textarea){grid-column:1/-1}
+#convert_estimate_request_form .form-control,#convert_estimate_request_form .bootstrap-select>.btn{border-radius:6px;border-color:#d6dfe7;min-height:38px}
+@media(max-width:767px){.crm-estimate-request .crm-request-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.crm-estimate-request .crm-request-fields,#convert_estimate_request_form #create_customer_fields:not(.hide){grid-template-columns:1fr}#convert_estimate_request_form .modal-dialog{width:auto;margin:10px}}
 </style>

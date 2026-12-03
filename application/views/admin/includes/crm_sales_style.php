@@ -8,14 +8,14 @@
 .crm-sales .btn-primary,#sales_item_modal .btn-primary{background:#087f68;border-color:#087f68;color:#fff}
 .crm-sales .btn-primary:hover,#sales_item_modal .btn-primary:hover{background:#066653;border-color:#066653}
 .crm-sales .content h4.tw-text-xl{font-size:23px;font-weight:650;letter-spacing:-.5px;color:#253142}
-.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items)>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:9px 10px;white-space:nowrap;border-bottom:1px solid #dce3ea}
-.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items)>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;line-height:1.4;vertical-align:middle!important;border-color:#e8ecf0}
-.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items)>tbody>tr:hover>td{background:#f6f8fa}
-.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items)>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px!important}
-.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items)>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px!important}
-.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions)>tbody>tr>td:first-child>a{white-space:nowrap;word-break:normal;color:#344b5b;font-weight:600;font-variant-numeric:tabular-nums}
-.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items) .row-options{display:none;margin:3px 0 0;height:auto;min-height:0;font-size:10px;line-height:1.3}
-.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items) tr:hover .row-options,.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items) tr:focus-within .row-options{display:block;visibility:visible;opacity:1}
+.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items)>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:9px 10px;white-space:nowrap;border-bottom:1px solid #dce3ea}
+.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items)>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;line-height:1.4;vertical-align:middle!important;border-color:#e8ecf0}
+.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items)>tbody>tr:hover>td{background:#f6f8fa}
+.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items)>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px!important}
+.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items)>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px!important}
+.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories)>tbody>tr>td:first-child>a{white-space:nowrap;word-break:normal;color:#344b5b;font-weight:600;font-variant-numeric:tabular-nums}
+.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items) .row-options{display:none;margin:3px 0 0;height:auto;min-height:0;font-size:10px;line-height:1.3}
+.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items) tr:hover .row-options,.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items) tr:focus-within .row-options{display:block;visibility:visible;opacity:1}
 .crm-sales .form-group,#sales_item_modal .form-group{margin-bottom:16px}
 .crm-sales .form-group label,#sales_item_modal .form-group label{font-size:12px;font-weight:600;color:#344256;margin-bottom:7px}
 .crm-sales .form-control,.crm-sales .bootstrap-select>.btn,#sales_item_modal .form-control,#sales_item_modal .bootstrap-select>.btn{border-color:#d6dfe7;border-radius:6px;box-shadow:none;min-height:38px}
@@ -32,7 +32,7 @@
 .crm-sales .crm-sales-track>i{display:block;height:100%;background:#8296a7;border-radius:2px}
 .crm-sales .modal-content,#sales_item_modal .modal-content{border-radius:8px}
 .crm-sales .modal-header,.crm-sales .modal-footer,#sales_item_modal .modal-header,#sales_item_modal .modal-footer{background:#f6f8fa}
-@media(hover:none){.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-invoice-items) .row-options{display:block}}
+@media(hover:none){.crm-sales :is(.table-estimates,.table-invoices,.table-payments,.table-credit-notes,.table-subscriptions,.table-expenses,.table-expenses-categories,.table-invoice-items) .row-options{display:block}}
 @media(max-width:767px){.crm-sales .panel_s>.panel-body{padding:12px}.crm-sales .quick-top-stats>div{gap:8px}}
 .crm-sales .crm-subscription-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin-bottom:18px}
 .crm-sales .crm-subscription-stat{background:#fff;border:1px solid #e0e5eb;border-radius:6px;padding:13px 14px;min-height:105px}
@@ -41,4 +41,14 @@
 .crm-sales .crm-subscription-stat small{font-size:10px;color:#64748b}
 .crm-sales .crm-subscription-stat[data-status="active"] .crm-sales-track>i{background:#5b9b87}
 @media(max-width:767px){.crm-sales .crm-subscription-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.crm-sales .crm-expense-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:10px}
+.crm-sales .crm-expense-stat{background:#fff;border:1px solid #e0e5eb;border-radius:6px;padding:13px 14px;min-height:90px;box-shadow:none}
+.crm-sales .crm-expense-stat dt{font-size:11px;font-weight:500;color:#64748b}
+.crm-sales .crm-expense-stat dd{margin-top:7px}
+.crm-sales .crm-expense-stat dd>div{font-size:clamp(15px,1.5vw,23px);font-weight:600;color:#253142;letter-spacing:-.4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.crm-sales #expense-form .crm-expense-amount{background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;box-shadow:none;padding:16px;margin:16px 0}
+.crm-sales #expense-form #dropzoneDragArea{border:1px dashed #cbd5e1;border-radius:6px;background:#fff}
+.crm-sales #expenses_total .simple-bootstrap-select .btn{min-height:24px}
+@media(max-width:1100px){.crm-sales .crm-expense-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.crm-sales .crm-expense-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 </style>

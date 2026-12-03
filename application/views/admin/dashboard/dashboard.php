@@ -42,6 +42,21 @@
 .crm-dashboard .widget .fc-button{box-shadow:none;text-shadow:none}
 .crm-dashboard .widget .form-control,.crm-dashboard .widget .bootstrap-select>.btn{border-radius:5px;border-color:#d6dfe7}
 @media(max-width:767px){.crm-dashboard .crm-dashboard-heading{padding-inline-end:0;margin-top:30px}.crm-dashboard .widget .panel_s>.panel-body{padding:12px}.crm-dashboard .finance-summary .home-summary>div{flex-basis:100%}}
+.crm-dashboard .crm-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 16px}
+.crm-dashboard .crm-kpi-grid>div{width:auto;float:none;padding:0;margin:0}
+.crm-dashboard .crm-kpis .top_stats_wrapper{background:#fff;border:1px solid #e0e5eb;border-radius:6px;padding:16px;box-shadow:none;min-height:114px}
+.crm-dashboard .crm-kpi-content{display:flex;flex-direction:column;gap:10px}
+.crm-dashboard .crm-kpi-content>div{display:flex;align-items:center;gap:8px;white-space:normal}
+.crm-dashboard .crm-kpi-content svg{width:16px;height:16px;margin:0;color:#64748b}
+.crm-dashboard .crm-kpi-label{font-size:12px;white-space:normal;color:#475569}
+.crm-dashboard .crm-kpi-value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;color:#253142}
+.crm-dashboard .crm-kpi-value small{font-size:13px;font-weight:400;color:#64748b}
+.crm-dashboard .crm-kpi-track{margin:12px 0 0}
+.crm-dashboard .crm-quick-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.crm-dashboard .crm-quick-actions .btn{background:white;color:#344256;border:1px solid #dce3ea;border-radius:5px;font-size:12px;padding:7px 12px}
+.crm-dashboard .crm-quick-actions .btn:hover{background:#eaf3ef;color:#087f68}
+.crm-dashboard #payment-chart-status{font-size:12px;padding:8px 0;margin:0}
+@media(max-width:600px){.crm-dashboard .crm-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-dashboard .crm-kpis .top_stats_wrapper{padding:12px}.crm-dashboard .crm-kpi-value{font-size:21px}}
 </style>
 <div id="wrapper" class="crm-dashboard">
     <div class="screen-options-area"></div>
@@ -57,6 +72,14 @@
     </div>
     <div class="content">
         <div class="crm-dashboard-heading"><h1><?= e($title); ?></h1><p><?= e(get_staff_full_name()); ?> · <?= e(_d(date('Y-m-d'))); ?></p></div>
+        <div class="crm-quick-actions" aria-label="<?= e(_l('quick_create')); ?>">
+            <?php foreach ($this->app->get_quick_actions_links() as $action) {
+                if (isset($action['permission']) && staff_cant('create', $action['permission'])) { continue; }
+                if (!empty($action['custom_url']) || !empty($action['href_attributes']) || empty($action['url']) || empty($action['name'])) { continue; }
+                ?>
+                <a class="btn btn-default" href="<?= e(admin_url($action['url'])); ?>"><i class="fa fa-plus" aria-hidden="true"></i> <?= e($action['name']); ?></a>
+            <?php } ?>
+        </div>
         <div class="row">
             <?php $this->load->view('admin/includes/alerts'); ?>
 

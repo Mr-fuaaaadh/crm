@@ -25,7 +25,7 @@ foreach ($task_statuses as $status) {
     data-total="<?= e($total_tasks); ?>">
     <li class="kan-ban-col-wrapper">
         <div class="border-right panel_s">
-            <div class="panel-heading tw-font-medium"
+            <div class="panel-heading tw-font-medium crm-task-kanban-heading"
                 style="background:<?= e($status['color']); ?>;border-color:<?= e($status['color']); ?>;color:#fff; ?>"
                 data-status-id="<?= e($status['id']); ?>">
 

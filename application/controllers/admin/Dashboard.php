@@ -32,10 +32,12 @@ class Dashboard extends AdminController
         $this->load->model('currencies_model');
         $data['currencies']    = $this->currencies_model->get();
         $data['base_currency'] = $this->currencies_model->get_base_currency();
-        $data['activity_log']  = $this->misc_model->get_activity_log();
+        $data['activity_log']  = is_admin() ? $this->misc_model->get_activity_log() : [];
         // Tickets charts
-        $tickets_awaiting_reply_by_status     = $this->dashboard_model->tickets_awaiting_reply_by_status();
-        $tickets_awaiting_reply_by_department = $this->dashboard_model->tickets_awaiting_reply_by_department();
+        $emptyChart = ['labels' => [], 'datasets' => [['data' => []]]];
+        $canViewTickets = is_staff_member() || get_option('access_tickets_to_none_staff_members') == 1;
+        $tickets_awaiting_reply_by_status     = $canViewTickets ? $this->dashboard_model->tickets_awaiting_reply_by_status() : $emptyChart;
+        $tickets_awaiting_reply_by_department = $canViewTickets ? $this->dashboard_model->tickets_awaiting_reply_by_department() : $emptyChart;
 
         $data['tickets_reply_by_status']              = json_encode($tickets_awaiting_reply_by_status);
         $data['tickets_awaiting_reply_by_department'] = json_encode($tickets_awaiting_reply_by_department);
@@ -44,7 +46,7 @@ class Dashboard extends AdminController
         $data['tickets_awaiting_reply_by_department_no_json'] = $tickets_awaiting_reply_by_department;
 
         $data['projects_status_stats'] = json_encode($this->dashboard_model->projects_status_stats());
-        $data['leads_status_stats']    = json_encode($this->dashboard_model->leads_status_stats());
+        $data['leads_status_stats']    = json_encode(is_staff_member() ? $this->dashboard_model->leads_status_stats() : $emptyChart);
         $data['google_ids_calendars']  = $this->misc_model->get_google_calendar_ids();
         $data['bodyclass']             = 'dashboard invoices-total-manual';
         $this->load->model('announcements_model');

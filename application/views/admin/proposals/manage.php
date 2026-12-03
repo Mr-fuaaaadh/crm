@@ -33,6 +33,9 @@
 .proposal-convert-modal .modal-content{border-radius:8px}
 .proposal-convert-modal .modal-header,.proposal-convert-modal .modal-footer{background:#f6f8fa}
 @media(max-width:767px){.crm-proposals .panel_s>.panel-body{padding:12px}.crm-proposals .crm-proposal-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.crm-proposals .table-proposals>thead>tr>th:first-child,.crm-proposals .table-proposals>tbody>tr>td:first-child{min-width:125px;white-space:nowrap;word-break:normal;overflow:visible;text-overflow:clip;padding-inline:10px}
+.crm-proposals .table-proposals>tbody>tr>td:first-child>a{display:inline-block;white-space:nowrap;word-break:normal;overflow-wrap:normal;font-size:13px;font-weight:600;color:#087f68;line-height:1.5;font-variant-numeric:tabular-nums}
+.crm-proposals .table-proposals>tbody>tr>td:first-child .row-options{white-space:nowrap;word-break:normal;line-height:1.4}
 </style>
 <div id="wrapper" class="crm-proposals">
     <div class="content">

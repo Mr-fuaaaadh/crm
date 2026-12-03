@@ -91,4 +91,9 @@
 .crm-sales .crm-project-gantt #gantt{background:#fff;border:1px solid #e0e5eb;border-radius:6px;overflow:auto}
 .crm-sales .crm-project-gantt #ganttFiltersForm{background:#fff;border:1px solid #e0e5eb;border-radius:6px;padding:16px}
 @media(max-width:767px){.crm-sales .crm-project-form-pair{grid-template-columns:minmax(0,1fr);gap:0}.crm-sales .crm-project-full>.panel_s>.panel-body{padding:14px}.crm-sales .crm-project-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.crm-sales .table-projects .crm-project-table-progress{min-width:76px;font-variant-numeric:tabular-nums}
+.crm-sales .table-projects .crm-project-table-progress .crm-sales-track{margin-top:4px;height:4px}
+.crm-sales .table-projects .crm-project-table-progress .crm-sales-track>i{background:#5b9b87}
+.crm-sales .table-projects>tbody>tr>td{white-space:nowrap}
+.crm-sales .table-projects>tbody>tr>td:nth-child(2){white-space:normal;min-width:145px}
 </style>

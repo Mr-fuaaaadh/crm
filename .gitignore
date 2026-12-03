@@ -6,3 +6,11 @@ application/cache/*
 application/logs/*
 docker/mysql/init/*.sql
 !docker/mysql/init/.gitkeep
+
+# Runtime data must not be added to version control
+/backups/*.zip
+/error_log
+**/error_log
+/uploads/clients/**
+!/uploads/clients/.htaccess
+!/uploads/clients/index.html

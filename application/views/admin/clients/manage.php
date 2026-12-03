@@ -41,6 +41,14 @@
 #contact.crm-client-contact .modal-body{padding:22px}
 @media(min-width:992px){#contact.crm-client-contact .modal-dialog{width:760px}}
 @media(max-width:767px){.crm-clients .panel_s>.panel-body{padding:14px}.crm-clients .client-form .crm-profile-fields{grid-template-columns:minmax(0,1fr)}}
+.crm-clients .table-clients>thead>tr>th{padding:8px 7px;font-size:11px;white-space:nowrap}
+.crm-clients .table-clients>tbody>tr>td{padding:5px 7px;font-size:12px;line-height:1.4;white-space:nowrap}
+.crm-clients .table-clients .row-options{font-size:10px;line-height:1.3;margin-top:2px}
+.crm-clients .table-clients .checkbox{margin:0}
+.crm-clients .table-clients .customer-group-list{font-size:10px}
+.crm-clients .table-clients .onoffswitch{margin-bottom:0}
+.crm-clients .table-clients{width:100%!important}
+.crm-clients .dataTables_wrapper .table-responsive{overflow-x:auto}
 </style>
 <div id="wrapper" class="crm-clients">
     <div class="content">
@@ -236,6 +244,22 @@ $_table_data                         = [
         'name'     => _l('date_created'),
         'th_attrs' => ['class' => 'toggleable', 'id' => 'th-date-created'],
     ],
+    [
+        'name' => _l('clients_city'),
+        'th_attrs' => ['class' => 'toggleable', 'id' => 'th-city'],
+    ],
+    [
+        'name' => _l('clients_state'),
+        'th_attrs' => ['class' => 'toggleable', 'id' => 'th-state'],
+    ],
+    [
+        'name' => _l('clients_zip'),
+        'th_attrs' => ['class' => 'toggleable', 'id' => 'th-zip'],
+    ],
+    [
+        'name' => _l('client_website'),
+        'th_attrs' => ['class' => 'toggleable', 'id' => 'th-website'],
+    ],
 ];
 
 foreach ($_table_data as $_t) {
@@ -255,8 +279,8 @@ $table_data = hooks()->apply_filters('customers_table_columns', $table_data);
                         <div class="panel-table-full">
                             <?php
            render_datatable($table_data, 'clients', ['number-index-2'], [
-               'data-last-order-identifier' => 'customers',
-               'data-default-order'         => get_table_last_order('customers'),
+               'data-last-order-identifier' => 'customers-compact-v2',
+               'data-default-order'         => get_table_last_order('customers-compact-v2'),
                'id'                         => 'clients',
            ]);
 ?>

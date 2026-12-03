@@ -5,13 +5,13 @@
 .crm-clients .content{padding-top:24px}
 .crm-clients .panel_s{border:1px solid #e0e6ed;border-radius:10px;box-shadow:0 2px 6px rgba(30,41,59,.035);background:#fff}
 .crm-clients .panel_s>.panel-body{padding:22px}
-.crm-clients .crm-client-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.crm-clients .crm-client-summary>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;min-height:105px;border:1px solid #e0e6ed;border-radius:9px;box-shadow:none;border-top:3px solid #64748b}
-.crm-clients .crm-client-summary>div:nth-child(2),.crm-clients .crm-client-summary>div:nth-child(4){border-top-color:#059669}
-.crm-clients .crm-client-summary>div:nth-child(3),.crm-clients .crm-client-summary>div:nth-child(5){border-top-color:#dc7777}
-.crm-clients .crm-client-summary>div:nth-child(6){border-top-color:#0284c7}
-.crm-clients .crm-client-summary>div>.tw-font-semibold{font-size:27px;line-height:1.2;color:#243140}
-.crm-clients .crm-client-summary>div>span{white-space:normal;overflow:visible}
+.crm-clients .crm-client-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:#fff;border:1px solid #e0e5eb;border-radius:7px;padding:5px 0}
+.crm-clients .crm-client-summary>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:12px 17px;min-height:78px;border:0;border-inline-end:1px solid #e8ecf0;border-radius:0;box-shadow:none;background:transparent;font-weight:400}
+.crm-clients .crm-client-summary>div:last-child{border-inline-end:0}
+.crm-clients .crm-client-summary>div>.tw-font-semibold{font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.6px;color:#253142;font-variant-numeric:tabular-nums;margin:0}
+.crm-clients .crm-client-summary>div>span:not(.tw-font-semibold){order:-1;font-size:11px;line-height:1.4;color:#64748b!important;white-space:normal;overflow:visible;font-weight:500}
+@media(max-width:1200px){.crm-clients .crm-client-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-clients .crm-client-summary>div:nth-child(3){border-inline-end:0}.crm-clients .crm-client-summary>div:nth-child(-n+3){border-bottom:1px solid #e8ecf0}}
+@media(max-width:600px){.crm-clients .crm-client-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-clients .crm-client-summary>div{border-inline-end:1px solid #e8ecf0;border-bottom:1px solid #e8ecf0;padding:11px 13px}.crm-clients .crm-client-summary>div:nth-child(3){border-inline-end:1px solid #e8ecf0}.crm-clients .crm-client-summary>div:nth-child(even){border-inline-end:0}.crm-clients .crm-client-summary>div:nth-last-child(-n+2){border-bottom:0}}
 .crm-clients .crm-client-toolbar{background:#fff;border:1px solid #e0e6ed;border-radius:9px;padding:12px;flex-wrap:wrap;row-gap:8px}
 .crm-clients .btn,#contact.crm-client-contact .btn{border-radius:6px;font-weight:600}
 .crm-clients .btn-primary,#contact.crm-client-contact .btn-primary{background:#087f68;border-color:#087f68;color:#fff}
@@ -49,6 +49,11 @@
 .crm-clients .table-clients .onoffswitch{margin-bottom:0}
 .crm-clients .table-clients{width:100%!important}
 .crm-clients .dataTables_wrapper .table-responsive{overflow-x:auto}
+.crm-clients .crm-client-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.crm-clients .crm-client-heading h4{font-size:23px;letter-spacing:-.5px;font-weight:650;color:#253142}
+.crm-clients .crm-client-heading>a{font-size:12px;font-weight:500;color:#526477}
+.crm-clients .crm-client-toolbar{border:0;background:transparent;padding:0;box-shadow:none}
+.crm-clients .panel_s{box-shadow:none;border-radius:7px}
 </style>
 <div id="wrapper" class="crm-clients">
     <div class="content">
@@ -59,8 +64,8 @@
                     if (staff_cant('view', 'customers')) {
                         $where_summary = ' AND userid IN (SELECT customer_id FROM ' . db_prefix() . 'customer_admins WHERE staff_id=' . get_staff_user_id() . ')';
                     } ?>
-                <div class="tw-mb-6">
-                    <div class="tw-mb-3">
+                <div class="tw-mb-4">
+                    <div class="crm-client-heading tw-mb-3">
                         <h4 class="tw-my-0 tw-font-bold tw-text-xl">
                             <?= _l('clients'); ?>
                         </h4>

@@ -1,5 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <?php init_head(); ?>
+<?php $this->load->view('admin/todos/crm_todo_style'); ?>
 <style>
 #wrapper.crm-dashboard{background:#f5f7fa}
 .crm-dashboard .content{padding-top:24px}

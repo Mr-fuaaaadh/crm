@@ -169,4 +169,28 @@
 #convert_estimate_request_form #create_customer_fields>.form-group:has(textarea){grid-column:1/-1}
 #convert_estimate_request_form .form-control,#convert_estimate_request_form .bootstrap-select>.btn{border-radius:6px;border-color:#d6dfe7;min-height:38px}
 @media(max-width:767px){.crm-estimate-request .crm-request-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.crm-estimate-request .crm-request-fields,#convert_estimate_request_form #create_customer_fields:not(.hide){grid-template-columns:1fr}#convert_estimate_request_form .modal-dialog{width:auto;margin:10px}}
+.crm-kb .table>thead>tr>th{background:#f1f5f9;color:#475569;font-size:11px;padding:9px 10px}
+.crm-kb .table>tbody>tr>td{height:40px;padding:7px 10px;font-size:12px;vertical-align:middle;border-color:#e8ecf0}
+.crm-kb .table>:is(thead,tbody)>tr>:is(th,td):first-child{padding-inline-start:18px}
+.crm-kb .table>:is(thead,tbody)>tr>:is(th,td):last-child{padding-inline-end:18px}
+.crm-kb .crm-kb-full{width:100%;max-width:none;margin:0}
+.crm-kb #article-form .panel-body{padding:24px}
+.crm-kb #article-form .tox{border:1px solid #d6dfe7;border-radius:6px}
+.crm-kb #article-form .panel-footer{background:#f8fafb;padding:16px 24px}
+.crm-kb .crm-kb-options{display:flex;flex-wrap:wrap;gap:12px 24px;background:#f8fafb;border:1px solid #e0e5eb;border-radius:6px;padding:12px 16px;margin-bottom:20px}
+.crm-kb .crm-kb-options .checkbox{margin:0}
+.crm-kb .kb-kan-ban .article-group>li{background:#fff;border:1px solid #e0e5eb;border-radius:6px;box-shadow:none;margin-bottom:10px}
+.crm-kb .kb-kan-ban .article-group>li>.panel-body{padding:14px}
+.crm-kb .kb-kan-ban .panel-heading{border-radius:6px 6px 0 0}
+.crm-kb .crm-kb-reading .kb-article{font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.crm-kb .crm-kb-reading .kb-article img{max-width:100%;height:auto}
+.crm-kb .crm-kb-reading .panel-body{padding:24px}
+.crm-kb .articles_list{padding:0;list-style:none}
+.crm-kb .articles_list li{line-height:1.6}
+#kb_group_modal .modal-content{border-radius:8px}
+#kb_group_modal .modal-header,#kb_group_modal .modal-footer{background:#f8fafb;padding:16px 20px}
+#kb_group_modal .modal-body{padding:20px}
+#kb_group_modal .form-control{border-radius:6px;border-color:#d6dfe7;min-height:38px}
+#kb_group_modal .btn-primary{background:#087f68;border-color:#087f68}
+@media(max-width:767px){.crm-kb #article-form .panel-body,.crm-kb .crm-kb-reading .panel-body{padding:14px}}
 </style>

@@ -57,6 +57,7 @@
 .crm-dashboard .crm-quick-actions .btn:hover{background:#eaf3ef;color:#087f68}
 .crm-dashboard #payment-chart-status{font-size:12px;padding:8px 0;margin:0}
 @media(max-width:600px){.crm-dashboard .crm-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-dashboard .crm-kpis .top_stats_wrapper{padding:12px}.crm-dashboard .crm-kpi-value{font-size:21px}}
+.crm-dashboard .crm-kpi-grid:before,.crm-dashboard .crm-kpi-grid:after,.crm-dashboard .finance-summary .home-summary:before,.crm-dashboard .finance-summary .home-summary:after,.crm-dashboard .finance-summary .home-summary>div>.row:before,.crm-dashboard .finance-summary .home-summary>div>.row:after{display:none;content:none}
 </style>
 <div id="wrapper" class="crm-dashboard">
     <div class="screen-options-area"></div>

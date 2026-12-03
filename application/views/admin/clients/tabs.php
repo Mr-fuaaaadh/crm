@@ -20,7 +20,7 @@
     <?php $current = (! $this->input->get('group') && $key === 'profile') || $this->input->get('group') === $key; ?>
     <li class="customer_tab_<?= e($key); ?>">
       <a href="<?= admin_url('clients/client/' . $client->userid . '?group=' . $key); ?>"
-        data-group="<?= e($key); ?>"
+        data-group="<?= e($key); ?>" <?= $current ? 'aria-current="page"' : ''; ?>
         class="tw-group tw-flex tw-items-center tw-gap-x-3 tw-rounded-md tw-p-2 tw-font-medium <?= $current ? 'tw-bg-neutral-50 tw-text-primary-600' : 'tw-text-neutral-800 hover:tw-bg-neutral-50 hover:tw-text-primary-600'; ?>">
 
         <?php if (! empty($tab['icon'])) { ?>

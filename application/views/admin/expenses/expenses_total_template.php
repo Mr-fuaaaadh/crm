@@ -48,7 +48,7 @@
 </div>
 <?php } ?>
 
-<dl class="tw-grid tw-grid-cols-2 md:tw-grid-cols-2 lg:tw-grid-cols-5 tw-gap-2 tw-mb-0">
+<dl class="crm-expense-summary tw-grid tw-grid-cols-2 md:tw-grid-cols-2 lg:tw-grid-cols-5 tw-gap-2 tw-mb-0">
     <?php foreach ([
         ['key' => 'all', 'class' => 'text-warning', 'label' => _l('expenses_total')],
         ['key' => 'billable', 'class' => 'text-success', 'label' => _l('expenses_list_billable')],
@@ -57,7 +57,7 @@
         ['key' => 'billed', 'class' => 'text-success', 'label' => _l('expense_billed')],
     ] as $totalSection) { ?>
     <div
-        class="tw-bg-white tw-border tw-border-solid tw-border-neutral-300/80 tw-shadow-sm tw-py-2 tw-px-3.5 tw-rounded-lg tw-text-sm odd:last:tw-col-span-2 md:odd:last:tw-col-auto">
+        class="crm-expense-stat tw-bg-white tw-border tw-border-solid tw-border-neutral-300/80 tw-shadow-sm tw-py-2 tw-px-3.5 tw-rounded-lg tw-text-sm odd:last:tw-col-span-2 md:odd:last:tw-col-auto">
         <dt
             class="tw-font-normal tw-text-base <?= e($totalSection['class']); ?>">
             <?= e($totalSection['label']); ?>

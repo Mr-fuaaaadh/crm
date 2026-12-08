@@ -317,21 +317,15 @@ function app_external_form_header($form)
  */
 function get_company_logo($uri = '', $href_class = '', $type = '')
 {
-    $company_logo = get_option('company_logo' . ($type == 'dark' ? '_dark' : ''));
-    $company_name = get_option('companyname');
+    $company_logo = 'truefoxaiinc-full-logo.webp';
+    $company_name = APP_META_BRAND;
     $logoURL      = site_url($uri);
 
     $logoURL = hooks()->apply_filters('logo_href', $logoURL);
 
-    if ($company_logo != '') {
-        $logo = '<a href="' . $logoURL . '" class="logo img-responsive' . ($href_class != '' ? ' ' . $href_class : '') . '">
-        <img src="' . base_url('uploads/company/' . $company_logo) . '" class="img-responsive" alt="' . e($company_name) . '">
+    $logo = '<a href="' . $logoURL . '" class="logo img-responsive' . ($href_class != '' ? ' ' . $href_class : '') . '">
+        <img src="' . base_url('uploads/company/' . $company_logo) . '" class="img-responsive" data-logo-variant="' . e($type == 'dark' ? 'dark' : 'light') . '" alt="' . e($company_name) . '">
         </a>';
-    } elseif ($company_name != '') {
-        $logo = '<a href="' . $logoURL . '" class="' . $href_class . ' logo logo-text">' . e($company_name) . '</a>';
-    } else {
-        $logo = '';
-    }
 
     $logo = hooks()->apply_filters('company_logo', $logo);
 
@@ -402,17 +396,7 @@ function _inject_no_index()
  */
 function get_admin_header_logo_url()
 {
-    $logo = get_option('company_logo_dark');
-
-    if (! $logo) {
-        $logo = get_option('company_logo');
-    }
-
-    $url = '';
-
-    if (! empty($logo)) {
-        $url = base_url('uploads/company/' . $logo);
-    }
+    $url = base_url('uploads/company/truefoxaiinc-full-logo.webp');
 
     return hooks()->apply_filters('admin_header_logo_url', $url);
 }

@@ -14,3 +14,6 @@ docker/mysql/init/*.sql
 /uploads/clients/**
 !/uploads/clients/.htaccess
 !/uploads/clients/index.html
+
+# Generated installation secret; never commit
+/application/config/crm-install-key.php

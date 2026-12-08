@@ -1,9 +1,10 @@
 <?php
-// CLI preflight only. No database writes are performed.
+// cPanel CLI installer: trusted fresh baseline only, never import over an existing database.
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit;
 }
+ini_set('display_errors', '0');
 function crm_fail($message) {
     fwrite(STDERR, "[ERROR] " . $message . PHP_EOL);
     exit(1);
@@ -11,66 +12,202 @@ function crm_fail($message) {
 function crm_ok($message) {
     fwrite(STDOUT, "[OK] " . $message . PHP_EOL);
 }
+function crm_prompt($label) {
+    fwrite(STDOUT, $label . ': ');
+    $line = fgets(STDIN);
+    if ($line === false) crm_fail('Input cancelled.');
+    return trim($line);
+}
+function crm_password($label) {
+    if (!function_exists('exec') || !function_exists('stream_isatty') || !stream_isatty(STDIN)) {
+        crm_fail('An interactive terminal with stty is required to enter a password securely.');
+    }
+    $output = [];
+    exec('stty -g < /dev/tty 2>/dev/null', $output, $status);
+    if ($status !== 0 || empty($output[0])) crm_fail('Unable to read terminal settings.');
+    $state = $output[0];
+    $restore = function() use ($state) { exec('stty ' . escapeshellarg($state) . ' < /dev/tty 2>/dev/null'); };
+    register_shutdown_function($restore);
+    exec('stty -echo < /dev/tty 2>/dev/null', $output, $status);
+    if ($status !== 0) crm_fail('Unable to disable password echo.');
+    try {
+        fwrite(STDOUT, $label . ': ');
+        $value = fgets(STDIN);
+    } finally {
+        $restore();
+        fwrite(STDOUT, PHP_EOL);
+    }
+    if ($value === false) crm_fail('Password input cancelled.');
+    return rtrim($value, "\r\n");
+}
+function crm_count($db, $table) {
+    return (int) $db->query("SELECT COUNT(*) FROM `" . $table . "`")->fetch_row()[0];
+}
+function crm_tables($db) {
+    $rows = $db->query('SHOW FULL TABLES');
+    $names = [];
+    while ($row = $rows->fetch_row()) $names[] = $row[0];
+    $rows->free();
+    return $names;
+}
 $command = $argv[1] ?? 'doctor';
-if (!in_array($command, ['doctor', 'install'], true)) {
-    crm_fail('Supported commands: doctor, install (blocked pending clean schema).');
-}
-if (PHP_VERSION_ID < 80200) {
-    crm_fail('PHP 8.2 or later is required for this preflight.');
-}
+if (!in_array($command, ['doctor', 'install'], true)) crm_fail('Supported commands: doctor, install');
+if (PHP_VERSION_ID < 80200) crm_fail('PHP 8.2 or later is required.');
 crm_ok('PHP version ' . PHP_VERSION);
 foreach (['mysqli', 'mbstring', 'openssl', 'curl'] as $extension) {
-    if (!extension_loaded($extension)) {
-        crm_fail('Missing PHP extension: ' . $extension);
-    }
+    if (!extension_loaded($extension)) crm_fail('Missing PHP extension: ' . $extension);
 }
 crm_ok('Required CLI extensions available');
 $root = dirname(__DIR__);
 $config = $root . '/application/config/app-config.php';
-if (!is_readable($config)) {
-    crm_fail('Missing application/config/app-config.php');
-}
+if (!is_readable($config)) crm_fail('Missing application/config/app-config.php');
 define('BASEPATH', $root . '/system/');
 define('APPPATH', $root . '/application/');
 require $config;
 foreach (['APP_BASE_URL', 'APP_DB_HOSTNAME', 'APP_DB_USERNAME', 'APP_DB_PASSWORD', 'APP_DB_NAME'] as $key) {
-    if (!defined($key) || ($key !== 'APP_DB_PASSWORD' && trim((string) constant($key)) === '')) {
-        crm_fail('Missing configuration constant: ' . $key);
-    }
+    if (!defined($key) || ($key !== 'APP_DB_PASSWORD' && trim((string) constant($key)) === '')) crm_fail('Missing configuration constant: ' . $key);
 }
+$prefix = defined('APP_DB_PREFIX') ? APP_DB_PREFIX : 'tbl';
+if (!preg_match('/^[a-zA-Z0-9_]+$/D', $prefix)) crm_fail('Unsupported database table prefix.');
 crm_ok('Application configuration loaded');
-if (!filter_var(APP_BASE_URL, FILTER_VALIDATE_URL) || !in_array(parse_url(APP_BASE_URL, PHP_URL_SCHEME), ['http', 'https'], true)) {
-    crm_fail('APP_BASE_URL must be a valid HTTP or HTTPS URL.');
-}
+if (!filter_var(APP_BASE_URL, FILTER_VALIDATE_URL) || !in_array(parse_url(APP_BASE_URL, PHP_URL_SCHEME), ['http', 'https'], true)) crm_fail('APP_BASE_URL must be a valid HTTP or HTTPS URL.');
 if (parse_url(APP_BASE_URL, PHP_URL_SCHEME) !== 'https') {
+    if ($command === 'install') crm_fail('Configure an HTTPS APP_BASE_URL before production installation.');
     fwrite(STDOUT, "[WARN] Configure HTTPS for production hosting." . PHP_EOL);
 }
 if (APP_DB_USERNAME === 'root' || APP_DB_PASSWORD === '') {
-    fwrite(STDOUT, "[WARN] Use a dedicated database user and a strong password in production." . PHP_EOL);
+    if ($command === 'install') crm_fail('Use a dedicated database account with a strong password.');
+    fwrite(STDOUT, "[WARN] Use a dedicated database account in production." . PHP_EOL);
 }
 try {
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
     $db = new mysqli(APP_DB_HOSTNAME, APP_DB_USERNAME, APP_DB_PASSWORD, APP_DB_NAME);
     $db->set_charset(defined('APP_DB_CHARSET') ? APP_DB_CHARSET : 'utf8mb4');
-    crm_ok('MySQL connection established');
-    $result = $db->query('SHOW FULL TABLES');
-    $objects = $result->num_rows;
-    $result->free();
-    $db->close();
+    $tables = crm_tables($db);
 } catch (Throwable $error) {
-    // Never print connection exceptions containing credentials or host details.
     crm_fail('MySQL connection or database inspection failed. Verify database details and privileges.');
 }
-crm_ok('Database objects found: ' . $objects);
+crm_ok('MySQL connection established');
+crm_ok('Database objects found: ' . count($tables));
 foreach (['application/cache', 'application/logs', 'temp', 'uploads'] as $path) {
     if (!is_dir($root . '/' . $path) || !is_writable($root . '/' . $path)) {
         fwrite(STDOUT, "[WARN] CLI cannot write to " . $path . PHP_EOL);
     }
 }
-if ($command === 'install') {
-    if ($objects > 0) {
-        crm_fail('Database is not empty. Installation cancelled; no data changed.');
-    }
-    crm_fail('Installation is not available yet: a reviewed clean baseline schema and seed data are required. No data changed.');
+if ($command === 'doctor') {
+    crm_ok('Read-only preflight complete. Verify web-server permissions and HTTPS separately.');
+    exit;
 }
-crm_ok('Read-only preflight complete. Web-server permissions and HTTPS must be checked separately.');
+if ($tables) crm_fail('Database is not empty. Installation cancelled; no data changed.');
+$schema = realpath($argv[2] ?? dirname($root) . '/crm-initial.sql');
+if (!$schema || !is_file($schema) || !is_readable($schema)) crm_fail('Clean CRM 3.4.1 baseline required. Place crm-initial.sql outside public_html or pass its absolute path as the second argument.');
+if (strpos($schema, $root . DIRECTORY_SEPARATOR) === 0) crm_fail('Store the SQL baseline outside the public application directory.');
+if (!is_int(filesize($schema)) || filesize($schema) > 32 * 1024 * 1024) crm_fail('Baseline exceeds the installer size limit.');
+$sql = file_get_contents($schema);
+if ($sql === false || trim($sql) === '') crm_fail('Baseline is empty or unreadable.');
+// This is not a SQL sandbox. Only a reviewed, trusted clean installation baseline is supported.
+if (!preg_match('/CREATE\s+TABLE/i', $sql)) crm_fail('Baseline does not appear to contain table definitions.');
+fwrite(STDOUT, "Use only a reviewed CRM 3.4.1 baseline with default settings and no staff or business records. Never use a live database dump. MySQL DDL cannot be rolled back reliably." . PHP_EOL);
+if (crm_prompt('Type INSTALL to confirm this empty database and trusted baseline') !== 'INSTALL') crm_fail('Installation cancelled.');
+$first = crm_prompt('Admin first name');
+$last = crm_prompt('Admin last name');
+$email = crm_prompt('Admin email');
+if ($first === '' || $last === '' || strlen($first) > 50 || strlen($last) > 50 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) crm_fail('Invalid name or email.');
+$password = crm_password('Admin password (12-72 bytes)');
+$confirm = crm_password('Confirm admin password');
+if (strlen($password) < 12 || strlen($password) > 72 || strpos($password, "\0") !== false || !hash_equals($password, $confirm)) crm_fail('Passwords must match and be 12-72 bytes.');
+$hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+require_once APPPATH . 'third_party/phpass.php';
+$hasher = new PasswordHash(8, false);
+if (!$hasher->CheckPassword($password, $hash)) crm_fail('Password hash compatibility check failed.');
+unset($password, $confirm);
+$lockName = 'crm-install-' . substr(hash('sha256', APP_DB_NAME), 0, 40);
+$phase = 'installation lock';
+try {
+    $lock = $db->prepare('SELECT GET_LOCK(?, 0)');
+    $lock->bind_param('s', $lockName);
+    $lock->execute();
+    $lock->bind_result($locked);
+    $lock->fetch();
+    $lock->close();
+    if ((int) $locked !== 1) crm_fail('Another installer is running or advisory locking is unavailable.');
+    if (crm_tables($db)) crm_fail('Database became non-empty. Installation cancelled.');
+    $phase = 'encryption key';
+    $keyPath = APPPATH . 'config/crm-install-key.php';
+    if (!is_file($keyPath)) {
+        $oldMask = umask(0077);
+        $handle = fopen($keyPath, 'x');
+        umask($oldMask);
+        if (!$handle) throw new RuntimeException('Key file unavailable.');
+        $keyContent = "<?php\ndefined('BASEPATH') or exit('No direct script access allowed');\nreturn " . var_export(bin2hex(random_bytes(32)), true) . ";\n";
+        $written = fwrite($handle, $keyContent);
+        fclose($handle);
+        if ($written !== strlen($keyContent)) throw new RuntimeException('Key write incomplete.');
+    }
+    $uniqueKey = require $keyPath;
+    if (!is_string($uniqueKey) || !preg_match('/^[a-f0-9]{64}$/D', $uniqueKey)) throw new RuntimeException('Invalid generated key.');
+    unset($uniqueKey);
+    crm_ok('Installation encryption key ready');
+    $phase = 'baseline SQL import';
+    $db->multi_query($sql);
+    do {
+        if ($result = $db->store_result()) $result->free();
+        if (!$db->more_results()) break;
+    } while ($db->next_result());
+    unset($sql);
+    $phase = 'baseline verification';
+    $tables = crm_tables($db);
+    foreach (['staff','roles','staff_permissions','options','currencies','clients','contacts','invoices','leads','projects','tasks','modules','sessions','tickets','emailtemplates'] as $name) {
+        if (!in_array($prefix . $name, $tables, true)) throw new RuntimeException('Missing required core table.');
+    }
+    $migration = in_array($prefix . 'migrations', $tables, true) ? $prefix . 'migrations' : 'migrations';
+    if (!in_array($migration, $tables, true)) throw new RuntimeException('Migration table missing.');
+    $version = $db->query("SELECT version FROM `" . $migration . "`")->fetch_row();
+    if (!$version || (int) $version[0] !== 341) throw new RuntimeException('Baseline must be version 341.');
+    foreach (['staff','staff_permissions','clients','contacts','invoices','leads','projects','tasks','tickets','sessions','user_auto_login'] as $name) {
+        if (in_array($prefix . $name, $tables, true) && crm_count($db, $prefix . $name) !== 0) throw new RuntimeException('Baseline contains existing records.');
+    }
+    foreach (['options','currencies','emailtemplates'] as $name) {
+        if (crm_count($db, $prefix . $name) === 0) throw new RuntimeException('Required system seed data missing.');
+    }
+    crm_ok('Core tables and required seed data verified');
+    $phase = 'roles and administrator';
+    $db->begin_transaction();
+    // Roles are deliberately empty permission templates. The admin flag provides full admin access.
+    $roles = ['Super Admin', 'Manager', 'Sales Executive', 'Accountant', 'HR Manager', 'Support Executive', 'Employee', 'Viewer'];
+    $emptyPermissions = serialize([]);
+    $roleId = 0;
+    $selectRole = $db->prepare("SELECT roleid FROM `" . $prefix . "roles` WHERE name = ? LIMIT 1");
+    $insertRole = $db->prepare("INSERT INTO `" . $prefix . "roles` (name, permissions) VALUES (?, ?)");
+    foreach ($roles as $role) {
+        $selectRole->bind_param('s', $role);
+        $selectRole->execute();
+        $selectRole->store_result();
+        $selectRole->bind_result($id);
+        if ($selectRole->fetch()) {
+            $currentId = (int) $id;
+        } else {
+            $insertRole->bind_param('ss', $role, $emptyPermissions);
+            $insertRole->execute();
+            $currentId = (int) $db->insert_id;
+        }
+        $selectRole->free_result();
+        if ($role === 'Super Admin') $roleId = $currentId;
+    }
+    $selectRole->close();
+    $insertRole->close();
+    $slug = 'administrator-' . bin2hex(random_bytes(4));
+    $admin = $db->prepare("INSERT INTO `" . $prefix . "staff` (firstname, lastname, email, password, admin, active, is_not_staff, role, datecreated, media_path_slug) VALUES (?, ?, ?, ?, 1, 1, 0, ?, NOW(), ?)");
+    $admin->bind_param('ssssis', $first, $last, $email, $hash, $roleId, $slug);
+    $admin->execute();
+    $admin->close();
+    unset($hash);
+    if (crm_count($db, $prefix . 'staff') !== 1) throw new RuntimeException('Administrator verification failed.');
+    $db->commit();
+    crm_ok('Role templates and first administrator created');
+    $db->close();
+    fwrite(STDOUT, "Core installation completed. Verify web login, configure role permissions, and activate required modules through Setup > Modules.\nLogin: " . rtrim(APP_BASE_URL, '/') . "/admin\n");
+} catch (Throwable $error) {
+    try { $db->rollback(); } catch (Throwable $ignored) {}
+    crm_fail('Failed during ' . $phase . '. Database may contain partial changes. No automatic deletion is performed. Inspect privately; use a new empty database for a retry.');
+}

@@ -23,7 +23,7 @@
                         href="<?= hooks()->apply_filters('admin_header_logo_href', admin_url()); ?>">
                         <img src="<?= e($logo); ?>"
                             class="img-responsive"
-                            alt="<?= e(get_option('companyname')); ?>" />
+                            alt="<?= e(APP_META_BRAND); ?>" />
                     </a>
                     <?php } ?>
                 </div>

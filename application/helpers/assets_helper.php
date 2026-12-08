@@ -121,23 +121,42 @@ function add_moment_js_assets($group = 'admin')
 function add_favicon_link_asset($group = 'admin')
 {
     $favIcon = get_option('favicon');
-    if ($favIcon != '') {
+    $faviconPath = 'uploads/company/' . $favIcon;
+    $faviconFile = FCPATH . $faviconPath;
+
+    if (!is_file($faviconFile)) {
+        $favIcon = 'favicon.ico';
+        $faviconPath = 'uploads/company/' . $favIcon;
+        $faviconFile = FCPATH . $faviconPath;
+    }
+
+    if (is_file($faviconFile)) {
+        $faviconVersion = filemtime($faviconFile);
+        if ($faviconVersion !== false) {
+            $faviconPath .= '?v=' . $faviconVersion;
+        }
+
+        $extension = strtolower(pathinfo($favIcon, PATHINFO_EXTENSION));
+        $type = $extension === 'svg' ? 'image/svg+xml' : ($extension === 'ico' ? 'image/x-icon' : false);
         get_instance()->app_css->add('favicon', [
-        'path'       => 'uploads/company/' . $favIcon,
-        'version'    => false,
-        'attributes' => [
-            'rel'  => 'shortcut icon',
-            'type' => false,
-        ],
+            'path'       => $faviconPath,
+            'version'    => false,
+            'attributes' => [
+                'rel'  => 'icon',
+                'type' => $type,
+            ],
         ], $group);
-        get_instance()->app_css->add('favicon-apple-touch-icon', [
-        'path'       => 'uploads/company/' . $favIcon,
-        'version'    => false,
-        'attributes' => [
-            'rel'  => 'apple-touch-icon”',
-            'type' => false,
-        ],
-        ], $group);
+
+        if (in_array($extension, ['png', 'jpg', 'jpeg'], true)) {
+            get_instance()->app_css->add('favicon-apple-touch-icon', [
+                'path'       => $faviconPath,
+                'version'    => false,
+                'attributes' => [
+                    'rel'  => 'apple-touch-icon',
+                    'type' => false,
+                ],
+            ], $group);
+        }
     }
 }
 

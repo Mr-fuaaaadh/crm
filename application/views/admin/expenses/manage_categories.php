@@ -10,6 +10,10 @@
                         <i class="fa-regular fa-plus tw-mr-1"></i>
                         <?= _l('new_expense_category'); ?>
                     </a>
+                    <a href="<?= admin_url('expenses/import_categories'); ?>" class="btn btn-default">
+                        <i class="fa-solid fa-upload tw-mr-1"></i>
+                        <?= _l('import_expense_categories'); ?>
+                    </a>
                 </div>
                 <div class="panel_s">
                     <div class="panel-body panel-table-full">

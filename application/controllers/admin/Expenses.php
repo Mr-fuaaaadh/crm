@@ -358,6 +358,49 @@ class Expenses extends AdminController
         $this->load->view('admin/expenses/manage_categories', $data);
     }
 
+    public function import_categories()
+    {
+        if (!is_admin()) {
+            access_denied('expenses');
+        }
+
+        $this->load->library('import/import_expense_categories', [], 'import');
+        $this->import->setDatabaseFields(['id', 'name', 'description']);
+
+        if ($this->input->post('download_sample') === 'true') {
+            $this->import->downloadSample();
+        }
+
+        if ($this->input->post()) {
+            if (
+                !isset($_FILES['file_csv'])
+                || !isset($_FILES['file_csv']['name'])
+                || !isset($_FILES['file_csv']['error'])
+                || $_FILES['file_csv']['error'] !== UPLOAD_ERR_OK
+                || strtolower(pathinfo($_FILES['file_csv']['name'], PATHINFO_EXTENSION)) !== 'csv'
+            ) {
+                set_alert('warning', _l('import_upload_failed'));
+                redirect(admin_url('expenses/import_categories'));
+            }
+
+            $this->import->setSimulation($this->input->post('simulate'))
+                ->setTemporaryFileLocation($_FILES['file_csv']['tmp_name'])
+                ->setFilename($_FILES['file_csv']['name'])
+                ->perform();
+
+            if (!$this->import->isSimulation()) {
+                if ($this->import->totalImported() > 0) {
+                    set_alert('success', _l('import_total_imported', $this->import->totalImported()));
+                } else {
+                    set_alert('warning', _l('expense_categories_import_none'));
+                }
+            }
+        }
+
+        $data['title'] = _l('import_expense_categories');
+        $this->load->view('admin/expenses/import_categories', $data);
+    }
+
     public function category()
     {
         if (!is_admin() && get_option('staff_members_create_inline_expense_categories') == '0') {

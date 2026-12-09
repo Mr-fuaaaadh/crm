@@ -10,6 +10,10 @@
                         <i class="fa-regular fa-plus tw-mr-1"></i>
                         <?= _l('new_service'); ?>
                     </a>
+                    <a href="<?= admin_url('tickets/import_services'); ?>" class="btn btn-default">
+                        <i class="fa-solid fa-upload tw-mr-1"></i>
+                        <?= _l('import_services'); ?>
+                    </a>
                 </div>
 
                 <div class="panel_s">

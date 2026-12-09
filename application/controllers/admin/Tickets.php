@@ -657,6 +657,49 @@ class Tickets extends AdminController
         $this->load->view('admin/tickets/services/manage', $data);
     }
 
+    public function import_services()
+    {
+        if (!is_admin()) {
+            access_denied('Ticket Services');
+        }
+
+        $this->load->library('import/import_ticket_services', [], 'import');
+        $this->import->setDatabaseFields(['serviceid', 'name']);
+
+        if ($this->input->post('download_sample') === 'true') {
+            $this->import->downloadSample();
+        }
+
+        if ($this->input->post('services_import') === 'true') {
+            if (
+                !isset($_FILES['file_csv'])
+                || !isset($_FILES['file_csv']['name'])
+                || !isset($_FILES['file_csv']['error'])
+                || $_FILES['file_csv']['error'] !== UPLOAD_ERR_OK
+                || strtolower(pathinfo($_FILES['file_csv']['name'], PATHINFO_EXTENSION)) !== 'csv'
+            ) {
+                set_alert('warning', _l('import_upload_failed'));
+                redirect(admin_url('tickets/import_services'));
+            }
+
+            $this->import->setSimulation($this->input->post('simulate'))
+                ->setTemporaryFileLocation($_FILES['file_csv']['tmp_name'])
+                ->setFilename($_FILES['file_csv']['name'])
+                ->perform();
+
+            if (!$this->import->isSimulation()) {
+                if ($this->import->totalImported() > 0) {
+                    set_alert('success', _l('import_total_imported', $this->import->totalImported()));
+                } else {
+                    set_alert('warning', _l('ticket_services_import_none'));
+                }
+            }
+        }
+
+        $data['title'] = _l('import_services');
+        $this->load->view('admin/tickets/services/import', $data);
+    }
+
     // Add new service od delete existing one
     public function service($id = '')
     {

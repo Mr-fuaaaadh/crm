@@ -1564,6 +1564,8 @@ $lang['import_leads']                = 'Import Leads';
 $lang['import_customers']            = 'Import Customers';
 $lang['choose_csv_file']             = 'Choose CSV File';
 $lang['import']                      = 'Import';
+$lang['import_services']             = 'Import Services';
+$lang['ticket_services_import_none']  = 'No services were imported. Check the CSV and make sure it contains new service names.';
 $lang['lead_import_status']          = 'Status';
 $lang['lead_import_source']          = 'Source';
 

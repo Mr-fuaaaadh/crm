@@ -49,6 +49,190 @@ class Tasks extends AdminController
         $this->load->view('admin/tasks/manage', $data);
     }
 
+    public function import_tasks()
+    {
+        if (staff_cant('create', 'tasks')) {
+            access_denied('tasks');
+        }
+
+        $data['selected_project'] = null;
+        $data['title']            = _l('task_import');
+
+        if ($this->input->post()) {
+            $projectId = (int) $this->input->post('project_id');
+            $project   = $this->get_task_import_project($projectId);
+            $data['selected_project'] = $project ?: null;
+
+            if (! $project) {
+                set_alert('danger', _l('task_import_invalid_project'));
+            } elseif (! isset($_FILES['file_csv']) || $_FILES['file_csv']['error'] !== UPLOAD_ERR_OK) {
+                set_alert('danger', _l('task_import_file_required'));
+            } elseif (strtolower(pathinfo($_FILES['file_csv']['name'], PATHINFO_EXTENSION)) !== 'csv') {
+                set_alert('danger', _l('task_import_csv_only'));
+            } else {
+                $result = $this->perform_task_csv_import($projectId, $_FILES['file_csv']['tmp_name']);
+
+                if ($result['imported'] > 0) {
+                    set_alert('success', _l('task_import_success', $result['imported']));
+                }
+
+                if (count($result['errors']) > 0) {
+                    set_alert('warning', _l('task_import_completed_with_errors', [count($result['errors']), implode(' ', array_slice($result['errors'], 0, 10))]));
+                }
+
+                if ($result['imported'] > 0 && count($result['errors']) === 0) {
+                    redirect(admin_url('projects/view/' . $projectId . '?group=project_tasks'));
+                }
+            }
+        }
+
+        $this->load->view('admin/tasks/import', $data);
+    }
+
+    public function import_template($projectId)
+    {
+        if (staff_cant('create', 'tasks')) {
+            access_denied('tasks');
+        }
+
+        $project = $this->get_task_import_project((int) $projectId);
+        if (! $project) {
+            show_404();
+        }
+
+        $filename = 'tasks-' . url_title($project->name, '-', true) . '.csv';
+        header('Content-Type: text/csv; charset=UTF-8');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Pragma: no-cache');
+        header('Expires: 0');
+
+        $output = fopen('php://output', 'w');
+        fwrite($output, "\xEF\xBB\xBF");
+        fputcsv($output, ['task_name', 'description', 'start_date', 'due_date', 'priority', 'milestone', 'assignee_emails', 'tags', 'billable', 'visible_to_client']);
+        fputcsv($output, ['Example task', 'Task description', date('Y-m-d'), date('Y-m-d', strtotime('+7 days')), '2', '', '', 'example,import', '1', '0']);
+        fclose($output);
+        exit;
+    }
+
+    private function get_task_import_project($projectId)
+    {
+        if ($projectId < 1 || (staff_cant('view', 'projects') && ! $this->projects_model->is_member($projectId))) {
+            return false;
+        }
+
+        return $this->projects_model->get($projectId);
+    }
+
+    private function perform_task_csv_import($projectId, $file)
+    {
+        $result = ['imported' => 0, 'errors' => []];
+        $handle = fopen($file, 'r');
+        if (! $handle) {
+            $result['errors'][] = _l('task_import_unreadable_file');
+            return $result;
+        }
+
+        $headers = fgetcsv($handle);
+        if (! $headers) {
+            fclose($handle);
+            $result['errors'][] = _l('task_import_empty_file');
+            return $result;
+        }
+
+        $headers[0] = preg_replace('/^\xEF\xBB\xBF/', '', $headers[0]);
+        $headers    = array_map(static function ($header) {
+            return strtolower(trim($header));
+        }, $headers);
+        $required = ['task_name', 'start_date'];
+        if (count(array_diff($required, $headers)) > 0 || count($headers) !== count(array_unique($headers))) {
+            fclose($handle);
+            $result['errors'][] = _l('task_import_invalid_headers');
+            return $result;
+        }
+
+        $milestones = [];
+        foreach ($this->projects_model->get_milestones($projectId) as $milestone) {
+            $milestones[strtolower(trim($milestone['name']))] = $milestone['id'];
+        }
+
+        $members = [];
+        foreach ($this->projects_model->get_project_members($projectId, true) as $member) {
+            $members[strtolower(trim($member['email']))] = $member['staff_id'];
+        }
+
+        $rowNumber = 1;
+        while (($values = fgetcsv($handle)) !== false) {
+            $rowNumber++;
+            if ($rowNumber > 1001) {
+                $result['errors'][] = _l('task_import_row_limit');
+                break;
+            }
+            if (count(array_filter($values, static function ($value) { return trim($value) !== ''; })) === 0) {
+                continue;
+            }
+
+            $values = array_pad($values, count($headers), '');
+            $row    = array_combine($headers, array_slice($values, 0, count($headers)));
+            $name   = trim($row['task_name']);
+            $start  = $this->task_import_date($row['start_date']);
+            $due    = $this->task_import_date($row['due_date'] ?? '');
+
+            if ($name === '' || ! $start || (($row['due_date'] ?? '') !== '' && ! $due) || ($due && $due < $start)) {
+                $result['errors'][] = _l('task_import_invalid_row', $rowNumber);
+                continue;
+            }
+
+            $assignees = [];
+            foreach (preg_split('/[;,]+/', $row['assignee_emails'] ?? '') as $email) {
+                $email = strtolower(trim($email));
+                if ($email !== '' && isset($members[$email])) {
+                    $assignees[] = $members[$email];
+                }
+            }
+
+            $milestone = strtolower(trim($row['milestone'] ?? ''));
+            $priority  = (int) ($row['priority'] ?? 2);
+            $taskData  = [
+                'name'              => $name,
+                'description'       => html_purify($row['description'] ?? ''),
+                'startdate'         => $start,
+                'duedate'           => $due ?: '',
+                'priority'          => in_array($priority, [1, 2, 3, 4], true) ? $priority : 2,
+                'rel_type'          => 'project',
+                'rel_id'            => $projectId,
+                'milestone'         => isset($milestones[$milestone]) ? $milestones[$milestone] : 0,
+                'assignees'         => array_values(array_unique($assignees)),
+                'tags'              => trim($row['tags'] ?? ''),
+                'billable'          => $this->task_import_boolean($row['billable'] ?? '0'),
+                'visible_to_client' => $this->task_import_boolean($row['visible_to_client'] ?? '0'),
+            ];
+
+            if ($this->tasks_model->add($taskData)) {
+                $result['imported']++;
+            } else {
+                $result['errors'][] = _l('task_import_failed_row', $rowNumber);
+            }
+        }
+
+        fclose($handle);
+        return $result;
+    }
+
+    private function task_import_date($value)
+    {
+        $value = trim($value);
+        if ($value === '') {
+            return '';
+        }
+        $date = DateTime::createFromFormat('!Y-m-d', $value);
+        return $date && $date->format('Y-m-d') === $value ? $value : false;
+    }
+
+    private function task_import_boolean($value)
+    {
+        return in_array(strtolower(trim((string) $value)), ['1', 'yes', 'true'], true) ? 1 : 0;
+    }
+
     public function table()
     {
         App_table::find('tasks')->output();

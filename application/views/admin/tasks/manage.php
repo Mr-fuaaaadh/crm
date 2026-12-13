@@ -31,6 +31,10 @@
                     <i class="fa-regular fa-plus tw-mr-1"></i>
                     <?= _l('new_task'); ?>
                 </a>
+                <a href="<?= admin_url('tasks/import_tasks'); ?>" class="btn btn-default tw-ml-1 pull-left">
+                    <i class="fa-solid fa-file-import tw-mr-1"></i>
+                    <?= _l('task_import'); ?>
+                </a>
                 <?php } ?>
                 <a href="<?= admin_url(! $this->input->get('project_id') ? ('tasks/switch_kanban/' . $switch_kanban) : ('projects/view/' . $this->input->get('project_id') . '?group=project_tasks')); ?>"
                     class="btn btn-default tw-ml-1 pull-left hidden-xs !tw-px-3" data-toggle="tooltip"
